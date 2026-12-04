@@ -296,6 +296,7 @@ def trial(args, capture, result):
             stamped(pub, VECTORS['forward'], request['sim']-0.55)
         elif mode == 'clock_reset':
             rospy.ServiceProxy('/gazebo/reset_simulation', Empty)()
+            wait_for(lambda: rospy.get_time() < request['sim'] - 1, 5, 'new clock epoch')
         elif mode == 'controller_fault':
             from controller_manager_msgs.srv import SwitchController, SwitchControllerRequest
             fault = SwitchControllerRequest(stop_controllers=['coxa_joint_LF_position_controller'],
@@ -310,6 +311,22 @@ def trial(args, capture, result):
     elapsed_from = rospy.get_time()
     wait_for(lambda: rospy.get_time() - elapsed_from >= 3.7, 15, 'stop observation')
     end = capture.record('observation_end', mode)
+    if mode == 'clock_reset':
+        # A world reset discontinuity makes a cross-epoch path or time meaningless.
+        transition = next((r for r in capture.statuses
+                           if r['wall'] >= request['wall'] and r['values']['latch'] == 'clock_reset'),
+                          None)
+        result['clock_reset_latched'] = transition is not None
+        result['authorization_latched'] = not call('authorize_manual', capture)
+        result['fresh_joint_samples_after_reset'] = sum(
+            0 <= r['sim'] < request['sim'] and abs(r['sim'] - r['values']['stamp']) <= 0.1
+            for r in capture.joints if r['wall'] >= request['wall'])
+        result['motion_applied'] = any(any(r['values']['twist']) for r in capture.odom
+                                       if start['wall'] <= r['wall'] < request['wall'])
+        result['stop_request_latency_wall_s'] = transition['wall']-request['wall'] if transition else None
+        result['confirmed'] = False
+        result['reset_rejected'] = not call('reset', capture)
+        return
     result.update(stop_check(capture, request, end, initial))
     result['odometry'] = odometry(capture, start, end)
     seen = [r['values']['twist'] for r in capture.odom if start['wall'] <= r['wall'] <= end['wall']]
