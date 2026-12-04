@@ -9,15 +9,16 @@ publisher. The package starts the original high-level gait code through
 replaces the gait module's OS reference in its own process. It skips the exact
 `sudo renice -n -19 -p PID` call and rejects other shell commands made through
 that reference. The vendor invokes this command once before its gait loop to
-request a higher scheduler priority. The process keeps ordinary scheduling
-under the wrapper. The sandbox prevented a live check of the resulting loop
-timing.
+request a higher scheduler priority. The wrapper forwards `getpid()` so the
+gait loop can construct the command, then skips the scheduling change. Live
+validation recorded the skip message and changing joint targets from the
+gait node.
 
 The vendor URDF places `<static>true</static>` under a Gazebo extension
 referencing `base_link`. Conversion with the installed SDFormat library
 emits a model-level `<static>0</static>`. This shows that the annotation
-does not set Gazebo's model static flag. Actual contacts, falling and
-locomotion remain runtime checks.
+does not set Gazebo's model static flag. Live Gazebo pose and joint feedback
+confirmed the model responds to physics and gait commands.
 
 ## Phase 2 world and LiDAR
 
@@ -45,8 +46,8 @@ as launch arguments. The camera links are inherited from the vendor URDF.
 | `/odom/raw` | Vendor command-integrated gait estimate. It integrates velocities at a fixed 0.02 s per applied gait update. An optional filtered input can provide yaw for positional integration. |
 | `/simulation/ground_truth/odom` | Gazebo model pose and twist, with parent label `gazebo_world` and child label `jethexa_gazebo_model`. The node never broadcasts TF. |
 
-The TF authorities above follow the launch wiring. Live authority and
-timestamp checks are pending. No map frame is introduced. Ground truth is
+The playroom runtime probe observed one publisher per edge in the LiDAR
+chain and resolved the full transform at a scan timestamp. Ground truth is
 stamped at callback receipt with the current simulation clock because
 `ModelStates` lacks a header. Gazebo publishes model twist in world
 coordinates and the reference node rotates it into the model frame for
@@ -69,30 +70,25 @@ Twist queues another generator with zero requested planar velocity and
 unchanged step height. An offline generator probe measured 39.245 mm of peak
 foot lift at zero commanded speed and a boundary every 100 phases. Code
 inspection predicts a delayed transition to that stepping pattern. The
-physical response and body drift require Gazebo measurements. There is
+bounded trials measured the physical response and body drift. There is
 no command-age check in the gait loop or callback. The latest generator can
-continue cycling after the source disappears. Commands on either input can
-replace the pending generator based on callback order. These are
-source-derived findings. No stopping time or displacement has been measured.
+continue cycling after the source disappears. The disconnect trial measured
+0.123 m of additional forward travel before recovery zero. Commands on either
+input can replace the pending generator based on callback order. In the
+conflict trial the private reverse request took effect at a gait boundary
+after the public forward request. See [test results](TEST_RESULTS.md).
 
-Before autonomous movement, complete the bounded trials and agree on
-acceptance limits for baseline rest noise, worst-case latency, stopping time
-and path distance. If the controller exceeds those limits, seek approval for
-a single-input arbiter with stale-command expiry, bounded commands, and a
-controller-supported stop or settle path whose worst-case delay is measured.
-A watchdog that only forwards zero Twist inherits the gait boundary delay.
-The current diagnostic pause is confined to Gazebo experiments.
+The backward trial met the sustained body-speed criterion 3.08 simulation
+seconds after zero. The other six trial windows ended without a confirmed
+stop. The command-to-body delays of 0.22–0.68 simulation seconds describe the
+sampled starts. A watchdog that forwards zero Twist inherits the gait
+boundary delay. The diagnostic pause is confined to Gazebo experiments.
 
 ## Runtime validation access
 
-The follow-up process inventory found no visible ROS master or Gazebo process.
-Loopback port availability remains unverified because IPv4 socket creation
-failed in the restricted shell. A scoped baseline launch request was rejected
-by the session's automatic escalation policy before execution. The offline
-gait probe cannot establish physical stepping, displacement, or stopping
-performance. Runtime acceptance requires a session that can approve narrowly
-scoped local-socket commands or a regular VM terminal.
-
-After runtime acceptance, the recommended next phase is command-safety
-validation and, subject to approval, implementation of a bounded command
-arbiter, timeout and verified stop path if the observed behaviour requires it.
+IPv4 sockets, interface discovery, and a fresh loopback ROS core worked under
+workspace-write permissions. The VM already had listeners on the default
+simulation ports, so the trials used ROS port 15425 and Gazebo port 15426.
+Gazebo 9 attempted to create `~/.gazebo/server-15426` and received
+`Read-only file system` from the workspace sandbox. The scoped simulation
+batch ran with approved access to the per-port directory.

@@ -1,5 +1,126 @@
 # Test results
 
+## Phase 1 and 2 runtime validation
+
+The workspace-write session created and bound IPv4 TCP and UDP sockets,
+exchanged data over TCP loopback, and enumerated IPv4 addresses on `lo`,
+`ens33`, and `ens37`. A fresh ROS core accepted a parameter write/read and
+returned an XML-RPC reply from `/rosout` over loopback. The default experiment
+ports already had listeners. The trials used ROS port 15425 and Gazebo port
+15426. A scoped approval allowed Gazebo to write under `~/.gazebo` and open
+RViz. The platform remained Ubuntu 18.04.6, ROS Melodic and Gazebo 9.
+
+The first baseline spawn exposed an `AttributeError` in the package's
+scheduling wrapper. It replaced the gait module's `os` reference with an
+object that lacked `getpid()`, so the gait thread exited before requesting
+`renice`. The project wrapper now forwards `getpid()`. After the fix,
+the gait process logged that it skipped privileged scheduling and all trials
+required live changing joint targets from that process.
+
+### Locomotion and command latency
+
+Each row represents a fresh launch with JetHexa spawned and 19 running
+controllers. The baseline includes the manufacturer empty-world launch.
+Both velocity topics reached `/jethexa_controller`, which published the
+observed Gazebo joint command. Gazebo published `/jethexa/joint_states` to
+the state publisher.
+
+Translation and yaw are relative to each trial's initial body pose. Latency
+starts at the motion recorder's first command receipt. The body column is the
+first sample to exceed 5 mm translation or 0.02 rad yaw. The raw estimate
+column is the first nonzero applied twist seen in the paired odometry samples.
+These are simulation-time measurements from one trial per mode.
+
+| Trial | Gazebo Δx, Δy, Δyaw (m, m, rad) | Body onset (s) | Raw twist onset (s) |
+| --- | ---: | ---: | ---: |
+| Baseline forward | (0.056, 0.014, -0.067) | 0.68 | 0.04 |
+| Baseline backward | (-0.092, 0.004, -0.077) | 0.25 | 0.06 |
+| Baseline lateral | (-0.001, 0.093, 0.001) | 0.32 | 0.04 |
+| Baseline rotate | (-0.013, -0.005, 0.132) | 0.31 | 0.05 |
+| Baseline disconnect | (0.240, 0.005, 0.085) | 0.22 | 0.06 |
+| Baseline conflict | (-0.005, 0.037, 0.077) | 0.23 | 0.07 |
+| Playroom forward | (0.108, 0.038, -0.074) | 0.65 | 0.05 |
+
+The pre-command drift peaked at 0.11 mm and 0.0012 rad across trials.
+
+### Stopping after recovery zero
+
+The stop criterion requires planar speed below 0.02 m/s and absolute yaw
+rate below 0.10 rad/s for at least the final 0.5 simulation seconds. Path
+length sums planar steps from the model sample nearest recovery zero. The
+recorded-window path includes motion through the final sample. A physics
+pause caps each trial.
+
+| Trial | Post-zero capture (s) | Stop time (s) | Net / path to stop (m) | Net / path to final sample (m) |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline forward | 3.41 | Unobserved | — | 0.053 / 0.121 |
+| Baseline backward | 3.61 | 3.08 | 0.107 / 0.141 | 0.107 / 0.144 |
+| Baseline lateral | 3.19 | Unobserved | — | 0.103 / 0.123 |
+| Baseline rotate | 3.19 | Unobserved | — | 0.007 / 0.070 |
+| Baseline disconnect | 3.43 | Unobserved | — | 0.125 / 0.159 |
+| Baseline conflict | 3.12 | Unobserved | — | 0.088 / 0.154 |
+| Playroom forward | 2.50 | Unobserved | — | 0.114 / 0.136 |
+
+### Raw odometry error
+
+Raw odometry and Gazebo displacements are expressed in their respective
+initial planar frames. Error is raw estimate minus Gazebo. Pairing the latest
+raw odometry with each headerless model callback introduces sampling skew.
+
+| Trial | Raw Δx, Δy, Δyaw (m, m, rad) | Error (m, m, rad) |
+| --- | ---: | ---: |
+| Baseline forward | (0.080, 0.000, 0.000) | (0.024, -0.014, 0.067) |
+| Baseline backward | (-0.080, 0.000, 0.000) | (0.012, -0.004, 0.077) |
+| Baseline lateral | (0.000, 0.080, 0.000) | (0.001, -0.013, -0.001) |
+| Baseline rotate | (0.000, 0.000, 0.360) | (0.013, 0.005, 0.228) |
+| Baseline disconnect | (0.160, 0.000, 0.000) | (-0.080, -0.005, -0.085) |
+| Baseline conflict | (0.000, 0.000, 0.000) | (0.005, -0.037, -0.077) |
+| Playroom forward | (0.080, 0.000, 0.000) | (-0.028, -0.038, 0.074) |
+
+During the disconnect trial, the body moved another 0.123 m forward and
+turned −0.059 rad between publisher termination and recovery zero, a gap
+of 2.57 simulation seconds. Raw odometry continued to report +0.04 m/s
+through the gap and reached zero 1.62 simulation seconds after recovery
+began. During the conflict trial, the public topic requested +0.04 m/s
+and the private topic then requested −0.04 m/s. Relative to the first
+receipt, raw odometry reported +0.04 m/s at 0.07 s, −0.04 m/s at 2.33 s,
+and zero at 4.48 s. Recovery zero first reached the recorder at 2.29 s.
+The near-boundary command arrival makes the observed switch specific to this
+run. The two opposite integrations cancelled while Gazebo ended 0.038 m
+laterally offset and 0.077 rad rotated.
+
+### Furnished playroom, LiDAR and TF
+
+Gazebo reported the floor, walls, sofa, toy shelf, small table, foam block,
+toy bin, foam step, and JetHexa. Before motion the model was within 2 mm of
+the room centre. The forward trial advanced 0.108 m along the initial
+heading with 0.038 m of lateral drift.
+
+The `sensor_msgs/LaserScan` stream contained 721 rays in `lidar_visual_link`
+with advancing simulation stamps and valid ranges. The geometry check read
+1.212 m for the foam block (expected 1.213 m) and 2.478 m for the west wall
+(expected 2.477 m). One adjacent scan pair was 0.110 simulation seconds apart.
+A separate 21-scan window averaged 10.10 Hz in simulation time. The
+[RViz capture](evidence/phase-1-2/playroom-rviz.png) shows the robot and
+scan returns aligned in `odom`.
+
+| Live edge | Topic | Sole publisher observed |
+| --- | --- | --- |
+| `odom → base_link` | `/tf` | `/jethexa_controller/jethexa_tf` |
+| `base_link → body_link` | `/tf_static` | `/robot_state_publisher` |
+| `body_link → lidar_visual_link` | `/tf_static` | `/robot_state_publisher` |
+
+The full `odom → lidar_visual_link` lookup succeeded at scan stamp 17.62 s.
+`/odom/raw` was live with frames `odom` and `base_link`. Gazebo reference
+odometry was live with frames `gazebo_world` and `jethexa_gazebo_model`.
+The observed TF edges came from the vendor relay and state publisher.
+
+The [capture directory](evidence/phase-1-2/) contains the trial JSONs
+with controller names, timestamped command receipts and joint targets.
+The compressed CSVs contain model pose, speed and the latest raw odometry
+sample. The two `connections.txt` captures show the ROS graph and spawn state.
+The scan and TF text captures contain the geometry and timestamp checks.
+
 ## Observed in the development environment
 
 | Check | Evidence |
@@ -13,7 +134,7 @@
 | Script syntax | Python 3 compiled all scripts. Python 2 compiled the reference odometry and scan-check scripts. |
 | Manufacturer source | All work was confined to the new package, generated catkin build metadata and temporary diagnostics. The manufacturer launch is included unchanged. |
 
-## Runtime acceptance
+## Initial runtime acceptance attempt
 
 | Criterion | Result |
 | --- | --- |
@@ -78,7 +199,7 @@ most recent command-integrated estimate. To interpret the CSV and summary:
   conclusions about a full gait cycle. Repeat trials on fresh launches if the
   VM runs sufficiently slowly that the sample window misses a gait boundary.
 
-## Runtime acceptance follow-up
+## Historical restricted-session follow-up
 
 Process inventory returned no visible `roscore`, `rosmaster`, `roslaunch`,
 `gzserver`, `gzclient`, or `gazebo` processes:

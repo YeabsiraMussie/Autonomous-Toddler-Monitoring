@@ -8,15 +8,21 @@ from urllib.parse import urlparse
 if __name__ == '__main__':
     held = []
     try:
-        for port in (11311, 11425, 11426):
+        ports = []
+        for variable in ('ROS_MASTER_URI', 'GAZEBO_MASTER_URI'):
+            uri = urlparse(os.environ.get(variable, ''))
+            if uri.scheme != 'http' or uri.hostname != '127.0.0.1' or not uri.port:
+                raise SystemExit('Source the project Zsh session before launching')
+            ports.append(uri.port)
+        if len(set(ports + [11311])) != 3:
+            raise SystemExit('Choose distinct simulation ports outside the default ROS port')
+        for port in [11311] + ports:
             probe = socket.socket()
             held.append(probe)
             probe.bind(('127.0.0.1', port))
             print('Loopback TCP port {} is available'.format(port))
-        for variable in ('ROS_MASTER_URI', 'GAZEBO_MASTER_URI'):
-            uri = urlparse(os.environ.get(variable, ''))
-            if uri.hostname != '127.0.0.1' or uri.port not in (11425, 11426):
-                raise SystemExit('Source the project Zsh session before launching')
+    except ValueError as error:
+        raise SystemExit('Invalid simulation endpoint: {}'.format(error))
     except OSError as error:
         raise SystemExit('Simulation preflight could not bind loopback TCP: {}'.format(error))
     finally:

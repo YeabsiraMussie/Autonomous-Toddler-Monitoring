@@ -10,6 +10,8 @@ from jethexa_controller import config, jethexa
 class SimulationOS:
     """Replace only the gait module's OS reference."""
 
+    getpid = staticmethod(os.getpid)
+
     @staticmethod
     def system(command):
         expected = "sudo renice -n -19 -p {}".format(os.getpid())

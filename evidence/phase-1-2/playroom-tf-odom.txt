@@ -1,0 +1,49 @@
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+/odom/raw /jethexa_controller odom base_link stamp 15.82 xyz [0.0, 0.0, 0.0]
+/simulation/ground_truth/odom /gazebo_reference_odom gazebo_world jethexa_gazebo_model stamp 15.87 xyz [-0.0004313124734223199, 0.0017037151473115692, -0.0596462997308327]
+('base_link', 'body_link') [('/tf_static', '/robot_state_publisher')]
+('body_link', 'coxa_LF') [('/tf', '/robot_state_publisher')]
+('body_link', 'coxa_LM') [('/tf', '/robot_state_publisher')]
+('body_link', 'coxa_LR') [('/tf', '/robot_state_publisher')]
+('body_link', 'coxa_RF') [('/tf', '/robot_state_publisher')]
+('body_link', 'coxa_RM') [('/tf', '/robot_state_publisher')]
+('body_link', 'coxa_RR') [('/tf', '/robot_state_publisher')]
+('body_link', 'depth_camera_link') [('/tf_static', '/robot_state_publisher')]
+('body_link', 'lidar_visual_link') [('/tf_static', '/robot_state_publisher')]
+('coxa_LF', 'femur_LF') [('/tf', '/robot_state_publisher')]
+('coxa_LM', 'femur_LM') [('/tf', '/robot_state_publisher')]
+('coxa_LR', 'femur_LR') [('/tf', '/robot_state_publisher')]
+('coxa_RF', 'femur_RF') [('/tf', '/robot_state_publisher')]
+('coxa_RM', 'femur_RM') [('/tf', '/robot_state_publisher')]
+('coxa_RR', 'femur_RR') [('/tf', '/robot_state_publisher')]
+('femur_LF', 'tibia_LF') [('/tf', '/robot_state_publisher')]
+('femur_LM', 'tibia_LM') [('/tf', '/robot_state_publisher')]
+('femur_LR', 'tibia_LR') [('/tf', '/robot_state_publisher')]
+('femur_RF', 'tibia_RF') [('/tf', '/robot_state_publisher')]
+('femur_RM', 'tibia_RM') [('/tf', '/robot_state_publisher')]
+('femur_RR', 'tibia_RR') [('/tf', '/robot_state_publisher')]
+('odom', 'base_link') [('/tf', '/jethexa_controller/jethexa_tf')]
+('tibia_LF', 'end_LF') [('/tf_static', '/robot_state_publisher')]
+('tibia_LM', 'end_LM') [('/tf_static', '/robot_state_publisher')]
+('tibia_LR', 'end_LR') [('/tf_static', '/robot_state_publisher')]
+('tibia_RF', 'end_RF') [('/tf_static', '/robot_state_publisher')]
+('tibia_RM', 'end_RM') [('/tf_static', '/robot_state_publisher')]
+('tibia_RR', 'end_RR') [('/tf_static', '/robot_state_publisher')]
+Scan count 21 rate Hz 10.101010101
+Scan-stamped transform header:
+  seq: 0
+  stamp:
+    secs: 17
+    nsecs: 620000000
+  frame_id: "odom"
+child_frame_id: "lidar_visual_link"
+transform:
+  translation:
+    x: -0.023
+    y: 0.0
+    z: 0.25
+  rotation:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    w: 1.0

@@ -1,0 +1,4 @@
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+Foam block near face return measured 1.212 m, expected approximately 1.213 m
+West wall return measured 2.478 m, expected approximately 2.477 m
+721 rays in lidar_visual_link, scan period 0.110 s, connected odom -> base_link -> lidar_visual_link

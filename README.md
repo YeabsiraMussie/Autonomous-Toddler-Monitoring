@@ -8,10 +8,8 @@ for the controller and TF details.
 
 ## Build and start
 
-Run these commands in a regular terminal inside the JetHexa Ubuntu VM. The
-managed command sandbox used for development denies the local sockets needed by
-ROS and Gazebo. Use two Zsh terminals and leave only one simulation launch
-running at a time.
+Run these commands in two Zsh terminals inside the JetHexa Ubuntu VM. Leave
+only one simulation launch running at a time.
 
 In terminal 1:
 
@@ -26,7 +24,16 @@ python3 src/toddler_sim/scripts/check_ports.py && roslaunch toddler_sim baseline
 The preflight checks the default local ROS port and the two project ports.
 The launch starts its own ROS master at 127.0.0.1:11425 and Gazebo at
 127.0.0.1:11426. If preflight fails because a process owns a port, identify it
-before launching. Keep the VM disconnected from any physical robot ROS network.
+before launching. If those listeners belong to another session, leave them
+alone and choose a free pair. Export the same overrides in both terminals
+before sourcing the session script. For example:
+
+```zsh
+export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
+source src/toddler_sim/scripts/session.zsh
+```
+
+Keep the VM disconnected from any physical robot ROS network.
 
 For the playroom after shutting down the baseline, run in terminal 1:
 
@@ -118,8 +125,8 @@ relay are needed.
 
 ## Runtime validation access
 
-The follow-up scoped execution request was rejected by the managed session's
-approval policy before launch. Run the preflight and launch commands above in
-a regular VM terminal, or use a session that permits approval of local-socket
-commands. The runtime checklist and pending measurements are tracked in
-[TEST_RESULTS.md](TEST_RESULTS.md).
+The workspace-write session passed IPv4 and local ROS checks. Gazebo 9 also
+needs write access to its per-port directory under `~/.gazebo`, even with
+`GAZEBO_LOG_PATH` set. Use a regular VM terminal or approve the simulation
+launch when the workspace sandbox denies that directory. See the measured
+results and evidence in [TEST_RESULTS.md](TEST_RESULTS.md).

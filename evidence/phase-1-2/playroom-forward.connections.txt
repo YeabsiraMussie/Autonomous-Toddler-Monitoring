@@ -1,0 +1,110 @@
+/gazebo
+/gazebo_reference_odom
+/jethexa/controller_spawner
+/jethexa_controller
+/jethexa_controller/jethexa_tf
+/playroom_rviz
+/robot_state_publisher
+/rosout
+Type: geometry_msgs/Twist
+
+Publishers: None
+
+Subscribers:
+ * /jethexa_controller (http://127.0.0.1:35257/)
+
+
+Type: geometry_msgs/Twist
+
+Publishers: None
+
+Subscribers:
+ * /jethexa_controller (http://127.0.0.1:35257/)
+
+
+Type: std_msgs/Float64
+
+Publishers:
+ * /jethexa_controller (http://127.0.0.1:35257/)
+
+Subscribers:
+ * /gazebo (http://127.0.0.1:35753/)
+
+
+Type: sensor_msgs/JointState
+
+Publishers:
+ * /gazebo (http://127.0.0.1:35753/)
+
+Subscribers:
+ * /robot_state_publisher (http://127.0.0.1:44597/)
+
+
+Type: geometry_msgs/TransformStamped
+
+Publishers:
+ * /jethexa_controller (http://127.0.0.1:35257/)
+
+Subscribers:
+ * /jethexa_controller/jethexa_tf (http://127.0.0.1:35167/)
+
+
+Type: nav_msgs/Odometry
+
+Publishers:
+ * /jethexa_controller (http://127.0.0.1:35257/)
+
+Subscribers: None
+
+
+Type: tf2_msgs/TFMessage
+
+Publishers:
+ * /robot_state_publisher (http://127.0.0.1:44597/)
+ * /jethexa_controller/jethexa_tf (http://127.0.0.1:35167/)
+
+Subscribers:
+ * /playroom_rviz (http://127.0.0.1:35019/)
+
+
+Type: tf2_msgs/TFMessage
+
+Publishers:
+ * /robot_state_publisher (http://127.0.0.1:44597/)
+
+Subscribers:
+ * /playroom_rviz (http://127.0.0.1:35019/)
+
+
+sim_time: 11.39
+model_names: [floor, walls, sofa, toy_shelf, small_table, foam_block, toy_bin, foam_step, jethexa]
+rendering_enabled: True
+success: True
+status_message: "GetWorldProperties: got properties"
+header:
+  seq: 1
+  stamp:
+    secs: 12
+    nsecs: 560000000
+  frame_id: "world"
+pose:
+  position:
+    x: -0.000409346167416
+    y: 0.00170867062106
+    z: -0.0596553834225
+  orientation:
+    x: 0.000616848531353
+    y: 0.00303176209363
+    z: 0.000703402661376
+    w: 0.999994966558
+twist:
+  linear:
+    x: -0.0021053948656
+    y: 0.00127159359033
+    z: -0.0564270087317
+  angular:
+    x: -0.00489617821957
+    y: -0.00416087999159
+    z: -0.0596084894353
+success: True
+status_message: "GetModelState: got properties"

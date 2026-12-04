@@ -1,0 +1,106 @@
+/gazebo
+/jethexa/controller_spawner
+/jethexa_controller
+/jethexa_controller/jethexa_tf
+/robot_state_publisher
+/rosout
+Type: geometry_msgs/Twist
+
+Publishers: None
+
+Subscribers:
+ * /jethexa_controller (http://127.0.0.1:33813/)
+
+
+Type: geometry_msgs/Twist
+
+Publishers: None
+
+Subscribers:
+ * /jethexa_controller (http://127.0.0.1:33813/)
+
+
+Type: std_msgs/Float64
+
+Publishers:
+ * /jethexa_controller (http://127.0.0.1:33813/)
+
+Subscribers:
+ * /gazebo (http://127.0.0.1:33349/)
+
+
+Type: sensor_msgs/JointState
+
+Publishers:
+ * /gazebo (http://127.0.0.1:33349/)
+
+Subscribers:
+ * /robot_state_publisher (http://127.0.0.1:41197/)
+
+
+Type: geometry_msgs/TransformStamped
+
+Publishers:
+ * /jethexa_controller (http://127.0.0.1:33813/)
+
+Subscribers:
+ * /jethexa_controller/jethexa_tf (http://127.0.0.1:45045/)
+
+
+Type: nav_msgs/Odometry
+
+Publishers:
+ * /jethexa_controller (http://127.0.0.1:33813/)
+
+Subscribers: None
+
+
+Type: tf2_msgs/TFMessage
+
+Publishers:
+ * /robot_state_publisher (http://127.0.0.1:41197/)
+ * /jethexa_controller/jethexa_tf (http://127.0.0.1:45045/)
+
+Subscribers: None
+
+
+Type: tf2_msgs/TFMessage
+
+Publishers:
+ * /robot_state_publisher (http://127.0.0.1:41197/)
+
+Subscribers: None
+
+
+sim_time: 390.257
+model_names: [ground_plane, jethexa]
+rendering_enabled: True
+success: True
+status_message: "GetWorldProperties: got properties"
+header:
+  seq: 1
+  stamp:
+    secs: 391
+    nsecs: 107000000
+  frame_id: "world"
+pose:
+  position:
+    x: -6.86892678357e-05
+    y: -9.35916975213e-05
+    z: -0.0470011977382
+  orientation:
+    x: -0.000469149950435
+    y: 0.000539941824825
+    z: -0.00026249273732
+    w: 0.999999709729
+twist:
+  linear:
+    x: -0.000728227609534
+    y: 0.000734894528518
+    z: -0.0537968148011
+  angular:
+    x: -0.00287424756998
+    y: -0.00229732620867
+    z: 0.0599317675289
+success: True
+status_message: "GetModelState: got properties"

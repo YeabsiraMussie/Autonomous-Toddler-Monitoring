@@ -14,3 +14,11 @@
   launch request.
 - Added the per-requirement runtime acceptance checklist. Simulation code was
   unchanged.
+
+### Phase 1 and 2 runtime validation
+
+- Added loopback port overrides for sessions with occupied default ports.
+- Repaired the simulation gait wrapper's PID lookup and added runtime checks
+  for changing joint targets and pre-command drift.
+- Recorded Gazebo motion, stopping, odometry, LiDAR and TF measurements from
+  fresh baseline and furnished playroom launches.

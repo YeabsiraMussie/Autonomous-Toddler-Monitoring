@@ -14,10 +14,12 @@ from controller_manager_msgs.srv import ListControllers
 from gazebo_msgs.msg import ModelStates
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from std_msgs.msg import Float64
 
 PUBLIC = '/cmd_vel'
 PRIVATE = '/jethexa_controller/cmd_vel'
 MODEL_TOPIC = '/gazebo/model_states'
+JOINT_TOPIC = '/jethexa/coxa_joint_LF_position_controller/command'
 Sample = namedtuple('Sample', 'wall sim x y z yaw linear_speed angular_speed')
 Estimate = namedtuple('Estimate', 'x y yaw vx vy wz')
 
@@ -42,9 +44,11 @@ class Recorder:
         self.samples = []
         self.estimate = None
         self.commands = []
+        self.joint_targets = []
         self.subscribers = [
             rospy.Subscriber('/odom/raw', Odometry, self.on_odom, queue_size=1),
             rospy.Subscriber(MODEL_TOPIC, ModelStates, self.on_model, queue_size=1),
+            rospy.Subscriber(JOINT_TOPIC, Float64, self.on_joint_target, queue_size=10),
         ]
         for topic in (PUBLIC, PRIVATE):
             self.subscribers.append(rospy.Subscriber(
@@ -59,6 +63,10 @@ class Recorder:
         pose, twist = message.pose.pose, message.twist.twist
         self.estimate = Estimate(pose.position.x, pose.position.y, heading(pose.orientation),
                                  twist.linear.x, twist.linear.y, twist.angular.z)
+
+    def on_joint_target(self, message):
+        if message._connection_header.get('callerid') == '/jethexa_controller':
+            self.joint_targets.append((rospy.get_time(), message.data))
 
     def on_model(self, message):
         if message._connection_header.get('callerid') != '/gazebo':
@@ -115,6 +123,7 @@ def run_trial(mode, recorder, publishers):
     wait_for(lambda: len(recorder.samples) > 10 and rospy.get_time() >= 5
              and all(pub.get_num_connections() >= 2 for pub in publishers),
              15, 'simulation, estimator and both gait subscribers')
+    time.sleep(0.6)
     before = recorder.samples[-1]
     if math.hypot(before[0].x, before[0].y) > 0.45 or before[0].z < -0.12:
         raise RuntimeError('Start each trial on a fresh launch near the room centre')
@@ -144,6 +153,10 @@ def run_trial(mode, recorder, publishers):
     send_for(public, Twist(), 3.2)
     if len(recorder.commands) <= start_index:
         raise RuntimeError('No commands were received by the diagnostic subscriber')
+    targets = [angle for stamp, angle in recorder.joint_targets
+               if stamp >= recorder.commands[start_index][0]]
+    if not targets or max(targets) - min(targets) < 1e-4:
+        raise RuntimeError('No changing gait targets observed on ' + JOINT_TOPIC)
     return before, recorder.commands[start_index][0], end_command, recovery
 
 
@@ -151,6 +164,9 @@ def summarize(samples, before, first_command, end_command, recovery):
     start, estimate_start = before
     last, estimate_last = samples[-1]
     motion = [row for row, _ in samples if row.sim >= first_command]
+    idle = [row for row, _ in samples if row.sim < first_command]
+    applied = next((row.sim - first_command for row, est in samples
+                    if row.sim >= first_command and (est.vx or est.vy or est.wz)), None)
     onset = next((row.sim - first_command for row in motion
                   if math.hypot(*delta(start, row)[:2]) >= 0.005
                   or abs(delta(start, row)[2]) >= 0.02), None)
@@ -176,6 +192,12 @@ def summarize(samples, before, first_command, end_command, recovery):
     estimate = delta(estimate_start, estimate_last)
     return {
         'onset_sim_s': onset,
+        'first_nonzero_estimate_sim_s': applied,
+        'idle_span_sim_s': idle[-1].sim - idle[0].sim if idle else None,
+        'idle_peak_displacement_m': max((math.hypot(*delta(idle[0], row)[:2])
+                                         for row in idle), default=None),
+        'idle_peak_yaw_rad': max((abs(delta(idle[0], row)[2]) for row in idle), default=None),
+        'last_sample_sim_s': last.sim,
         'stop_after_zero_sim_s': stop.sim - recovery if stop else None,
         'stop_net_distance_after_zero_m': math.hypot(*delta(at_recovery, stop)[:2]) if stop else None,
         'stop_path_distance_after_zero_m': stop_path,
@@ -196,7 +218,11 @@ def main():
                                          'disconnect', 'conflict'))
     parser.add_argument('csv_path', help='New output file for model state and raw odometry')
     args = parser.parse_args()
-    if os.environ.get('ROS_MASTER_URI') != 'http://127.0.0.1:11425':
+    port = os.environ.get('TODDLER_SIM_ROS_PORT') or '11425'
+    if (not port.isdigit() or not 0 < int(port) <= 65535 or int(port) == 11311
+            or os.environ.get('ROS_MASTER_URI') != 'http://127.0.0.1:' + port
+            or os.environ.get('ROS_IP') != '127.0.0.1'
+            or os.environ.get('ROS_HOSTNAME')):
         parser.error('Source the project simulation session first')
     rospy.init_node('toddler_motion_diagnostic', anonymous=True)
     master = rospy.get_master()
@@ -235,6 +261,8 @@ def main():
         result = summarize(list(recorder.samples), *trial)
         print(json.dumps({'mode': args.mode, 'measurements': result,
                           'controllers': [controller.name for controller in controllers],
+                          'joint_target_topic': JOINT_TOPIC,
+                          'joint_targets_sim_s_rad': recorder.joint_targets,
                           'commands_sim_topic_x_y_yaw': recorder.commands}, indent=2))
 
 
