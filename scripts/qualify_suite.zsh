@@ -53,7 +53,7 @@ case $1 in
     ;;
   probes)
     trial playroom-forward forward 0.7 playroom
-    for mode in pause clock_reset controller_fault; do
+    for mode in pause clock_reset controller_fault stale_limits; do
       trial "$mode-01" "$mode" 0.7 baseline
     done
     ;;
@@ -61,7 +61,7 @@ case $1 in
     for index in "$@"; do
       if [[ "$index" == probes ]]; then
         trial playroom-forward forward 0.7 playroom
-        for mode in pause clock_reset controller_fault; do
+        for mode in pause clock_reset controller_fault stale_limits; do
           trial "$mode-01" "$mode" 0.7 baseline
         done
         continue

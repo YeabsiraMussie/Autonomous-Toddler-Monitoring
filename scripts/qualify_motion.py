@@ -297,10 +297,13 @@ def trial(args, capture, result):
         elif mode == 'clock_reset':
             rospy.ServiceProxy('/gazebo/reset_simulation', Empty)()
         elif mode == 'controller_fault':
-            from controller_manager_msgs.srv import SwitchController
+            from controller_manager_msgs.srv import SwitchController, SwitchControllerRequest
+            fault = SwitchControllerRequest(stop_controllers=['coxa_joint_LF_position_controller'],
+                                            strictness=SwitchControllerRequest.STRICT,
+                                            timeout=1.0)
             result['controller_stopped'] = rospy.ServiceProxy(
                 CONTROLLER + '/switch_controller', SwitchController
-            )([], ['coxa_joint_LF_position_controller'], 2).ok
+            )(fault).ok
         else:
             result['cancel_accepted'] = call('cancel', capture)
 
