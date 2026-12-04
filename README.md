@@ -115,3 +115,11 @@ python3 src/toddler_sim/scripts/check_ports.py && roslaunch jethexa_gazebo jethe
 
 Use the project baseline launch when the simulation gait node and odometry
 relay are needed.
+
+## Runtime validation access
+
+The follow-up scoped execution request was rejected by the managed session's
+approval policy before launch. Run the preflight and launch commands above in
+a regular VM terminal, or use a session that permits approval of local-socket
+commands. The runtime checklist and pending measurements are tracked in
+[TEST_RESULTS.md](TEST_RESULTS.md).

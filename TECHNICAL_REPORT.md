@@ -82,3 +82,17 @@ a single-input arbiter with stale-command expiry, bounded commands, and a
 controller-supported stop or settle path whose worst-case delay is measured.
 A watchdog that only forwards zero Twist inherits the gait boundary delay.
 The current diagnostic pause is confined to Gazebo experiments.
+
+## Runtime validation access
+
+The follow-up process inventory found no visible ROS master or Gazebo process.
+Loopback port availability remains unverified because IPv4 socket creation
+failed in the restricted shell. A scoped baseline launch request was rejected
+by the session's automatic escalation policy before execution. The offline
+gait probe cannot establish physical stepping, displacement, or stopping
+performance. Runtime acceptance requires a session that can approve narrowly
+scoped local-socket commands or a regular VM terminal.
+
+After runtime acceptance, the recommended next phase is command-safety
+validation and, subject to approval, implementation of a bounded command
+arbiter, timeout and verified stop path if the observed behaviour requires it.

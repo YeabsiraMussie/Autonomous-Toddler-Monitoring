@@ -77,3 +77,45 @@ most recent command-integrated estimate. To interpret the CSV and summary:
   are bounded by wall time, so check the captured simulation span before drawing
   conclusions about a full gait cycle. Repeat trials on fresh launches if the
   VM runs sufficiently slowly that the sample window misses a gait boundary.
+
+## Runtime acceptance follow-up
+
+Process inventory returned no visible `roscore`, `rosmaster`, `roslaunch`,
+`gzserver`, `gzclient`, or `gazebo` processes:
+
+```zsh
+ps -eo pid=,comm= | awk '$2 ~ /^(roscore|rosmaster|roslaunch|gzserver|gzclient|gazebo)$/ {print}'
+```
+
+The restricted-shell bind preflight returned
+`Simulation preflight could not bind loopback TCP: [Errno 1] Operation not permitted`.
+The attempted command for the scoped escalation was:
+
+```zsh
+zsh -fc 'source scripts/session.zsh && python3 scripts/check_ports.py && roslaunch toddler_sim baseline.launch'
+```
+
+Automatic approval rejected the command before execution because this session
+sets `sandbox_approval: false`. No approval prompt was shown. A successful
+port bind is still required to rule out port conflicts. No simulation was
+started and no motion commands were issued during this follow-up.
+
+| Requirement | Acceptance criterion | Follow-up result |
+| --- | --- | --- |
+| Phase 1 isolated, repeatable startup | Free project ports and two successful fresh launches | No matching processes visible. Port bind and launch blocked. |
+| Phase 1 spawn and control | Gazebo reports JetHexa, all 19 configured controllers run, gait commands change joint targets | Blocked |
+| Phase 1 ROS connections | Verify both velocity inputs and the joint command and state connections | Blocked |
+| Phase 1 forward, backward, lateral, rotation | Signed Gazebo displacement or yaw above idle drift, consistent with each command | All four trials blocked |
+| Phase 1 zero velocity | Observe cycle transition, physical joint motion and body position after zero | Blocked. Offline output still shows stepping targets. |
+| Phase 1 publisher termination | Measure motion during the bounded disconnect interval and after recovery zero | Trial blocked |
+| Phase 1 opposing velocity inputs | Observe which requested direction the controller applies around a gait boundary | Trial blocked |
+| Phase 1 latency and stopping | Record onset, stopping time and path distance using the measurement method above | Blocked |
+| Phase 1 scheduling and static annotation | Observe wrapper startup and model dynamics live | Blocked. Wrapper and dynamic model conversion were checked offline. |
+| Original manufacturer simulation | Original launch starts, spawns JetHexa and runs controllers | Original files preserved. Live check blocked. |
+| Phase 2A playroom | Verify room layout and centred spawn, then measure locomotion in the room | World parsed offline. Live checks blocked. |
+| Phase 2B scan message and timing | `sensor_msgs/LaserScan` on `/scan`, advancing simulation stamps, frequency near configured 10 Hz in simulation time | Plugin configuration verified offline. Live checks blocked. |
+| Phase 2B scan geometry and RViz | In-range wall and obstacle returns within the scan diagnostic tolerance and visible scan aligned with robot | Sensor mount checked offline. Live checks blocked. |
+| Phase 2C TF | Timestamped `odom → base_link → lidar_visual_link` lookup and one live authority per edge | Launch wiring checked offline. Live checks blocked. |
+| Phase 2C odometry | Capture raw estimate and Gazebo reference, then quantify displacement and yaw error | Blocked |
+
+No numerical runtime measurements are available for this follow-up.
