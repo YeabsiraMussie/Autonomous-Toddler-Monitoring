@@ -171,10 +171,14 @@ class Supervisor:
                 and all(x_joint_control.topics[name].get_num_connections() for name in LEG_NAMES)
                 and wall - self.clock_wall < self.feedback_timeout)
 
+    def standing_ready(self, sim):
+        return sim - max(self.joints_not_still, self.body_not_still) >= self.settle
+
     def authorize(self, source):
         with self.lock:
             if (source not in self.enabled or self.phase != 'idle' or self.source
-                    or self.latch or not self.healthy(time.monotonic())):
+                    or self.latch or not self.healthy(time.monotonic())
+                    or not self.standing_ready(rospy.get_time())):
                 return TriggerResponse(False, 'Source disabled, busy, latched or unhealthy')
             self.source = source
             self.command_sim = rospy.get_time()
@@ -188,10 +192,12 @@ class Supervisor:
             self.latch = reason
         active = self.source is not None
         self.source = self.owner = None
-        if self.phase == 'startup' or (self.phase == 'idle' and active):
+        begin_startup = self.phase == 'startup' and self.healthy(time.monotonic())
+        stop_idle = self.phase == 'idle' and (active or reason == 'clock_reset')
+        if begin_startup or stop_idle:
             self.controller.stop_running()
             self.phase = 'draining'
-            self.phase_sim = self.clock_sim
+            self.phase_sim = rospy.get_time()
         self.reason = reason
         self.status()
 
@@ -207,7 +213,8 @@ class Supervisor:
 
     def reset(self, _):
         with self.lock:
-            if not self.latch or self.phase != 'idle' or not self.healthy(time.monotonic()):
+            if (not self.latch or self.phase != 'idle' or not self.healthy(time.monotonic())
+                    or not self.standing_ready(rospy.get_time())):
                 return TriggerResponse(False, 'Reset requires a latched stop, standing hold and healthy feedback')
             self.latch = None
             self.reason = 'reset'
@@ -287,7 +294,7 @@ class Supervisor:
             self.controller.set_build_in_pose('DEFAULT_POSE', self.settle)
             self.phase, self.phase_sim = 'standing', sim
         elif (self.phase == 'standing' and sim - self.phase_sim >= self.settle
-              and sim - max(self.joints_not_still, self.body_not_still) >= self.settle
+              and self.standing_ready(sim)
               and self.controller.new_pose_setter is None and healthy):
             self.phase = 'idle'
         if self.phase in ('draining', 'standing') and sim - self.phase_sim > self.stop_timeout:
