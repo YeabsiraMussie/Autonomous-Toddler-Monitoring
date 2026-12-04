@@ -31,7 +31,8 @@ def summarize_stopping(rows):
         body_and_legs_confirmed=sum(row.get('confirmed', False) and row.get('motion_applied', False)
                                     for row in rows),
         scenario_confirmed=sum(row.get('scenario_confirmed', False) for row in rows),
-        stable=sum(row.get('stable', False) for row in rows),
+        stable_applied=sum(row.get('stable', False) and row.get('motion_applied', False)
+                           for row in rows),
         checks={key: dict(passed=sum(bool(row.get(key)) for row in rows), attempts=len(rows))
                 for key in sorted({key for row in rows for key, value in row.items()
                                    if type(value) is bool and key not in
@@ -44,9 +45,10 @@ def summarize_stopping(rows):
 def summarize_odom(rows, gains=None):
     result = {}
     for mode in MOTION:
-        estimates = [row['odometry'] for row in rows
-                     if row['mode'] == mode and row.get('motion_applied') and 'odometry' in row]
+        group = [row for row in rows if row['mode'] == mode]
+        estimates = [row['odometry'] for row in group if row.get('odom_profile_complete')]
         result[mode] = dict(
+            attempts=len(group), usable=len(estimates),
             truth=[stats(est['gazebo'][axis] for est in estimates) for axis in range(3)],
             raw=[stats(est['raw'][axis] for est in estimates) for axis in range(3)],
             **{key: stats(est[key] for est in estimates)
@@ -86,11 +88,15 @@ def load_attempt(directory, case):
                         requested = True
                     if event['kind'] == 'observation_end':
                         ended = True
-                    if requested and not ended and event['kind'] == 'status':
+                    if (requested and not ended and event['kind'] == 'status'
+                            and event['values']['phase'] == 'draining'):
                         reasons.append(event['values']['reason'])
         except (EOFError, OSError, ValueError):
             pass
-    row['stop_reason_verified'] = expected in reasons
+    row['stop_reason_verified'] = bool(reasons) and reasons[0] == expected
+    row['odom_profile_complete'] = all(row.get(key) for key in
+                                       ('completed', 'motion_applied', 'stop_reason_verified',
+                                        'odometry'))
     row['scenario_confirmed'] = all(row.get(key) for key in
                                     ('confirmed', 'completed', 'motion_applied',
                                      'stop_reason_verified'))
@@ -100,6 +106,12 @@ def load_attempt(directory, case):
                                       and row.get('following_rejected', False)
                                       and row.get('duplicate_authorization_rejected', False)
                                       and not row.get('opposing_command_applied', True))
+    if mode == 'clock_reset':
+        # The request and stop samples belong to different simulation time epochs.
+        row['stop_sim_s'] = row['stop_request_latency_sim_s'] = None
+    if mode == 'stale_limits':
+        row['scenario_confirmed'] &= (row.get('limits_applied', False)
+                                      and row.get('stale_replay_expired', False))
     if mode == 'estop':
         row['scenario_confirmed'] &= all(row.get(key) for key in (
             'estop_accepted', 'authorization_latched', 'latched_command_rejected',
@@ -119,7 +131,7 @@ def main():
     primary = [row for row in trials if not row['case'].startswith(('validation-', 'playroom-'))]
     training = [row for row in primary if row.get('mode') in MOTION]
     validation = [row for row in trials if row['case'].startswith('validation-')]
-    estimates = [row['odometry'] for row in training if row.get('motion_applied')]
+    estimates = [row['odometry'] for row in training if row.get('odom_profile_complete')]
     gains = []
     for axis in range(3):
         power = sum(est['raw'][axis]**2 for est in estimates)
@@ -132,6 +144,8 @@ def main():
         incomplete_or_no_motion=[row['file'] for row in trials
                                  if not row.get('completed') or not row.get('motion_applied')],
         scenario_unconfirmed=[row['file'] for row in trials if not row['scenario_confirmed']],
+        odom_profile_incomplete=[row['file'] for row in training + validation
+                                 if not row['odom_profile_complete']],
         stopping={mode: summarize_stopping([row for row in primary if row.get('mode') == mode])
                   for mode in sorted({row.get('mode') for row in primary})},
         other_stopping={name: summarize_stopping(rows) for name, rows in (
