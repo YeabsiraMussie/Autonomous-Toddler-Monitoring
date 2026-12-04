@@ -1,0 +1,9 @@
+command_timeout: 0.5
+feedback_timeout_wall: 0.75
+controller_timeout_wall: 1.5
+stop_timeout_sim: 4.0
+settle_sim: 0.5
+max_linear: 0.04
+max_angular: 0.18
+gait_period: 0.8
+enabled_sources: [manual]

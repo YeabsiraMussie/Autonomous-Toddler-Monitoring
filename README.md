@@ -1,7 +1,7 @@
 # JetHexa toddler simulation
 
 This ROS Melodic package adds a Gazebo 9 playroom, configurable planar LiDAR,
-RViz display, reference odometry and bounded gait diagnostics. The manufacturer
+RViz display, reference odometry, supervised simulation motion and bounded gait diagnostics. The manufacturer
 packages remain in the existing workspace. See [test results](TEST_RESULTS.md)
 for the current verification status and [technical report](TECHNICAL_REPORT.md)
 for the controller and TF details.
@@ -65,8 +65,8 @@ cd ~/jethexa_vm/src/toddler_sim
 source scripts/session.zsh
 mkdir -p evidence/runtime
 rosnode list
-rostopic info /cmd_vel
-rostopic info /jethexa_controller/cmd_vel
+rostopic info /motion/manual/cmd_vel
+rostopic echo -n 1 /motion/status
 rostopic info /jethexa_controller/middle_tf
 rosservice call /jethexa/controller_manager/list_controllers
 rosservice call /gazebo/get_model_state '{model_name: jethexa, relative_entity_name: world}'
@@ -85,26 +85,62 @@ configuration and a fresh centre spawn. It checks scan validity and timestamped
 TF, then compares observed returns against the positions of the near foam block
 and west wall.
 
-Run one motion trial per fresh launch, with no other velocity publishers.
-The supported trial names are `forward`, `backward`, `lateral`, `rotate`,
-`disconnect` and `conflict`. Use all six with the baseline and at least
-`forward` in the playroom. Change both filenames for each trial so existing
-data are retained.
+## Supervised motion
+
+The default baseline and playroom launches start disarmed. The supervisor
+owns the gait controller in its process. ROS carries stamped inputs and
+operator requests to the supervisor.
+
+| Interface | Use |
+| --- | --- |
+| `/motion/manual/cmd_vel` | Manual `geometry_msgs/TwistStamped` input. |
+| `/motion/navigation/cmd_vel` | Reserved navigation input with authorization disabled by default. |
+| `/motion/following/cmd_vel` | Reserved following input with authorization disabled by default. |
+| `/motion/authorize_manual`, `/motion/authorize_navigation`, `/motion/authorize_following` | Acquire the single motion lease using `std_srvs/Trigger`. |
+| `/motion/cancel` | Revoke the lease and request a native gait stop. A fresh all-zero planar command from the active publisher has the same meaning. |
+| `/motion/estop` | Latch an emergency stop and revoke motion authorization. |
+| `/motion/reset` | Clear a latch after a healthy standing hold. Call the source's authorization service separately. |
+| `/motion/status` | Latched JSON state and transition reason, including simulation and monotonic wall times. |
+
+Emergency stop and faults take precedence over motion. Cancel and expiry
+revoke authorization. The first explicit authorization acquires the lease
+and the first fresh publisher owns it. Other source topics have no
+preemption rights. A second publisher on the selected input faults the lease
+if it sends a fresh command. Send increasing ROS simulation timestamps from
+the active publisher, with X/Y in m/s and yaw in rad/s relative to the body.
+Configure the 0.5 s dual-clock command timeout, 0.04 m/s planar magnitude cap,
+0.18 rad/s yaw cap and 0.8 s gait cycle in
+[`config/motion.yaml`](config/motion.yaml).
+
+The default launch exposes no vendor velocity, traveling, pose or action
+ingress. The lease is task-level arbitration on the isolated ROS 1 graph.
+Anyone with graph access can issue operator service requests or publish to
+Gazebo joint topics. Keep the graph local to the simulation.
+
+For a single bounded development trial, start a fresh supervised launch
+and use a unique output prefix:
 
 ```zsh
-setopt PIPE_FAIL
-rosrun toddler_sim measure_motion.py forward evidence/runtime/baseline-forward.csv | tee evidence/runtime/baseline-forward.json
+mkdir -p evidence/runtime
+rosrun toddler_sim qualify_motion.py forward evidence/runtime/phase3-forward
 ```
 
-The diagnostics apply at most 0.04 m/s or 0.18 rad/s and send recovery zeroes
-before requesting a Gazebo physics pause. A pause freezes the simulation and
-does not count as a measured gait stop. The disconnect trial terminates a
-dedicated publisher process, records a three-wall-second gap, then applies
-recovery zeroes. The conflict trial sends opposing commands sequentially on the
-two inputs to exercise cross-topic overwriting within a gait cycle. The JSON
-includes command receipt times and the CSV includes Gazebo and estimated motion
-samples. If physics pause fails or a trial is interrupted, press **Ctrl+C** in
-terminal 1 immediately to terminate the simulation.
+To start a fresh launch for every repeat, shut down the interactive launch,
+then run from the package directory:
+
+```zsh
+scripts/qualify_suite.zsh evidence/runtime/phase3
+scripts/summarize_phase3.py evidence/runtime/phase3
+```
+
+The suite retains compressed JSON Lines feedback, per-trial results,
+client and launch logs, and a manifest. It invokes Gazebo services only
+on a local simulation master. The criteria are in the
+[development protocol](evidence/phase-3/PROTOCOL.md).
+
+For Phase 1–2 reproduction, explicitly start the project launch with
+`legacy_gait:=true` and run `measure_motion.py`. That mode exposes the
+vendor command inputs and reproduces the original recovery-zero procedure.
 
 ## Shutdown
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## Phase 3 development
+
+- Default project bring-up uses an exclusive stamped-command lease and a
+  simulated motion supervisor with native gait drain, standing hold,
+  dual-clock expiration, and explicit emergency-stop reset and reauthorization.
+- Added repeated stopping and fault probes, raw capture, independent
+  odometry validation and an offline calibration comparison.
+- Retained the Phase 1–2 bring-up and diagnostic procedure behind
+  `legacy_gait:=true`.
+
 ## 0.1.0
 
 - Added the project-owned baseline and playroom launches.

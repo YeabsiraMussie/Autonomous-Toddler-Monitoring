@@ -1,4 +1,5 @@
 <launch>
+  <arg name="legacy_gait" default="false"/>
   <arg name="gui" default="false"/>
   <arg name="rviz" default="false"/>
   <arg name="scan_samples" default="721"/>
@@ -22,7 +23,9 @@
   <node pkg="gazebo_ros" type="spawn_model" name="urdf_spawner"
         args="-urdf -model jethexa -param robot_description" output="screen"/>
   <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
-  <include file="$(find toddler_sim)/launch/gait.launch"/>
+  <include file="$(find toddler_sim)/launch/gait.launch">
+    <arg name="legacy_gait" value="$(arg legacy_gait)"/>
+  </include>
   <node pkg="toddler_sim" type="reference_odom.py" name="gazebo_reference_odom"/>
   <node if="$(arg rviz)" pkg="rviz" type="rviz" name="playroom_rviz"
         args="-d $(find toddler_sim)/rviz/playroom.rviz"/>

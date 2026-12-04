@@ -1,5 +1,10 @@
 <launch>
-  <node pkg="toddler_sim" type="sim_gait.py" name="jethexa_controller" output="screen" required="true">
+  <arg name="legacy_gait" default="false"/>
+  <node unless="$(arg legacy_gait)" pkg="toddler_sim" type="motion_supervisor.py"
+        name="jethexa_controller" output="screen" required="true">
+    <rosparam command="load" file="$(find toddler_sim)/config/motion.yaml"/>
+  </node>
+  <node if="$(arg legacy_gait)" pkg="toddler_sim" type="sim_gait.py" name="jethexa_controller" output="screen" required="true">
     <param name="odom_enable" value="true"/>
   </node>
   <node pkg="jethexa_controller" type="tf_broadcaster.py" name="jethexa_tf"

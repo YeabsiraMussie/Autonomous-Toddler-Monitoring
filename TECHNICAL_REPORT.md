@@ -1,5 +1,70 @@
 # Technical report
 
+## Phase 3 motion control
+
+The vendor `cmd_vel` callback builds a `CmdVelGenerator` for every
+twist. The generator cycles indefinitely and computes foot height
+from the gait phase and configured lift. A zero twist changes the
+horizontal and yaw components to zero while retaining the 40 mm lift.
+Updates replace the active generator at a cycle boundary. The vendor
+`interrupt` argument does not interrupt its command-velocity loop.
+`Traveling.gait = -1` calls the asynchronous `stop_running` operation.
+It clears the pending generator and the active gait continues to its
+boundary. `Traveling.gait = 0` waits on that same stop and requests a
+return to the stored pose. `gait = -2` queues the default pose directly.
+The project uses asynchronous native drain followed by the default stance.
+A mid-swing freeze or direct stance override can change which feet support
+the body. The cycle boundary gives the vendor gait an opportunity to
+complete the swing before the stance command.
+
+The project owns the sole velocity ingress and calls the vendor gait object
+in-process. It uses stock Gazebo position controllers to hold the commanded
+stance. The simulation joint API publishes position targets immediately
+regardless of its duration argument. The supervisor establishes every leg
+publisher connection before commanding the startup stance, then checks actual
+Gazebo joint tracking, body velocities and upright orientation before entering
+the standing hold. Vendor source and the manufacturer launch are preserved.
+The project injects a process-local sleep adapter so a backward ROS clock
+jump can be handled without terminating the vendor gait thread. It reuses the
+vendor odometry publisher without constructing the vendor ROS command node.
+
+A lease expires at the first of 0.5 s since the last eligible receive on the
+monotonic wall clock and 0.5 s since its source stamp in simulation time.
+Future, old and out-of-order stamps cannot refresh it. Paused clocks stop
+the simulated gait thread until physics resumes. The wall watchdog can still
+revoke ingress and clear the pending gait while paused. Stale feedback,
+missing Gazebo controller connections, missing running controllers, a dead
+vendor gait thread and backward time changes block motion. Gazebo position
+controllers hold their last target if the supervisor process disappears.
+An unavailable position controller can prevent an upright hold. Those cases
+need runtime fault recovery before motion is reauthorized.
+
+The provisional cycle length is 0.8 s versus 2.0 s in the baseline, to reduce
+the time before a cycle boundary while keeping the same command limits and
+lift. The time to physical stationarity also depends on the Gazebo dynamics.
+The results section reports the physical stop measured from actual body and
+leg feedback and distinguishes it from service acknowledgement.
+
+### Odometry investigation
+
+`/odom/raw` integrates the currently applied gait parameters in 20 ms
+increments, even when physical translation or rotation differs. A queued
+twist changes the estimate at the gait boundary. The physics hold transition
+does not accumulate commanded motion in this estimate. The stock yaw
+integrator rotates body-frame translation into its odometry frame.
+The supervisor does not subscribe to `/odom/filtered` and retains that
+command integration. `/simulation/ground_truth/odom` in the playroom and
+`/gazebo/model_states` are reference streams. Neither sources the estimated
+odometry or its TF. Body-frame comparison at each stream's initial pose
+removes constant world-origin and heading offsets.
+
+The independent validation uses longer motion commands than the calibration
+set. The offline candidate fits one zero-intercept gain per planar axis and
+one for yaw, using displacements from the short profiles. It measures whether
+a fixed scale generalizes across directions and combined motion. The fit does
+not modify the published estimator or navigation TF. See the Phase 3 results
+for measured errors and the estimator decision.
+
 ## Phase 1 baseline and controller
 
 `baseline.launch` includes the original `jethexa_gazebo.launch`, including
