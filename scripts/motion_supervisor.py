@@ -141,7 +141,12 @@ class Supervisor:
             return
         index = message.name.index('jethexa')
         linear, angular = message.twist[index].linear, message.twist[index].angular
-        q = message.pose[index].orientation
+        pose = message.pose[index]
+        q = pose.orientation
+        if not all(map(math.isfinite, (
+                linear.x, linear.y, angular.x, angular.y, angular.z,
+                pose.position.z, q.x, q.y, q.z, q.w))):
+            return
         with self.lock:
             self.body_wall = time.monotonic()
             if (math.hypot(linear.x, linear.y) >= 0.02
