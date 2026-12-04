@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Provisional simulation settings, independent of real JetHexa LiDAR specs. -->
+  <xacro:arg name="scan_samples" default="721"/>
+  <xacro:arg name="scan_rate" default="10"/>
+  <xacro:arg name="scan_min_angle" default="-3.14159265359"/>
+  <xacro:arg name="scan_max_angle" default="3.14159265359"/>
+  <xacro:arg name="scan_min_range" default="0.12"/>
+  <xacro:arg name="scan_max_range" default="8.0"/>
+  <xacro:arg name="scan_range_resolution" default="0.01"/>
+
+  <gazebo reference="lidar_visual_link">
+    <sensor name="playroom_lidar" type="ray">
+      <always_on>true</always_on>
+      <update_rate>$(arg scan_rate)</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>$(arg scan_samples)</samples>
+            <resolution>1</resolution>
+            <min_angle>$(arg scan_min_angle)</min_angle>
+            <max_angle>$(arg scan_max_angle)</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>$(arg scan_min_range)</min>
+          <max>$(arg scan_max_range)</max>
+          <resolution>$(arg scan_range_resolution)</resolution>
+        </range>
+      </ray>
+      <plugin name="playroom_laser_ros" filename="libgazebo_ros_laser.so">
+        <topicName>/scan</topicName>
+        <frameName>lidar_visual_link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+</robot>

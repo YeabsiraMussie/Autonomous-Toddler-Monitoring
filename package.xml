@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>toddler_sim</name>
+  <version>0.1.0</version>
+  <description>JetHexa playroom simulation and diagnostics</description>
+  <maintainer email="simulation@example.invalid">Simulation project maintainers</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>controller_manager_msgs</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>jethexa_controller</exec_depend>
+  <exec_depend>jethexa_description</exec_depend>
+  <exec_depend>jethexa_gazebo</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>roslib</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>xacro</exec_depend>
+</package>

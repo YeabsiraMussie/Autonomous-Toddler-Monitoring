@@ -1,0 +1,31 @@
+Panels:
+  - Class: rviz/Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Ground grid
+      Enabled: true
+      Plane Cell Count: 10
+    - Class: rviz/RobotModel
+      Name: JetHexa
+      Enabled: true
+      Robot Description: robot_description
+    - Class: rviz/LaserScan
+      Name: Simulated LiDAR
+      Enabled: true
+      Topic: /scan
+      Queue Size: 10
+      Style: Points
+      Size (Pixels): 4
+      Color Transformer: FlatColor
+      Color: 255; 95; 25
+      Decay Time: 0
+  Global Options:
+    Fixed Frame: odom
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 6
+      Pitch: 0.9
+      Yaw: 0.8

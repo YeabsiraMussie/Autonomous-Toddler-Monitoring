@@ -1,0 +1,7 @@
+<launch>
+  <node pkg="toddler_sim" type="sim_gait.py" name="jethexa_controller" output="screen" required="true">
+    <param name="odom_enable" value="true"/>
+  </node>
+  <node pkg="jethexa_controller" type="tf_broadcaster.py" name="jethexa_tf"
+        ns="jethexa_controller" output="screen" required="true"/>
+</launch>
