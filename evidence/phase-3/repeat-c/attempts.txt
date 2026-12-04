@@ -1,0 +1,17 @@
+forward-05 0
+backward-05 0
+lateral-05 0
+rotate-05 0
+disconnect-05 0
+conflict-05 0
+estop-05 0
+combined-05 0
+validation-forward-05 0
+validation-backward-05 0
+validation-lateral-05 0
+validation-rotate-05 0
+validation-combined-05 0
+playroom-forward 0
+pause-01 0
+clock_reset-01 1
+controller_fault-01 0

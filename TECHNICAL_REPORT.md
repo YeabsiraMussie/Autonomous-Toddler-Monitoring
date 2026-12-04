@@ -5,7 +5,9 @@
 The vendor `cmd_vel` callback builds a `CmdVelGenerator` for every
 twist. The generator cycles indefinitely and computes foot height
 from the gait phase and configured lift. A zero twist changes the
-horizontal and yaw components to zero while retaining the 40 mm lift.
+horizontal and yaw components to zero while retaining the lift trajectory.
+An offline run measured 39.245 mm of maximum zero-twist foot lift and a
+cycle boundary every 100 generator ticks at the baseline 2 s period.
 Updates replace the active generator at a cycle boundary. The vendor
 `interrupt` argument does not interrupt its command-velocity loop.
 `Traveling.gait = -1` calls the asynchronous `stop_running` operation.
@@ -49,14 +51,24 @@ leg feedback and distinguishes it from service acknowledgement.
 
 `/odom/raw` integrates the currently applied gait parameters in 20 ms
 increments, even when physical translation or rotation differs. A queued
-twist changes the estimate at the gait boundary. The physics hold transition
-does not accumulate commanded motion in this estimate. The stock yaw
+twist changes the estimate at the gait boundary. A 0.8 s gait cycle
+therefore integrates 32 mm at 0.04 m/s or 0.144 rad at 0.18 rad/s,
+independent of the body trajectory. The physics hold transition does not
+accumulate commanded motion in this estimate. The stock yaw
 integrator rotates body-frame translation into its odometry frame.
 The supervisor does not subscribe to `/odom/filtered` and retains that
 command integration. `/simulation/ground_truth/odom` in the playroom and
 `/gazebo/model_states` are reference streams. Neither sources the estimated
 odometry or its TF. Body-frame comparison at each stream's initial pose
-removes constant world-origin and heading offsets.
+removes constant world-origin and heading offsets. The signs of the
+principal measured motions agree with the commanded axes, while in-place
+rotation includes unestimated planar drift. A constant frame offset
+does not account for the direction-dependent and combined-motion errors.
+Joint and body traces show ongoing dynamics as the integrated twist falls
+to zero. Foot slip is plausible under the vendor tibia contact model.
+The capture lacks contact-point forces and per-foot ground-relative
+velocities, so it cannot separate slip from servo tracking and stance
+transition dynamics.
 
 The independent validation uses longer motion commands than the calibration
 set. The offline candidate fits one zero-intercept gain per planar axis and

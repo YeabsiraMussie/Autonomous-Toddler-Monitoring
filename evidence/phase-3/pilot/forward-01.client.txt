@@ -1,0 +1,11 @@
+Unable to register with master node [http://127.0.0.1:15435]: master may not be running yet. Will keep trying.
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 365, in <module>
+    main()
+  File "scripts/qualify_motion.py", line 350, in main
+    trial(args, capture, result)
+  File "scripts/qualify_motion.py", line 233, in trial
+    and pub.get_num_connections() >= 2, 18, 'standing and feedback')
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for standing and feedback

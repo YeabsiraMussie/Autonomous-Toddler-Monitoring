@@ -118,7 +118,7 @@ Anyone with graph access can issue operator service requests or publish to
 Gazebo joint topics. Keep the graph local to the simulation.
 
 For a single bounded development trial, start a fresh supervised launch
-and use a unique output prefix:
+and use a unique output prefix.
 
 ```zsh
 mkdir -p evidence/runtime
@@ -126,7 +126,7 @@ rosrun toddler_sim qualify_motion.py forward evidence/runtime/phase3-forward
 ```
 
 To start a fresh launch for every repeat, shut down the interactive launch,
-then run from the package directory:
+then run the suite from the package directory.
 
 ```zsh
 scripts/qualify_suite.zsh evidence/runtime/phase3

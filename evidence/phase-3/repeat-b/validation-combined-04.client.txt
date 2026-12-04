@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 393, in main
+    trial(args, capture, result)
+  File "scripts/qualify_motion.py", line 312, in trial
+    wait_for(lambda: rospy.get_time() - elapsed_from >= 3.7, 15, 'stop observation')
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for stop observation
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 465, in _get_service_uri
+    self.uri = master.lookupService(self.resolved_name)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rosgraph/masterapi.py", line 327, in lookupService
+    return self._succeed(self.handle.lookupService(self.caller_id, service))
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rosgraph/masterapi.py", line 154, in _succeed
+    raise Error(msg)
+rosgraph.masterapi.MasterError: no provider
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 408, in <module>
+    main()
+  File "scripts/qualify_motion.py", line 400, in main
+    call('cancel', capture)
+  File "scripts/qualify_motion.py", line 141, in call
+    result = rospy.ServiceProxy('/motion/' + name, Trigger)()
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 442, in __call__
+    return self.call(*args, **kwds)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 502, in call
+    service_uri = self._get_service_uri(request)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 470, in _get_service_uri
+    raise ServiceException("service [%s] unavailable"%self.resolved_name)
+rospy.service.ServiceException: service [/motion/cancel] unavailable

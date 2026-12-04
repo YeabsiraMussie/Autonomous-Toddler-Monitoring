@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 388, in <module>
+    main()
+  File "scripts/qualify_motion.py", line 373, in main
+    trial(args, capture, result)
+  File "scripts/qualify_motion.py", line 265, in trial
+    if r['wall'] >= start['wall']), 5, 'child motion')
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for child motion

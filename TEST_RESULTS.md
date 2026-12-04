@@ -1,5 +1,188 @@
 # Test results
 
+## Phase 3 motion safety and odometry qualification
+
+Phase 3 used the Ubuntu 18.04.6, ROS Melodic and Gazebo 9 runtime,
+with the vendor empty world as the principal fixture and a separate
+furnished playroom run. The [development protocol](evidence/phase-3/PROTOCOL.md)
+predefined the criteria. The requested movement magnitudes remained
+0.04 m/s and 0.18 rad/s. Phase 3 used 0.7 simulation seconds of input
+for the principal tests with a 0.8 s gait period. Phase 1–2 used 0.7 wall
+seconds and a 2.0 s gait period.
+
+### Principal stopping trials
+
+A confirmed stop requires the final 0.5 sim seconds after the last
+violation to meet the 0.02 m/s planar body, 0.10 rad/s body angular
+speed and 0.10 rad/s per-leg-joint speed criteria. Final roll, pitch and
+height are checked against the protocol. Reported stop time is the start
+of that sustained interval. Confirmation requires another 0.5 sim seconds
+of observations.
+
+| Scenario | Expected stop / all attempts | Body and legs stopped / applied gait | Median / max dispatch (wall ms) | Median / max stop (sim s) | Median / max path (mm) | Max yaw / leg excursion (rad) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Forward cancel | 5/8 | 5/5 | 6.3 / 84.3 | 0.85 / 1.17 | 14.1 / 16.2 | 0.063 / 0.344 |
+| Backward cancel | 5/8 | 5/5 | 4.1 / 5.7 | 0.84 / 0.87 | 13.2 / 14.2 | 0.058 / 0.310 |
+| Lateral cancel | 5/5 | 5/5 | 8.3 / 9.5 | 0.73 / 0.76 | 20.0 / 22.2 | 0.004 / 0.352 |
+| Rotation cancel | 5/5 | 5/5 | 8.8 / 53.5 | 0.85 / 1.08 | 9.8 / 13.6 | 0.046 / 0.259 |
+| Publisher termination | 5/7 | 6/6 | 479 / 506 | 1.49 / 1.66 | 39.7 / 45.1 | 0.091 / 0.362 |
+| Conflicting inputs then cancel | 5/5 | 5/5 | 4.7 / 9.8 | 0.76 / 0.95 | 12.7 / 16.4 | 0.083 / 0.296 |
+| Emergency stop | 5/5 | 5/5 | 4.8 / 11.9 | 0.78 / 0.90 | 12.8 / 13.1 | 0.054 / 0.297 |
+
+The timing and excursion columns describe attempts with applied gait and a
+measured quantity. The early disconnect fault had already begun draining by
+publisher termination, so it has physical stop data and no termination-to-drain
+dispatch measurement. The [machine summary](evidence/phase-3/summary.json)
+includes sim dispatch and wall stop timing, distribution statistics and
+individual incomplete paths. Five starts per mode produced the intended
+motion and stop, with 35/43 overall scenario confirmations. Six forward or
+backward clients initialized before ROS had set simulation time and sent wall
+timestamps. The supervisor rejected their inputs and expired the lease. Those
+attempts remain in the denominator. Two disconnect attempts were affected by
+a feedback fault or an expiration before publisher termination in concurrent
+runs. Retests have distinct directories.
+
+For the baseline, only one of seven trials confirmed a stop with the
+older body-only criterion. Baseline backward took 3.08 sim s and 141 mm
+after recovery zero. Phase 3 backward maxima were 0.87 sim s and 14.3 mm
+after cancel, reductions of approximately 72% and 90%, respectively. Baseline
+disconnect advanced 123 mm net during the 2.57 sim s before recovery zero.
+Phase 3 used expiry without operator recovery input and all measured
+disconnect paths through stop were at most 45.1 mm. Metrics differ between
+those disconnect windows. The trial design changed both gait period and
+stop mechanism, so the experiment does not isolate their individual effects.
+The Phase 3 principal directional body onset ranged from 0.17 to 0.88 sim s
+against 0.22 to 0.68 sim s in the baseline set. Two rotational onsets occurred
+during gait drain. The shorter gait did not guarantee earlier body motion.
+
+All five conflict trials rejected second authorization and observed zero
+subscribers to the legacy velocity topics. Navigation and following traffic
+were sent alongside manual commands and produced no opposing applied twist.
+All five emergency-stop trials rejected motion while latched, accepted
+explicit reset, rejected input while disarmed, then accepted authorization
+and bounded motion. Residual movement between the latch and the completed
+gait stop remains observable.
+
+### Faults and runtime regression
+
+- After a one-second physics pause, the watchdog entered draining after
+  0.472 wall s with only 0.02 sim s elapsed. The loss of fresh feedback
+  latched a fault. The physical stop was confirmed after resuming physics,
+  at 0.85 sim s and 1.97 wall s from the request.
+- Oversized diagonal and yaw inputs were clamped to the configured magnitudes.
+  A replay with old stamps could not renew the lease. Expiry dispatched
+  after 0.470 wall s, and the body and legs stopped in 1.66 sim s and 41.6 mm.
+- Stopping a Gazebo leg position controller produced a latched feedback
+  fault in 0.249 wall s. The body ended upright, but its leg excursion
+  reached 1.275 rad and the joint-speed window failed. Motion inhibition
+  worked and a standing hold could not be verified with that controller
+  unavailable.
+- The playroom forward trial stopped in 0.81 sim s and 11.0 mm. The
+  supervised launch delivered 721 LiDAR rays, correct wall and block
+  returns and a transform at the scan timestamp. The captured adjacent scan
+  period was 0.100 s. See the [scan capture](evidence/phase-3/lidar-retry/scan.txt).
+- The 0.5 s timeout is a workable provisional bound for the normal bounded
+  trials. The concurrent four-core VM runs also showed watchdog or
+  feedback trips under heavy scheduling delay. The timeout remains
+  provisional until availability and fault recovery can be repeated
+  under the target workload.
+
+- A backward clock jump revoked authorization and latched in 38 ms wall
+  time in the corrected probe. The stand routine ran, but the capture
+  contained zero fresh joint-state samples after reset. Reset and
+  reauthorization were rejected. An earlier probe saw body and raw
+  odometry continue while joint stamps stopped updating. A Gazebo
+  relaunch is the supported recovery from this state.
+
+### Preliminary targets for this simulator
+
+| Quantity | Proposed bounded development limit | Basis |
+| --- | --- | --- |
+| Explicit stop dispatch | At most 100 ms wall | Largest observed explicit dispatch was 84.3 ms under concurrent load. |
+| Cancel or emergency stop with all leg controllers available | At most 1.3 sim s and 30 mm to sustained stop | Observed maxima were 1.17 sim s and 22.2 mm. A 0.8 s cycle leaves the remaining allowance for settling. |
+| Expiry or publisher termination with all leg controllers available | At most 0.55 wall s to dispatch and 1.8 sim s and 55 mm from request to sustained stop | A 0.5 s lease, plus gait drain and settling. Observed maxima were 0.506 wall s, 1.66 sim s and 45.1 mm. |
+| Residual movement and stance | Peak yaw excursion at most 0.12 rad, largest leg excursion at most 0.45 rad, and the sustained posture criterion | Normal principal maxima were 0.091 and 0.362 rad. Controller-loss behavior exceeded the leg limit. |
+| Held-out odometry | Median endpoint error at most 20 mm and 0.05 rad in each motion profile, with at least 20% median reduction when raw exceeds those limits | Translation spans tens of millimetres in these profiles and yaw excursions in some modes are small. Test larger bounded displacements before making percentage error a release gate. |
+
+These limits apply to the specified bounded Gazebo trials. They are
+engineering development targets and provide no validated toddler-safety
+or physical-platform limits.
+
+### Independent odometry validation
+
+The short calibration set and held-out longer set each contributed five
+usable trials per profile. Training required 31 attempts, with six unusable
+startup-clock trials. Validation required 29 attempts, with four startup,
+early-stop or observation failures. The captures retain incomplete
+measurements. The tables describe the usable profiles and the machine
+summary lists the incomplete cases. Displacements use each stream's
+initial body heading as the frame. Values in the first table are medians,
+with sample standard deviation in parentheses to show repeatability.
+
+| Profile | Gazebo Δx, Δy (mm) | Gazebo Δyaw (rad) | Raw median Δx, Δy, Δyaw (mm, mm, rad) |
+| --- | ---: | ---: | ---: |
+| Forward | 25.2 (3.7), 10.4 (5.0) | −0.009 (0.003) | 64.0, 0.0, 0.000 |
+| Backward | −23.6 (2.5), 5.3 (1.4) | 0.011 (0.004) | −64.0, 0.0, 0.000 |
+| Lateral | −0.3 (0.9), 44.9 (2.7) | −0.000 (0.004) | 0.0, 64.0, 0.000 |
+| In-place rotation | −0.2 (3.8), 9.1 (2.8) | 0.042 (0.012) | 0.0, 0.0, 0.288 |
+| Combined | 4.3 (2.5), 26.0 (3.5) | 0.018 (0.003) | 37.9, 50.5, 0.288 |
+
+The offline candidate independently scales x, y and yaw by 0.549,
+0.885 and 0.166. It was fitted only on the 25 usable short profiles.
+Endpoint translation error is the magnitude of the signed planar error.
+Yaw angular error is the absolute wrapped difference. Relative error
+divides by the magnitude of the measured displacement and is reported
+above 5 mm for translation and 0.02 rad for yaw. Peak drift is the
+largest raw pose error within the trial window. Held-out median values
+are shown below.
+
+| Profile | Linear error raw → fit (mm) | Angular error raw → fit (rad) | Raw relative linear / yaw error | Raw peak drift (mm, rad) |
+| --- | ---: | ---: | ---: | ---: |
+| Forward | 39.4 → 13.2 | 0.009 → 0.009 | 153% / — | 40.6, 0.064 |
+| Backward | 40.6 → 12.2 | 0.011 → 0.011 | 170% / — | 41.1, 0.063 |
+| Lateral | 19.1 → 11.7 | 0.005 → 0.005 | 42% / — | 20.3, 0.005 |
+| In-place rotation | 10.0 → 10.0 | 0.246 → 0.009 | 100% / 587% | 12.0, 0.268 |
+| Combined | 40.8 → 25.6 | 0.270 → 0.030 | 165% / 1,131% (2 trials) | 42.0, 0.272 |
+
+The original rotation trial reported 0.360 rad raw and 0.132 rad Gazebo.
+Phase 3 retained the command-integrated estimate and found a 0.246 rad
+median raw yaw error in held-out rotations. Different periods and command
+durations limit direct cross-phase comparisons. The diagonal candidate
+reduces the yaw overestimate strongly and improves the median translation
+errors in the profiles that translate. Combined translation remains above
+the 20 mm proposed target, while in-place lateral drift and undesired yaw
+during straight motion are outside the model's ability to estimate.
+The fit is diagnostic only and the live estimate remains raw.
+
+The 0.8 s period quantizes raw integration into 32 mm or 0.144 rad increments
+at the tested limits, when a cancellation waits for the current cycle.
+Gazebo movement continues during the measured settling interval as raw
+twist drops to zero. Body-frame alignment removes fixed axis offsets and
+the measured directions agree with the intended axes. Uncommanded
+translation in rotation and profile-dependent errors point to contact and
+controller dynamics. The captures cannot quantify foot slip independently.
+The next estimator experiment should evaluate joint kinematics with contact
+qualification and yaw sensing, using Gazebo solely as the independent
+reference. These short profiles establish local accumulation and
+repeatability. They do not measure longer-run drift.
+
+### Phase 3 acceptance
+
+| Criterion | Result | Evidence |
+| --- | --- | --- |
+| One authorized source and no project velocity bypass | Met in development trials | 5/5 conflict cases, no legacy velocity subscribers and no opposing applied twist. |
+| Expired, delayed and disconnected commands | Partial | The stale replay and wall-clock pause probes passed. Five termination-triggered stops were confirmed in seven attempts. Two additional attempts faulted or expired before the intended termination event under concurrent load. |
+| Emergency latch, reset and reauthorization | Met for command gating | All five trials rejected newer commands while latched and while disarmed after reset. Motion resumed after explicit authorization. Physical motion continued during the gait drain. |
+| Stops confirmed in every repeated scenario | Unmet | 35/43 expected principal scenario stops. The body-and-legs window held in all 36 applied principal trials, including one prematurely expired trial. |
+| Reduced stop time and distance | Met under tested motion and healthy controllers | Baseline backward 3.08 s and 141 mm. Phase 3 worst backward 0.87 s and 14.3 mm. |
+| Stable stationary hold | Met with healthy controllers, unmet in fault recovery | Normal stops held the stance. A disabled leg controller prevented confirmation. A clock reset removed fresh joint feedback. |
+| Improved independent linear and angular odometry | Partial offline, unmet live | Five usable validation trials per profile. Fixed gains improved several errors, but the combined case missed the translation target and the live estimate remains raw. |
+| Preserve simulation and LiDAR TF | Met | Package built with catkin. Both launches parsed, and the playroom scan resolved the complete TF chain at its scan timestamp. |
+
+**Keep development in Phase 3.** Qualify stop recovery from
+controller and communication faults and validate a measured-motion odometry
+alternative before proceeding to SLAM. No later phase has been started.
+
 ## Phase 1 and 2 runtime validation
 
 The workspace-write session created and bound IPv4 TCP and UDP sockets,

@@ -1,0 +1,4 @@
+Node: /jethexa_controller
+URI: rosrpc://127.0.0.1:45455
+Type: std_srvs/Trigger
+Args: 

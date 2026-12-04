@@ -1,0 +1,11 @@
+[WARN] [1796408714.576747]: wait_for_service(/motion/cancel): failed to contact, will keep trying
+[WARN] [1796408724.603851]: wait_for_service(/motion/cancel): failed to contact, will keep trying
+Unable to register with master node [http://127.0.0.1:15445]: master may not be running yet. Will keep trying.
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 365, in <module>
+    main()
+  File "scripts/qualify_motion.py", line 342, in main
+    rospy.wait_for_service('/motion/cancel', timeout=18)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 148, in wait_for_service
+    raise ROSException("timeout exceeded while waiting for service %s"%resolved_name)
+rospy.exceptions.ROSException: timeout exceeded while waiting for service /motion/cancel

@@ -11,7 +11,7 @@ from pathlib import Path
 MOTION = ('forward', 'backward', 'lateral', 'rotate', 'combined')
 METRICS = ('stop_request_latency_wall_s', 'stop_request_latency_sim_s', 'stop_sim_s',
            'stop_wall_s', 'stop_path_m', 'observed_path_m', 'residual_yaw_rad',
-           'residual_leg_excursion_rad')
+           'residual_leg_excursion_rad', 'body_onset_sim_s')
 
 
 def stats(values):
@@ -79,12 +79,28 @@ def load_attempt(directory, case):
     reasons = []
     raw = directory / (case + '.jsonl.gz')
     if raw.exists():
-        requested = ended = False
+        started = requested = ended = False
+        input_stamp = before_input = None
         try:
             with gzip.open(str(raw), 'rt') as source:
                 for line in source:
                     event = json.loads(line)
-                    if event['kind'] == 'stop_request':
+                    kind = event['kind']
+                    if kind == 'trial_start':
+                        started = True
+                    if kind == 'input' and started and not requested and input_stamp is None:
+                        if event['values']['topic'] == '/motion/manual/cmd_vel':
+                            input_stamp = event['sim']
+                    if kind == 'body' and input_stamp is None:
+                        before_input = event['values']
+                    if (kind == 'body' and before_input and input_stamp is not None
+                            and not ended and 'body_onset_sim_s' not in row):
+                        x, y, _, yaw, *_ = event['values']
+                        angle = yaw - before_input[3]
+                        if (math.hypot(x-before_input[0], y-before_input[1]) >= 0.005
+                                or abs(math.atan2(math.sin(angle), math.cos(angle))) >= 0.02):
+                            row['body_onset_sim_s'] = event['sim'] - input_stamp
+                    if kind == 'stop_request':
                         requested = True
                     if event['kind'] == 'observation_end':
                         ended = True
@@ -109,6 +125,8 @@ def load_attempt(directory, case):
     if mode == 'clock_reset':
         # The request and stop samples belong to different simulation time epochs.
         row['stop_sim_s'] = row['stop_request_latency_sim_s'] = None
+        if row.get('body_onset_sim_s', 0) < 0:
+            row['body_onset_sim_s'] = None
     if mode == 'stale_limits':
         row['scenario_confirmed'] &= (row.get('limits_applied', False)
                                       and row.get('stale_replay_expired', False))

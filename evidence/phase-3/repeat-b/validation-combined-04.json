@@ -1,0 +1,7 @@
+{
+  "cancel_accepted": true,
+  "completed": false,
+  "duration": 1.4,
+  "error": "RuntimeError('Timed out waiting for stop observation',)",
+  "mode": "combined"
+}

@@ -1,0 +1,3 @@
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+Simulation time is disabled
+Unable to register with master node [http://127.0.0.1:15425]: master may not be running yet. Will keep trying.

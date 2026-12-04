@@ -1,0 +1,9 @@
+Ubuntu 18.04.6 LTS
+melodic
+Gazebo multi-robot simulator, version 9.0.0
+Copyright (C) 2012 Open Source Robotics Foundation.
+Released under the Apache 2 License.
+http://gazebosim.org
+
+
+catkin_tools 0.6.1 (C) 2014-2026 Open Source Robotics Foundation

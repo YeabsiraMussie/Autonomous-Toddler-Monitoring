@@ -1,0 +1,2 @@
+vx=40 mm/s boundaries=[100, 200] max_foot_lift=39.986 mm
+vx=0 mm/s boundaries=[100, 200] max_foot_lift=39.245 mm

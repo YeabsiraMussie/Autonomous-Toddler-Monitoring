@@ -1,0 +1,6 @@
+{
+  "completed": false,
+  "duration": 0.7,
+  "error": "RuntimeError('Manual authorization failed',)",
+  "mode": "clock_reset"
+}
