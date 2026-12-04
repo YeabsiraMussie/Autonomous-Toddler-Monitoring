@@ -66,8 +66,10 @@ The vendor gait generator uses 100 phases for a nominal 2 s tripod cycle.
 Both velocity topics invoke the same callback and store the next generator in
 the same slot. An active generator switches at its cycle boundary. A zero
 Twist queues another generator with zero requested planar velocity and
-unchanged step height. Code inspection therefore predicts a delayed transition
-and leaves open whether leg cycling or body drift continues at zero. There is
+unchanged step height. An offline generator probe measured 39.245 mm of peak
+foot lift at zero commanded speed and a boundary every 100 phases. Code
+inspection predicts a delayed transition to that stepping pattern. The
+physical response and body drift require Gazebo measurements. There is
 no command-age check in the gait loop or callback. The latest generator can
 continue cycling after the source disappears. Commands on either input can
 replace the pending generator based on callback order. These are

@@ -9,6 +9,7 @@
 | Launch parsing | `roslaunch --nodes` listed the expected baseline and playroom nodes, including the optional Gazebo GUI and RViz when requested. |
 | SDF parsing | The installed SDFormat library parsed the custom world and converted both expanded URDFs. The vendor baseline converts to a dynamic model. The playroom conversion retains the ray sensor, plugin, topic, frame, range, angle settings and mount. |
 | Sensor plugin | The local plugin file exists. Its RayPlugin dependency is supplied by the Gazebo 9 plugin directory when Gazebo's environment is sourced. |
+| Vendor generator probe | Both 40 mm/s and zero velocity reached cycle boundaries at phases 100 and 200. Peak output foot lift was 39.986 mm and 39.245 mm respectively. This measured generated targets without Gazebo physics. |
 | Script syntax | Python 3 compiled all scripts. Python 2 compiled the reference odometry and scan-check scripts. |
 | Manufacturer source | All work was confined to the new package, generated catkin build metadata and temporary diagnostics. The manufacturer launch is included unchanged. |
 
@@ -26,7 +27,7 @@
 | Valid scan, simulation timestamps, wall and obstacle returns, RViz | No runtime evidence |
 
 No ROS or Gazebo processes were observed during the preflight process
-inspection. Baseline launch failed in ROS network-interface discovery with
+inspection. Both the baseline and playroom launches failed in ROS network-interface discovery with
 `OSError: [Errno 1] Operation not permitted`. Creating an IPv4 socket for a
 loopback-only bind failed with the same permission error. `rosparam get
 /use_sim_time` could not communicate with a master. The standalone `gz sdf`
@@ -50,6 +51,7 @@ g++ evidence/sdf_check.cc -o /tmp/toddler-sdf-check $(pkg-config --cflags --libs
 /tmp/toddler-sdf-check worlds/playroom.world > /tmp/toddler-playroom-world.sdf
 rg -n '<static>|playroom_lidar|libgazebo_ros_laser' /tmp/toddler-*-model.sdf
 python3 -m py_compile scripts/*.py
+python3 evidence/probe_gait.py
 python2 -m py_compile scripts/check_scan.py scripts/reference_odom.py
 ldd /opt/ros/melodic/lib/libgazebo_ros_laser.so
 ```
