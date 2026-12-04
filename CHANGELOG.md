@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 2R design review
+
+- Created the editable 5 × 4 m Sweet Home 3D playroom, dimensioned floor plan
+  and two interior renders with embedded local assets.
+- Recorded furniture dimensions and attribution, VM compatibility, and a
+  preliminary JetHexa foot sweep from the installed kinematics library.
+- Reached the design review gate before the Gazebo export and runtime stages.
+
 ## Phase 3 development
 
 - Default project bring-up uses an exclusive stamped-command lease and a

@@ -6,6 +6,12 @@ packages remain in the existing workspace. See [test results](TEST_RESULTS.md)
 for the current verification status and [technical report](TECHNICAL_REPORT.md)
 for the controller and TF details.
 
+## Phase 2R design review
+
+The [realistic playroom design](design/phase-2r/ROOM_DESIGN.md) includes the editable
+Sweet Home 3D project, dimensioned plan, two interior renders and build instructions.
+This branch is at the visual review gate before Gazebo integration.
+
 ## Build and start
 
 Run these commands in two Zsh terminals inside the JetHexa Ubuntu VM. Leave

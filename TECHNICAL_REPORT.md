@@ -1,5 +1,13 @@
 # Technical report
 
+## Phase 2R environment design
+
+The Stage A and B results are recorded in the [room design review](design/phase-2r/ROOM_DESIGN.md).
+Sweet Home 3D 7.5 successfully saved and reopened the room on Ubuntu 18.04
+using its bundled Java. The design review includes two software-rendered interior
+views and an offline sampling of the installed gait's foot-center envelope.
+Gazebo conversion and comparative performance trials are pending design approval.
+
 ## Phase 3 motion control
 
 The vendor `cmd_vel` callback builds a `CmdVelGenerator` for every
