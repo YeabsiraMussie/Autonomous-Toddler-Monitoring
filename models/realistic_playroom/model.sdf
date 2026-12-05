@@ -42,11 +42,11 @@
           </friction>
         </surface>
       </collision>
-      <visual name="landing">
-        <pose>-1.5 -2.59 -0.05 0 0 0</pose>
+      <visual name="doorway_floor_and_landing">
+        <pose>-1.5 -2.515 -0.05 0 0 0</pose>
         <geometry>
           <box>
-            <size>1.04 0.88 0.1</size>
+            <size>1.04 1.03 0.1</size>
           </box>
         </geometry>
         <material>

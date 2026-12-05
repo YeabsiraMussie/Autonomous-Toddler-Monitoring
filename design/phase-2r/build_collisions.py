@@ -78,8 +78,13 @@ def room():
     element(mesh,"uri","model://realistic_playroom/meshes/playroom.dae")
     box(structure,"slab",-15,515,-15,415,-10,0)
     # A level apron outside the clear doorway permits bounded crossing trials.
-    proxy(structure,"landing",(100,459,-5),(104,88,10),
-          color="0.66 0.60 0.51 1")
+    proxy(structure,"landing",(100,459,-5),(104,88,10))
+    apron = element(structure,"visual",name="doorway_floor_and_landing")
+    element(apron,"pose","-1.5 -2.515 -0.05 0 0 0")
+    geometry(apron,"box",(104,103,10))
+    finish = element(apron,"material")
+    for key in ("ambient","diffuse"):
+        element(finish,key,"0.66 0.60 0.51 1")
     box(structure,"ceiling",0,500,0,400,250,255)
     box(structure,"east",500,515,-15,415,0,250)
     box(structure,"west",-15,0,-15,415,0,250)
