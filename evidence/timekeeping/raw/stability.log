@@ -1,0 +1,16 @@
+begin basic-headless 2026-12-05T12:17:26-08:00
+launch shutdown status 0
+end basic-headless 2026-12-05T12:22:42-08:00
+begin realistic-headless 2026-12-05T12:22:42-08:00
+launch shutdown status 0
+end realistic-headless 2026-12-05T12:27:59-08:00
+begin realistic-gazebo 2026-12-05T12:27:59-08:00
+launch shutdown status 0
+end realistic-gazebo 2026-12-05T12:33:32-08:00
+begin realistic-both 2026-12-05T12:33:32-08:00
+launch shutdown status 0
+end realistic-both 2026-12-05T12:39:04-08:00
+begin realistic-both-long 2026-12-05T12:39:04-08:00
+launch shutdown status 0
+end realistic-both-long 2026-12-05T12:54:37-08:00
+all disarmed windows complete

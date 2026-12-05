@@ -10,16 +10,17 @@ for the controller and TF details.
 
 The [approved design and conversion notes](design/phase-2r/ROOM_DESIGN.md)
 cover the editable home, source export, Gazebo geometry and asset credits.
-The [acceptance report](evidence/phase-2r/ACCEPTANCE.md) covers validation,
-performance and screenshots.
+The [acceptance report](evidence/phase-2r/ACCEPTANCE.md) covers the original
+validation, performance and screenshots. See the [timekeeping follow-up](evidence/timekeeping/REPORT.md)
+for the feedback-fault remedy, stable-demo qualification and supervisor diagnostics.
 
 Build a separate catkin overlay over the already built JetHexa workspace.
 Keep the overlay and Phase 2R worktree outside the original `src` tree.
 
 ```zsh
-mkdir -p ~/jethexa_vm/phase-2r-overlay/src
-ln -s ~/jethexa_vm/phase-2r ~/jethexa_vm/phase-2r-overlay/src/toddler_sim
-cd ~/jethexa_vm/phase-2r-overlay
+mkdir -p /tmp/jethexa-phase2r-demo/src
+cd /tmp/jethexa-phase2r-demo
+[[ -e src/toddler_sim ]] || ln -s ~/jethexa_vm/phase-2r src/toddler_sim
 catkin config --extend ~/jethexa_vm/devel --install
 catkin build toddler_sim --no-deps
 ```
@@ -29,15 +30,17 @@ are free before starting the launch and keep the published ROS and Gazebo
 endpoints on loopback.
 
 ```zsh
-source ~/jethexa_vm/phase-2r-overlay/install/setup.zsh
+source /tmp/jethexa-phase2r-demo/install/setup.zsh
 source /usr/share/gazebo/setup.sh
 export TODDLER_SIM_ROS_PORT=17525 TODDLER_SIM_GAZEBO_PORT=17526
 export ROS_MASTER_URI=http://127.0.0.1:${TODDLER_SIM_ROS_PORT}
 export GAZEBO_MASTER_URI=http://127.0.0.1:${TODDLER_SIM_GAZEBO_PORT}
 export ROS_IP=127.0.0.1 GAZEBO_IP=127.0.0.1
+export GAZEBO_MODEL_DATABASE_URI=file:///usr/share/gazebo-9/models
+export ROS_HOME=/tmp/jethexa-phase2r-demo/ros ROS_LOG_DIR=/tmp/jethexa-phase2r-demo/ros/log
 unset ROS_HOSTNAME
-python3 ~/jethexa_vm/phase-2r/scripts/check_ports.py
-roslaunch toddler_sim realistic_playroom.launch gui:=true rviz:=true
+python3 ~/jethexa_vm/phase-2r/scripts/check_ports.py &&
+  roslaunch toddler_sim realistic_playroom.launch gui:=true rviz:=true
 ```
 
 Stop the running launch with Ctrl+C before switching variants:
@@ -161,6 +164,12 @@ the active publisher, with X/Y in m/s and yaw in rad/s relative to the body.
 Configure the 0.5 s dual-clock command timeout, 0.04 m/s planar magnitude cap,
 0.18 rad/s yaw cap and 0.8 s gait cycle in
 [`config/motion.yaml`](config/motion.yaml).
+
+`rostopic echo -n 1 /motion/status` shows the current state. A feedback or
+clock-reset latch retains its `fault_detail` during subsequent transitions.
+Authorization denials return JSON in the Trigger response's `message` with
+the applicable `reasons`, health ages, and standing checks. The timing
+parameters are under `/jethexa_controller`.
 
 The default launch exposes no vendor velocity, traveling, pose or action
 ingress. The lease is task-level arbitration on the isolated ROS 1 graph.

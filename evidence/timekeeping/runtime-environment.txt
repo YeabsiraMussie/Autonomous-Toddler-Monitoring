@@ -1,0 +1,20 @@
+NAME="Ubuntu"
+VERSION="18.04.6 LTS (Bionic Beaver)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 18.04.6 LTS"
+VERSION_ID="18.04"
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+VERSION_CODENAME=bionic
+UBUNTU_CODENAME=bionic
+5.4.0-150-generic
+4
+MemTotal:        8117340 kB
+MemFree:         2212432 kB
+gazebo9	9.0.0+dfsg5-3ubuntu1+ppa2
+open-vm-tools	2:11.0.5-4ubuntu0.18.04.2
+ros-melodic-ros-base	1.4.1-0bionic.20220517.192906
+systemd	237-3ubuntu10.57

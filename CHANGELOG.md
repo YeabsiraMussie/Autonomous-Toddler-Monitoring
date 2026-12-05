@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 2R timekeeping and diagnostics
+
+- Retained Ubuntu time synchronization and disabled VMware Tools periodic sync.
+- Added transition-only supervisor fault details and specific authorization-denial reasons.
+- Recorded the disarmed timekeeping comparison and supervised follow-up.
+
 ## Phase 2R Gazebo integration
 
 - Exported the approved native home and converted the visual geometry and oak
