@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="fallen_chair">
+    <static>true</static>
+    <link name="prop">
+      <collision name="seat">
+        <pose>1.12 0.59 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.29 0.03 0.28</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="seat">
+        <pose>1.12 0.59 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.29 0.03 0.28</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.52 0.29 1</ambient>
+          <diffuse>0.69 0.52 0.29 1</diffuse>
+        </material>
+      </visual>
+      <collision name="back">
+        <pose>1.12 0.34 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.26 0.09 0.05</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="back">
+        <pose>1.12 0.34 0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.26 0.09 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.52 0.29 1</ambient>
+          <diffuse>0.69 0.52 0.29 1</diffuse>
+        </material>
+      </visual>
+      <collision name="leg_0">
+        <pose>1 0.66 0.03 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.39 0.04</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="leg_0">
+        <pose>1 0.66 0.03 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.39 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.52 0.29 1</ambient>
+          <diffuse>0.69 0.52 0.29 1</diffuse>
+        </material>
+      </visual>
+      <collision name="leg_1">
+        <pose>1 0.66 0.24 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.24 0.04</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="leg_1">
+        <pose>1 0.66 0.24 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.24 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.52 0.29 1</ambient>
+          <diffuse>0.69 0.52 0.29 1</diffuse>
+        </material>
+      </visual>
+      <collision name="leg_2">
+        <pose>1.24 0.66 0.03 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.39 0.04</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="leg_2">
+        <pose>1.24 0.66 0.03 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.39 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.52 0.29 1</ambient>
+          <diffuse>0.69 0.52 0.29 1</diffuse>
+        </material>
+      </visual>
+      <collision name="leg_3">
+        <pose>1.24 0.66 0.24 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.24 0.04</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="leg_3">
+        <pose>1.24 0.66 0.24 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.24 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.69 0.52 0.29 1</ambient>
+          <diffuse>0.69 0.52 0.29 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

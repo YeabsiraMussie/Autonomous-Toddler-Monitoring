@@ -7,4 +7,4 @@ install(PROGRAMS scripts/sim_gait.py scripts/motion_supervisor.py scripts/refere
                  scripts/measure_motion.py scripts/qualify_motion.py scripts/summarize_phase3.py
                  scripts/check_scan.py scripts/check_ports.py
         DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
-install(DIRECTORY launch config worlds urdf rviz DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+install(DIRECTORY launch config worlds urdf rviz models DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})

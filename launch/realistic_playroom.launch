@@ -1,0 +1,56 @@
+<launch>
+  <arg name="variant" default="standard" doc="standard or hazard_test"/>
+  <arg name="hazards_default" value="$(eval {'standard': 'false', 'hazard_test': 'true'}[arg('variant')])"/>
+  <arg name="spawn_x" default="-0.15"/>
+  <arg name="spawn_y" default="-1.0"/>
+  <arg name="spawn_yaw" default="1.5707963"/>
+  <env name="GAZEBO_MODEL_PATH" value="$(find toddler_sim)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+  <env name="GAZEBO_MODEL_DATABASE_URI" value="file:///usr/share/gazebo-9/models"/>
+  <arg name="gui" default="false"/>
+  <arg name="rviz" default="false"/>
+  <arg name="scan_samples" default="721"/>
+  <arg name="scan_rate" default="10"/>
+  <arg name="scan_min_angle" default="-3.14159265359"/>
+  <arg name="scan_max_angle" default="3.14159265359"/>
+  <arg name="scan_min_range" default="0.12"/>
+  <arg name="scan_max_range" default="8.0"/>
+  <arg name="scan_range_resolution" default="0.01"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find toddler_sim)/worlds/realistic_playroom.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="server_required" value="true"/>
+  </include>
+  <param name="robot_description" command="$(find xacro)/xacro '$(find toddler_sim)/urdf/playroom.urdf.xacro'
+    scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
+    scan_min_angle:=$(arg scan_min_angle) scan_max_angle:=$(arg scan_max_angle)
+    scan_min_range:=$(arg scan_min_range) scan_max_range:=$(arg scan_max_range)
+    scan_range_resolution:=$(arg scan_range_resolution)"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="urdf_spawner"
+        args="-urdf -model jethexa -param robot_description -x $(arg spawn_x) -y $(arg spawn_y) -Y $(arg spawn_yaw)" output="screen"/>
+  <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
+  <include file="$(find toddler_sim)/launch/gait.launch">
+  </include>
+  <node pkg="toddler_sim" type="reference_odom.py" name="gazebo_reference_odom"/>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="playroom_rviz"
+        args="-d $(find toddler_sim)/rviz/playroom.rviz"/>
+  <arg name="scattered_toys" default="$(arg hazards_default)"/>
+  <node if="$(arg scattered_toys)" pkg="gazebo_ros" type="spawn_model" name="spawn_scattered_toys"
+        args="-sdf -file $(find toddler_sim)/models/hazards/scattered_toys.sdf -model scattered_toys" output="screen"/>
+  <arg name="fallen_chair" default="$(arg hazards_default)"/>
+  <node if="$(arg fallen_chair)" pkg="gazebo_ros" type="spawn_model" name="spawn_fallen_chair"
+        args="-sdf -file $(find toddler_sim)/models/hazards/fallen_chair.sdf -model fallen_chair" output="screen"/>
+  <arg name="loose_cable" default="$(arg hazards_default)"/>
+  <node if="$(arg loose_cable)" pkg="gazebo_ros" type="spawn_model" name="spawn_loose_cable"
+        args="-sdf -file $(find toddler_sim)/models/hazards/loose_cable.sdf -model loose_cable" output="screen"/>
+  <arg name="small_object_cluster" default="$(arg hazards_default)"/>
+  <node if="$(arg small_object_cluster)" pkg="gazebo_ros" type="spawn_model" name="spawn_small_object_cluster"
+        args="-sdf -file $(find toddler_sim)/models/hazards/small_object_cluster.sdf -model small_object_cluster" output="screen"/>
+  <arg name="hot_liquid_proxy" default="$(arg hazards_default)"/>
+  <node if="$(arg hot_liquid_proxy)" pkg="gazebo_ros" type="spawn_model" name="spawn_hot_liquid_proxy"
+        args="-sdf -file $(find toddler_sim)/models/hazards/hot_liquid_proxy.sdf -model hot_liquid_proxy" output="screen"/>
+  <arg name="sharp_object_proxy" default="$(arg hazards_default)"/>
+  <node if="$(arg sharp_object_proxy)" pkg="gazebo_ros" type="spawn_model" name="spawn_sharp_object_proxy"
+        args="-sdf -file $(find toddler_sim)/models/hazards/sharp_object_proxy.sdf -model sharp_object_proxy" output="screen"/>
+</launch>

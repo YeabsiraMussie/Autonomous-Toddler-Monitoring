@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="sharp_object_proxy">
+    <static>true</static>
+    <link name="prop">
+      <collision name="inert_visual_marker">
+        <pose>0.9 0.96 0.005 0 0 0.4</pose>
+        <geometry>
+          <box>
+            <size>0.13 0.02 0.01</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="inert_visual_marker">
+        <pose>0.9 0.96 0.005 0 0 0.4</pose>
+        <geometry>
+          <box>
+            <size>0.13 0.02 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.52 0.57 0.61 1</ambient>
+          <diffuse>0.52 0.57 0.61 1</diffuse>
+        </material>
+      </visual>
+      <collision name="handle">
+        <pose>0.96 0.93 0.01 0 0 0.4</pose>
+        <geometry>
+          <box>
+            <size>0.05 0.03 0.02</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="handle">
+        <pose>0.96 0.93 0.01 0 0 0.4</pose>
+        <geometry>
+          <box>
+            <size>0.05 0.03 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.16 0.15 0.14 1</ambient>
+          <diffuse>0.16 0.15 0.14 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

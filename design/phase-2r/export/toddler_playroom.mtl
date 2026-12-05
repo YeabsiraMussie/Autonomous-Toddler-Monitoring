@@ -1,0 +1,165 @@
+# Phase 2R approved room. Centimetres, Y up, positive Z south.
+
+newmtl wall_0_1
+illum 1
+Ka 0.95294 0.92941 0.88627
+Kd 0.95294 0.92941 0.88627
+Ks 0 0 0
+Ns 1
+Ni 1
+d 1
+
+newmtl wall_0_3
+illum 1
+Ka 0.91765 0.89412 0.84706
+Kd 0.91765 0.89412 0.84706
+Ks 0 0 0
+Ns 1
+Ni 1
+d 1
+
+newmtl room_29
+illum 1
+Ka 0.2 0.2 0.2
+Kd 1 1 1
+Ks 0 0 0
+Ns 1
+Ni 1
+d 1
+map_Kd toddler_playroom_room_29.png
+
+newmtl room_30
+illum 1
+Ka 0.97255 0.95686 0.92549
+Kd 0.97255 0.95686 0.92549
+Ks 0 0 0
+Ns 1
+Ni 1
+d 1
+
+newmtl white
+illum 2
+Ka 0.4 0.4 0.4
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 60
+
+newmtl flltgrey
+illum 1
+Ka 0.5224 0.5224 0.5224
+Kd 0.8245 0.8245 0.8245
+Ks 0 0 0
+Ns 1
+d 0.5
+
+newmtl yellow_green
+illum 2
+Ka 0 0 0
+Kd 0.1875 0.4082 0.0017
+Ks 0.1878 0.1878 0.1878
+Ns 91.47
+
+newmtl flbrown
+illum 1
+Ka 0.0571 0.0066 0.0011
+Kd 0.1102 0.012 0.0013
+Ks 0 0 0
+Ns 1
+
+newmtl amber
+illum 2
+Ka 0.0531 0.0531 0.0531
+Kd 0.5755 0.2678 0
+Ks 0.3 0.3 0.3
+Ns 60
+
+newmtl oak
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.7804 0.6314 0.4314
+Ks 0 0 0
+Ns 1
+
+newmtl cream
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.9529 0.9294 0.8863
+Ks 0 0 0
+Ns 1
+
+newmtl sage
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.5961 0.6706 0.5843
+Ks 0 0 0
+Ns 1
+
+newmtl mustard
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.8706 0.7412 0.5451
+Ks 0 0 0
+Ns 1
+
+newmtl pillow
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.7255 0.7765 0.6824
+Ks 0 0 0
+Ns 1
+
+newmtl edge
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.6784 0.5176 0.3373
+Ks 0 0 0
+Ns 1
+
+newmtl blue
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.7647 0.8392 0.8863
+Ks 0 0 0
+Ns 1
+
+newmtl ink
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.2196 0.1804 0.1529
+Ks 0 0 0
+Ns 1
+
+newmtl coral
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.7843 0.5333 0.4627
+Ks 0 0 0
+Ns 1
+
+newmtl fabric
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.851 0.7922 0.7176
+Ks 0 0 0
+Ns 1
+
+newmtl wicker
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.7294 0.5765 0.3725
+Ks 0 0 0
+Ns 1
+
+newmtl bear
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.7255 0.5098 0.349
+Ks 0 0 0
+Ns 1
+
+newmtl muzzle
+illum 1
+Ka 0.22 0.22 0.22
+Kd 0.8627 0.7098 0.5451
+Ks 0 0 0
+Ns 1

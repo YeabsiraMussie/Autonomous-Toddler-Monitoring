@@ -68,12 +68,42 @@ curl -fL https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.26.0/ecj-3.2
 ./build_review.sh ~/.local/opt/SweetHome3D-7.5 /tmp/phase2r-ecj.jar
 ```
 
-The desktop command supports opening a file. The design builder uses Java library calls pinned to 7.5. The supported desktop export path for Stage C is **3D view → Export to OBJ format**, which writes the OBJ, MTL and used textures. The verified Java API also exposes `HomePane.exportToOBJ(String,Object3DFactory)`. Whole-room export and Gazebo conversion await design approval.
+The desktop command supports opening a file. The design builder uses Java library calls pinned to 7.5. The supported desktop export path for Stage C is **3D view → Export to OBJ format**, which writes the OBJ, MTL and used textures. The verified Java API also exposes `HomePane.exportToOBJ(String,Object3DFactory)`. The approved design remains at commit `3713e47`. The Stage C tool
+reopens this file with the native recorder, renders its Java3D object branches
+into OBJ/MTL through `OBJWriter` and writes every used texture. It corrects the
+custom assets' inward-facing back-face export option in memory. The SH3D
+file remains as approved.
 
-## Proposed Stage C and D acceptance checks
+## Gazebo conversion
 
-Use detailed visuals with static furniture and simple compound collisions, preserving the doorway and gaps below furniture. Keep the rug visual-only. Measure frame opening and sweep all leg links and their collision meshes before accepting the doorway or any perimeter route.
+The [whole-room export](export/toddler_playroom.obj) uses centimetres with X
+east, Y up and Z south. Conversion maps source coordinates `(x, up, south)`
+to `((x-250)/100, (200-south)/100, up/100)` metres and rotates normals without
+reflection. The internal bounds are X ±2.50 m, Y ±2.00 m and Z 0 to 2.50 m.
+The [COLLADA mesh](../../models/realistic_playroom/meshes/playroom.dae)
+groups 27,012 triangles into 22 material batches, with one 512 × 512 oak texture.
+The visual includes the approved ceiling. The Gazebo camera starts inside
+the room. The landing apron is additional Gazebo geometry outside the doorway.
 
-For the vision team's later hazard scenes, provision candidate IDs for scattered toy, fallen chair, loose cable, small-object cluster, hot-liquid proxy cup and sharp-object proxy. These are proposals for independently toggleable simulated props. Keep the approved base room as the common scene.
+The [collision model](../../models/realistic_playroom/model.sdf) uses static
+primitive bodies for the walls, frame, window, slab and furniture. The
+doorway exposes the clear 0.915 m opening above the slab between the jambs.
+Table and chair legs have separate cylinders, sofa clearance remains open
+below the seat apart from its legs, and the rug has no collision. The toy
+ball, basket and plant pot have collision proxies. Books, tabletop play
+blocks, the teddy, artwork and bunting are part of the parent visual scene.
 
-Compare both rooms with identical robot, physics, supervisor, LiDAR and GUI conditions. Record time from launch to valid scan and controller readiness, real-time factor, GUI FPS, Gazebo CPU and RSS, host utilization, and scan cadence on a settled interval. Proposed initial targets for this four-vCPU VM are at least 0.8 real-time factor and 20 GUI FPS, a 10 Hz scan in simulation time at default settings, and stable stationary furniture and controllers through a five-minute observation. Track startup and resource overhead against the measured simple-room baseline to avoid mistaking VM overhead for scene cost. Runtime measurements and integration remain pending.
+Run these generators from the design directory to reproduce the committed
+assets. Gazebo uses the generated files directly at startup.
+
+```zsh
+cd ~/jethexa_vm/phase-2r/design/phase-2r
+./export_room.sh ~/.local/opt/SweetHome3D-7.5 /tmp/phase2r-ecj.jar
+python3 convert_room.py
+python3 build_collisions.py
+```
+
+The [acceptance report](../../evidence/phase-2r/ACCEPTANCE.md) records the
+Gazebo captures, measured sensor coverage, leg-envelope exercise, benchmark
+method and results. The [launch instructions](../../README.md#phase-2r-realistic-playroom)
+document both variants and the six independent props.
