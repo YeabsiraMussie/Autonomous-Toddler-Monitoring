@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 2R Gazebo integration
+
+- Exported the approved native home and converted the visual geometry and oak
+  texture to an indexed local COLLADA asset.
+- Added a separate realistic world, static collision proxies, supervised
+  launch and six independently configurable simulation props.
+- Added Gazebo and RViz captures, environment verification and comparative
+  benchmark evidence to the Phase 2R report.
+
 ## Phase 2R design review
 
 - Created the editable 5 × 4 m Sweet Home 3D playroom, dimensioned floor plan

@@ -1,0 +1,11 @@
+Native SH3D SHA-256: a1097ded71cd234733029c7109b245fdbcc526ea534ad3c336cf9aeae5a37d54
+OBJ vertices and converted triangles: 13350 27012
+Transformed bounds (world X, Y, Z metres): [(-2.65, 2.65), (-2.18, 2.235), (0.0, 2.5)]
+doorway centre toward south no hit
+left jamb toward south 0.37
+south wall beside passage 0.4
+floor below clear interior 0.5
+ceiling above interior 2.0
+window pane toward north 0.69508
+Verified texture: toddler_playroom_room_29.png d9b5218021deef16d1b626d876a0d531bf627971740592ce20c8b19e1c7cf1c0
+COLLADA triangle count, texture paths and bytes agree with export.

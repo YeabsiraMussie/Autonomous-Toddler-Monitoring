@@ -1,0 +1,50 @@
+{
+  "cancel_accepted": true,
+  "completed": true,
+  "confirmed": true,
+  "duration": 1.4,
+  "final_z_roll_pitch": [
+    -0.08818325005481245,
+    0.013432674893841045,
+    0.008826386884983715
+  ],
+  "mode": "forward",
+  "motion_applied": true,
+  "observed_path_m": 0.016004585803394613,
+  "observed_stop_reasons": [
+    "cancel",
+    "cancel"
+  ],
+  "odometry": {
+    "angular_error_rad": 0.0065979734546295025,
+    "error": [
+      0.0015648820223032253,
+      -0.01223910808814992,
+      0.0065979734546295025
+    ],
+    "gazebo": [
+      0.030435117977696755,
+      0.01223910808814992,
+      -0.0065979734546295025
+    ],
+    "linear_error_m": 0.012338744771537525,
+    "peak_angular_drift_rad": 0.08049272147871549,
+    "peak_linear_drift_m": 0.01488941778900219,
+    "raw": [
+      0.03199999999999998,
+      0.0,
+      0.0
+    ],
+    "relative_angular": null,
+    "relative_linear": 0.3761371630039564
+  },
+  "opposing_command_applied": false,
+  "residual_leg_excursion_rad": 0.15312178721552172,
+  "residual_yaw_rad": 0.021676954507595467,
+  "stable": true,
+  "stop_path_m": 0.004540361356177209,
+  "stop_request_latency_sim_s": null,
+  "stop_request_latency_wall_s": null,
+  "stop_sim_s": 0.5400000000000009,
+  "stop_wall_s": 0.3701211389998207
+}

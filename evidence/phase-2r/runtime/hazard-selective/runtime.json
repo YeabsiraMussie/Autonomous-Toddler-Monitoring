@@ -1,0 +1,201 @@
+{
+  "body_bounds": [
+    [
+      -0.1370722705874079,
+      -0.13698975006107442
+    ],
+    [
+      -1.0010718977618123,
+      -1.0009099303479667
+    ],
+    [
+      -0.08692202504950962,
+      -0.08691496120740197
+    ],
+    [
+      0.0008993218016041104,
+      0.001480897200965884
+    ],
+    [
+      0.0028790087149109765,
+      0.003578576609590977
+    ]
+  ],
+  "body_samples": 803,
+  "closest_returns": [
+    [
+      -3.141590118408203,
+      0.9767225384712219
+    ],
+    [
+      3.1415897756814957,
+      0.9767225384712219
+    ],
+    [
+      3.1328631369397044,
+      0.9767445921897888
+    ],
+    [
+      -3.132863479666412,
+      0.9767748713493347
+    ],
+    [
+      3.124136498197913,
+      0.9768410921096802
+    ],
+    [
+      -3.1241368409246206,
+      0.9769015908241272
+    ],
+    [
+      3.115409859456122,
+      0.977012038230896
+    ],
+    [
+      -3.1154102021828294,
+      0.9771027565002441
+    ],
+    [
+      3.1066832207143307,
+      0.9772574305534363
+    ],
+    [
+      -3.106683563441038,
+      0.9773784875869751
+    ],
+    [
+      3.0979565819725394,
+      0.9775774478912354
+    ],
+    [
+      -3.097956924699247,
+      0.9777288436889648
+    ]
+  ],
+  "controllers": {
+    "coxa_joint_LF_position_controller": "running",
+    "coxa_joint_LM_position_controller": "running",
+    "coxa_joint_LR_position_controller": "running",
+    "coxa_joint_RF_position_controller": "running",
+    "coxa_joint_RM_position_controller": "running",
+    "coxa_joint_RR_position_controller": "running",
+    "femur_joint_LF_position_controller": "running",
+    "femur_joint_LM_position_controller": "running",
+    "femur_joint_LR_position_controller": "running",
+    "femur_joint_RF_position_controller": "running",
+    "femur_joint_RM_position_controller": "running",
+    "femur_joint_RR_position_controller": "running",
+    "joint_state_controller": "running",
+    "tibia_joint_LF_position_controller": "running",
+    "tibia_joint_LM_position_controller": "running",
+    "tibia_joint_LR_position_controller": "running",
+    "tibia_joint_RF_position_controller": "running",
+    "tibia_joint_RM_position_controller": "running",
+    "tibia_joint_RR_position_controller": "running"
+  },
+  "end": 3221.436756343,
+  "finite_beams": 693,
+  "initial_controllers": {
+    "coxa_joint_LF_position_controller": "running",
+    "coxa_joint_LM_position_controller": "running",
+    "coxa_joint_LR_position_controller": "running",
+    "coxa_joint_RF_position_controller": "running",
+    "coxa_joint_RM_position_controller": "running",
+    "coxa_joint_RR_position_controller": "running",
+    "femur_joint_LF_position_controller": "running",
+    "femur_joint_LM_position_controller": "running",
+    "femur_joint_LR_position_controller": "running",
+    "femur_joint_RF_position_controller": "running",
+    "femur_joint_RM_position_controller": "running",
+    "femur_joint_RR_position_controller": "running",
+    "joint_state_controller": "running",
+    "tibia_joint_LF_position_controller": "running",
+    "tibia_joint_LM_position_controller": "running",
+    "tibia_joint_LR_position_controller": "running",
+    "tibia_joint_RF_position_controller": "running",
+    "tibia_joint_RM_position_controller": "running",
+    "tibia_joint_RR_position_controller": "running"
+  },
+  "odometry_counts": {
+    "/odom/raw": 766,
+    "/simulation/ground_truth/odom": 1506
+  },
+  "resources": {
+    "gzserver": {
+      "cpu_percent": 37.03284612624606,
+      "rss_median_mib": 307.76171875,
+      "rss_peak_mib": 307.76171875
+    },
+    "host": {
+      "cpu_percent": 17.297698589458054,
+      "ram_used_median_mib": 3192.384765625
+    }
+  },
+  "room_origins": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "rtf": 0.9991323447620628,
+  "scan_bounds": [
+    0.11999999731779099,
+    8.0
+  ],
+  "scan_count": 81,
+  "scan_frame": "lidar_visual_link",
+  "scan_sample_count": 721,
+  "scan_sim_hz": 9.987515605493133,
+  "scan_stamps_strictly_increasing": true,
+  "scan_wall_hz": 9.977883319428688,
+  "sim_end": 15.35,
+  "sim_start": 7.32,
+  "start": 3213.399783021,
+  "startup_seconds": 5.739461002000098,
+  "tf": {
+    "base_link": {
+      "chain": [
+        {
+          "child": "base_link",
+          "parent": "odom",
+          "publishers": {
+            "/jethexa_controller/jethexa_tf": 15.34
+          }
+        }
+      ],
+      "connected": true
+    },
+    "lidar_visual_link": {
+      "chain": [
+        {
+          "child": "lidar_visual_link",
+          "parent": "body_link",
+          "publishers": {
+            "/robot_state_publisher": 0.14
+          }
+        },
+        {
+          "child": "body_link",
+          "parent": "base_link",
+          "publishers": {
+            "/robot_state_publisher": 0.14
+          }
+        },
+        {
+          "child": "base_link",
+          "parent": "odom",
+          "publishers": {
+            "/jethexa_controller/jethexa_tf": 15.34
+          }
+        }
+      ],
+      "connected": true
+    }
+  },
+  "world_models": [
+    "realistic_playroom",
+    "jethexa",
+    "fallen_chair"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "body_displacement_m": 0.208679792092087,
+  "cancel_ack": true,
+  "end_y": -2.330291267179168,
+  "final_state": "idle",
+  "leg_hull_local_max": [
+    0.1914641497598253,
+    0.2185616739500577,
+    0.22330387315595138
+  ],
+  "leg_hull_local_min": [
+    -0.19582093925553393,
+    -0.2193147394314911,
+    0.08108271615614615
+  ],
+  "min_jamb_margin_m": 0.17180989572520833,
+  "min_leg_mesh_world_z": -0.010859602107787178,
+  "mode": "doorway",
+  "peak_leg_hull_radius_m": 0.25404248499053805,
+  "samples": 378,
+  "scan_fit": {
+    "close_beams": 391,
+    "common_beams": 392,
+    "error_median_m": 0.0003043604077205275,
+    "error_p95_m": 0.0026991918583702196,
+    "frame": "lidar_visual_link",
+    "matches_by_collision": {
+      "activity_table/leg_0": 2,
+      "activity_table/leg_1": 2,
+      "activity_table/leg_2": 2,
+      "books/shelving": 21,
+      "cubbies/cabinet": 4,
+      "floor_props/basket": 54,
+      "north_chair/leg_0": 1,
+      "north_chair/leg_1": 1,
+      "north_chair/leg_2": 1,
+      "north_chair/leg_3": 1,
+      "sofa/seat": 55,
+      "structure/east": 46,
+      "structure/left_jamb": 53,
+      "structure/north_east": 19,
+      "structure/north_west": 21,
+      "structure/right_jamb": 50,
+      "structure/west": 58
+    },
+    "origin": [
+      -1.515776264211795,
+      -2.117699555345599,
+      0.16329885553712575
+    ]
+  },
+  "simulated_seconds": 23.01,
+  "start_y": -2.1392491183063136,
+  "supervisor_statuses": [
+    {
+      "latch": null,
+      "phase": "standing",
+      "reason": "startup",
+      "sim": 1.04,
+      "source": null,
+      "wall": 3928.034758735
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "startup",
+      "sim": 3.04,
+      "source": null,
+      "wall": 3930.027659628
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "authorized",
+      "sim": 3.06,
+      "source": "manual",
+      "wall": 3930.054006933
+    }
+  ],
+  "trailing_leg_y_at_end": -2.141564074509656,
+  "unexpected_stop": null
+}

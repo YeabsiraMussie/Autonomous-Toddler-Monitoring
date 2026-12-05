@@ -1,0 +1,184 @@
+{
+  "body_bounds": [
+    [
+      -0.0006519361120568276,
+      -0.0004889076050861614
+    ],
+    [
+      -0.011855312464915346,
+      -0.011763924227836889
+    ],
+    [
+      -0.08683813190686959,
+      -0.08682664900413214
+    ],
+    [
+      0.0029618332611750873,
+      0.0032517875712064896
+    ],
+    [
+      0.0008602388727194417,
+      0.0017723987432395284
+    ]
+  ],
+  "body_samples": 2214,
+  "closest_returns": [
+    [
+      1.570794802159071,
+      1.1583564281463623
+    ],
+    [
+      1.5795214409008622,
+      1.1583949327468872
+    ],
+    [
+      1.5620681634172797,
+      1.1584060192108154
+    ],
+    [
+      1.5882480796426535,
+      1.1585217714309692
+    ],
+    [
+      1.5533415246754885,
+      1.1585439443588257
+    ],
+    [
+      1.5969747183844447,
+      1.1587368249893188
+    ],
+    [
+      1.5446148859336972,
+      1.1587700843811035
+    ],
+    [
+      1.605701357126236,
+      1.1590402126312256
+    ],
+    [
+      1.535888247191906,
+      1.159084677696228
+    ],
+    [
+      1.6144279958680272,
+      1.1594321727752686
+    ],
+    [
+      1.5271616084501147,
+      1.1594877243041992
+    ],
+    [
+      1.6231546346098185,
+      1.1599127054214478
+    ]
+  ],
+  "controllers": {
+    "coxa_joint_LF_position_controller": "running",
+    "coxa_joint_LM_position_controller": "running",
+    "coxa_joint_LR_position_controller": "running",
+    "coxa_joint_RF_position_controller": "running",
+    "coxa_joint_RM_position_controller": "running",
+    "coxa_joint_RR_position_controller": "running",
+    "femur_joint_LF_position_controller": "running",
+    "femur_joint_LM_position_controller": "running",
+    "femur_joint_LR_position_controller": "running",
+    "femur_joint_RF_position_controller": "running",
+    "femur_joint_RM_position_controller": "running",
+    "femur_joint_RR_position_controller": "running",
+    "joint_state_controller": "running",
+    "tibia_joint_LF_position_controller": "running",
+    "tibia_joint_LM_position_controller": "running",
+    "tibia_joint_LR_position_controller": "running",
+    "tibia_joint_RF_position_controller": "running",
+    "tibia_joint_RM_position_controller": "running",
+    "tibia_joint_RR_position_controller": "running"
+  },
+  "end": 2623.241156851,
+  "finite_beams": 692,
+  "odometry_counts": {
+    "/odom/raw": 1451,
+    "/simulation/ground_truth/odom": 2902
+  },
+  "resources": {
+    "gzclient": {
+      "cpu_percent": 100.18591630402051,
+      "rss_median_mib": 298.16796875,
+      "rss_peak_mib": 298.16796875
+    },
+    "gzserver": {
+      "cpu_percent": 30.559709587889966,
+      "rss_median_mib": 308.47265625,
+      "rss_peak_mib": 308.47265625
+    },
+    "host": {
+      "cpu_percent": 52.16029239002742,
+      "ram_used_median_mib": 3342.306640625
+    }
+  },
+  "room_origins": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "rtf": 1.0003400683623733,
+  "scan_bounds": [
+    0.11999999731779099,
+    8.0
+  ],
+  "scan_count": 222,
+  "scan_frame": "lidar_visual_link",
+  "scan_sample_count": 721,
+  "scan_sim_hz": 10.0,
+  "scan_stamps_strictly_increasing": true,
+  "scan_wall_hz": 10.002959482381856,
+  "sim_end": 29.15,
+  "sim_start": 7.01,
+  "start": 2601.108683405,
+  "startup_seconds": 3.698989046999941,
+  "tf": {
+    "base_link": {
+      "chain": [
+        {
+          "child": "base_link",
+          "parent": "odom",
+          "publishers": {
+            "/jethexa_controller/jethexa_tf": 29.13
+          }
+        }
+      ],
+      "connected": true
+    },
+    "lidar_visual_link": {
+      "chain": [
+        {
+          "child": "lidar_visual_link",
+          "parent": "body_link",
+          "publishers": {
+            "/robot_state_publisher": 0.12
+          }
+        },
+        {
+          "child": "body_link",
+          "parent": "base_link",
+          "publishers": {
+            "/robot_state_publisher": 0.12
+          }
+        },
+        {
+          "child": "base_link",
+          "parent": "odom",
+          "publishers": {
+            "/jethexa_controller/jethexa_tf": 29.13
+          }
+        }
+      ],
+      "connected": true
+    }
+  },
+  "world_models": [
+    "realistic_playroom",
+    "jethexa"
+  ]
+}

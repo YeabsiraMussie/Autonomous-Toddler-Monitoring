@@ -6,11 +6,55 @@ packages remain in the existing workspace. See [test results](TEST_RESULTS.md)
 for the current verification status and [technical report](TECHNICAL_REPORT.md)
 for the controller and TF details.
 
-## Phase 2R design review
+## Phase 2R realistic playroom
 
-The [realistic playroom design](design/phase-2r/ROOM_DESIGN.md) includes the editable
-Sweet Home 3D project, dimensioned plan, two interior renders and build instructions.
-This branch is at the visual review gate before Gazebo integration.
+The [approved design and conversion notes](design/phase-2r/ROOM_DESIGN.md)
+cover the editable home, source export, Gazebo geometry and asset credits.
+The [acceptance report](evidence/phase-2r/ACCEPTANCE.md) covers validation,
+performance and screenshots.
+
+Build a separate catkin overlay over the already built JetHexa workspace.
+Keep the overlay and Phase 2R worktree outside the original `src` tree.
+
+```zsh
+mkdir -p ~/jethexa_vm/phase-2r-overlay/src
+ln -s ~/jethexa_vm/phase-2r ~/jethexa_vm/phase-2r-overlay/src/toddler_sim
+cd ~/jethexa_vm/phase-2r-overlay
+catkin config --extend ~/jethexa_vm/devel --install
+catkin build toddler_sim --no-deps
+```
+
+Run in each terminal that will access this simulation. Check that the two ports
+are free before starting the launch and keep the published ROS and Gazebo
+endpoints on loopback.
+
+```zsh
+source ~/jethexa_vm/phase-2r-overlay/install/setup.zsh
+source /usr/share/gazebo/setup.sh
+export TODDLER_SIM_ROS_PORT=17525 TODDLER_SIM_GAZEBO_PORT=17526
+export ROS_MASTER_URI=http://127.0.0.1:${TODDLER_SIM_ROS_PORT}
+export GAZEBO_MASTER_URI=http://127.0.0.1:${TODDLER_SIM_GAZEBO_PORT}
+export ROS_IP=127.0.0.1 GAZEBO_IP=127.0.0.1
+unset ROS_HOSTNAME
+python3 ~/jethexa_vm/phase-2r/scripts/check_ports.py
+roslaunch toddler_sim realistic_playroom.launch gui:=true rviz:=true
+```
+
+Stop the running launch with Ctrl+C before switching variants:
+
+```zsh
+roslaunch toddler_sim realistic_playroom.launch variant:=hazard_test gui:=true rviz:=true
+roslaunch toddler_sim realistic_playroom.launch variant:=standard fallen_chair:=true
+roslaunch toddler_sim playroom.launch gui:=true rviz:=true
+```
+
+The standard variant starts with no hazard props. The hazard preset starts
+with six. Override any of `scattered_toys`, `fallen_chair`, `loose_cable`,
+`small_object_cluster`, `hot_liquid_proxy` and `sharp_object_proxy` with
+`:=true` or `:=false`. The regular start pose is `(-0.15, -1.00)` m, facing
+north. Headless is the default. Motion still uses the supervised interface
+described below. The original basic-room geometry check is specific to
+`playroom.launch`.
 
 ## Build and start
 

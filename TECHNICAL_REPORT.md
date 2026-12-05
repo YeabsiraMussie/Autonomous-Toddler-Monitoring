@@ -6,7 +6,14 @@ The Stage A and B results are recorded in the [room design review](design/phase-
 Sweet Home 3D 7.5 successfully saved and reopened the room on Ubuntu 18.04
 using its bundled Java. The design review includes two software-rendered interior
 views and an offline sampling of the installed gait's foot-center envelope.
-Gazebo conversion and comparative performance trials are pending design approval.
+The approved home was exported using Sweet Home 3D's Java3D object factory
+and OBJ writer. An indexed COLLADA asset preserves the export's placements,
+UVs, colors and geometry in Gazebo metres with Z up. Static collision
+primitives model the floor, doorway, separate wall sections and furniture
+supports. The ROS launch reuses the same supervisor, controllers, LiDAR,
+odometry and TF configuration as the basic playroom. See the
+[Phase 2R acceptance report](evidence/phase-2r/ACCEPTANCE.md) for the measured
+results and limitations.
 
 ## Phase 3 motion control
 
