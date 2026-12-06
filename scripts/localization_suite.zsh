@@ -32,9 +32,9 @@ for spec in "$@"; do
   if [[ "$reseed" == true ]]; then
     opts+=(--reseed)
   fi
-  roslaunch toddler_sim localization.launch "world:=$world" "odometry:=$mode" "rviz:=$visual" "mask_half_angle_deg:=${mask:-0}" "changed_obstacles:=${changed:-false}" "spawn_x:=$x" "spawn_y:=$y" "spawn_yaw:=$yaw" > "$folder/launch.txt" 2>&1 &
+  setsid roslaunch toddler_sim localization.launch "world:=$world" "odometry:=$mode" "rviz:=$visual" "mask_half_angle_deg:=${mask:-0}" "changed_obstacles:=${changed:-false}" "spawn_x:=$x" "spawn_y:=$y" "spawn_yaw:=$yaw" > "$folder/launch.txt" 2>&1 &
   pid=$!
-  timeout 155 python3 scripts/localization_trial.py "$folder" --offset "$dx" "$dy" "$da" --sigma "$sx" "$sy" "$sa" --pulses "$pulses" "${opts[@]}" > "$folder/client.txt" 2>&1
+  timeout --kill-after=10 155 python3 scripts/localization_trial.py "$folder" --offset "$dx" "$dy" "$da" --sigma "$sx" "$sy" "$sa" --pulses "$pulses" "${opts[@]}" > "$folder/client.txt" 2>&1
   rc=$?
   if [[ "$visual" == true ]]; then
     window=$(xwininfo -root -tree | awk '/"localization.rviz.*RViz"/ && !found++ {print $1}')

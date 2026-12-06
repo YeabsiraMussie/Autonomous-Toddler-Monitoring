@@ -133,6 +133,12 @@ def score(folder):
         for key in ('position_error_m','yaw_error_rad'):
             for label, q in [('median',.50),('p95',.95),('worst',1.)]:
                 report[phase][label+'_'+key] = quantile([r[key] for r in observations],q)
+    if 'convergence_sim_s' in report:
+        settled = [r for r in rows if r['stamp']<end and r['elapsed_sim_s']>=report['convergence_sim_s']]
+        anchor = settled[0]
+        report['settled_stationary'] = dict(count=len(settled),
+            peak_position_change_m=max(math.hypot(r['x']-anchor['x'],r['y']-anchor['y']) for r in settled),
+            peak_yaw_change_rad=max(abs(wrap(r['yaw']-anchor['yaw'])) for r in settled))
     propagated = []
     if pulses:
         for t in sorted(scans):
@@ -183,11 +189,15 @@ def main():
     parser.add_argument('root', type=Path)
     args = parser.parse_args()
     summary, plotted = {}, {}
-    for folder in sorted(p.parent for p in args.root.glob('*/plan.txt')):
+    for folder in sorted({p.parent for name in ('plan.txt','report.json') for p in args.root.glob('*/'+name)}):
         if not (folder/'report.json').is_file():
             summary[folder.name] = dict(complete=False,error='Runner did not produce a report')
             continue
-        result, rows = score(folder)
+        try:
+            result, rows = score(folder)
+        except (OSError, EOFError, ValueError) as error:
+            summary[folder.name] = dict(complete=False,error='Could not score recorded data: '+repr(error))
+            continue
         summary[folder.name] = result
         if not rows:
             continue
@@ -198,11 +208,13 @@ def main():
             writer.writerows(rows)
     (args.root/'summary.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
     colors = ('#17599a','#a61c27','#19774d','#a14b08','#6a49a5','#007887','#555555')
-    for group in ('simple-local','realistic-local','motion','robustness'):
+    for group in ('simple-local','realistic-local','motion','simple-robustness','realistic-robustness'):
         if group=='motion':
-            names = [n for n in plotted if n.replace('-retry','').endswith(('-motion','-gyro')) or n=='pilot-live']
-        elif group=='robustness':
-            names = [n for n in plotted if n.replace('-retry','').endswith(('-wrong','-global','-mask','-changed','-reseed'))]
+            names = [n for n in plotted if n.replace('-retry','').replace('-final','').endswith(('-motion','-motion-repeat','-gyro')) or n=='pilot-live']
+        elif group.endswith('-robustness'):
+            room = group.split('-')[0]
+            names = [n for n in plotted if n.startswith(room+'-') and
+                     n.replace('-retry','').replace('-final','').endswith(('-wrong','-global','-mask','-changed','-reseed'))]
         else:
             names = [n for n in plotted if n.startswith(group)]
         for metric, unit in [('position_error_m','m'),('yaw_error_rad','rad')]:

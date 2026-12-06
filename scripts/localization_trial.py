@@ -37,7 +37,7 @@ class LocalizationCapture(MappingCapture):
         if rospy.get_param('/phase5/mask_half_angle_deg',0):
             self.subscribers.append(rospy.Subscriber('/phase5/masked_scan',LaserScan,self.masked))
 
-    def masked(self,msg):
+    def masked(self, msg):
         self.record('masked_scan', dict(stamp=msg.header.stamp.to_sec(),
             ray_count=len(msg.ranges), missing=sum(math.isnan(r) for r in msg.ranges)))
 
@@ -84,6 +84,7 @@ def run(args, capture, report, prior):
     capture.ensure_healthy()
     report['grid'] = capture.maps[-1]['values']
     cpu = node_cpu('/amcl')
+    bridge_cpu = None if report['odometry']=='raw' else node_cpu('/mapping_odometry')
     start_sim, start_wall = rospy.get_time(), time.monotonic()
     def seed(values, sigma):
         msg = PoseWithCovarianceStamped()
@@ -133,6 +134,8 @@ def run(args, capture, report, prior):
     elapsed = time.monotonic()-start_wall
     report.update(amcl_cpu_percent_one_core=100*(node_cpu('/amcl')-cpu)/elapsed,
                   rtf=(rospy.get_time()-start_sim)/elapsed, elapsed_wall_s=elapsed)
+    if bridge_cpu is not None:
+        report['bridge_cpu_percent_one_core'] = 100*(node_cpu('/mapping_odometry')-bridge_cpu)/elapsed
 
 
 def main():

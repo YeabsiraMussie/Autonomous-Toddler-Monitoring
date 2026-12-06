@@ -32,7 +32,7 @@
   </node>
   <param name="/phase5/registration" value="$(find toddler_sim)/config/localization_maps.yaml"/>
   <param name="/phase5/map_file" value="$(arg map_file)"/>
-  <node pkg="map_server" type="map_server" name="map_server" args="$(arg map_file)" required="true">
+  <node pkg="map_server" type="map_server" name="map_server" args="'$(arg map_file)'" required="true">
     <param name="frame_id" value="map"/>
   </node>
   <node if="$(eval arg('mask_half_angle_deg') > 0)" pkg="toddler_sim"
