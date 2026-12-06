@@ -1,0 +1,44 @@
+Enabled
+                      Local time: Sat 2026-12-05 12:07:09 PST
+                  Universal time: Sat 2026-12-05 20:07:09 UTC
+                        RTC time: Sat 2026-12-05 20:07:09
+                       Time zone: America/Los_Angeles (PST, -0800)
+       System clock synchronized: yes
+systemd-timesyncd.service active: yes
+                 RTC in local TZ: no
+
+/usr/lib/x86_64-linux-gnu/libgazebo_common.so.9:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000cae10 <_ZN6gazebo6common4Time11GetWallTimeEv@@Base>:
+   cae10:	53                   	push   %rbx
+   cae11:	31 ff                	xor    %edi,%edi
+   cae13:	48 83 ec 20          	sub    $0x20,%rsp
+   cae17:	48 89 e3             	mov    %rsp,%rbx
+   cae1a:	48 89 de             	mov    %rbx,%rsi
+   cae1d:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+   cae24:	00 00 
+   cae26:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+   cae2b:	31 c0                	xor    %eax,%eax
+   cae2d:	e8 6e 19 f7 ff       	callq  3c7a0 <clock_gettime@plt>
+   cae32:	48 89 de             	mov    %rbx,%rsi
+   cae35:	48 8b 1d 04 4f 24 00 	mov    0x244f04(%rip),%rbx        # 30fd40 <_ZN6gazebo6common4Time8wallTimeE@@Base-0x43a0>
+   cae3c:	48 89 df             	mov    %rbx,%rdi
+   cae3f:	e8 ac ff ff ff       	callq  cadf0 <_ZN6gazebo6common4TimeaSERK8timespec@@Base>
+   cae44:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+   cae49:	64 48 33 14 25 28 00 	xor    %fs:0x28,%rdx
+   cae50:	00 00 
+   cae52:	75 09                	jne    cae5d <_ZN6gazebo6common4Time11GetWallTimeEv@@Base+0x4d>
+   cae54:	48 83 c4 20          	add    $0x20,%rsp
+   cae58:	48 89 d8             	mov    %rbx,%rax
+   cae5b:	5b                   	pop    %rbx
+   cae5c:	c3                   	retq   
+   cae5d:	e8 4e 16 f7 ff       	callq  3c4b0 <__stack_chk_fail@plt>
+
+Linux clock ID definitions
+# define CLOCK_REALTIME			0
+# define CLOCK_MONOTONIC		1
+/* Like CLOCK_REALTIME but also wakes suspended system.  */
+/* Like CLOCK_REALTIME but in International Atomic Time.  */
