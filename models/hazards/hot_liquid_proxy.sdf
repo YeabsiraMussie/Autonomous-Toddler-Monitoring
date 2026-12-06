@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="hot_liquid_proxy">
+    <static>true</static>
+    <link name="prop">
+      <collision name="cup">
+        <pose>0.46 -1.23 0.05 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.042</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="cup">
+        <pose>0.46 -1.23 0.05 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.042</radius>
+            <length>0.1</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.52 0.24 0.16 1</ambient>
+          <diffuse>0.52 0.24 0.16 1</diffuse>
+        </material>
+      </visual>
+      <collision name="contents_marker">
+        <pose>0.46 -1.23 0.1005 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.036000000000000004</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="contents_marker">
+        <pose>0.46 -1.23 0.1005 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.036000000000000004</radius>
+            <length>0.001</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.16 0.15 0.14 1</ambient>
+          <diffuse>0.16 0.15 0.14 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

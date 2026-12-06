@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 342" font-family="DejaVu Sans,sans-serif">
+<rect x="0.0" y="0.0" width="900.0" height="342.0" fill="#ffffff"/>
+<text x="30" y="36" font-size="20" fill="#162b39" >Guest CPU utilization and real-time factor after the change</text>
+<text x="280" y="78" font-size="14" fill="#162b39" >Guest CPU utilization (%)</text>
+<text x="595" y="78" font-size="14" fill="#162b39" >Real-time factor</text>
+<text x="18" y="116" font-size="12" fill="#162b39" >Basic headless</text>
+<rect x="280.0" y="100.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="280.0" y="100.0" width="45.9" height="22.0" fill="#237885"/>
+<text x="516" y="116" font-size="12" fill="#162b39" >19.9%</text>
+<rect x="595.0" y="100.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="595.0" y="100.0" width="207.7" height="22.0" fill="#8b9aaa"/>
+<text x="831" y="116" font-size="12" fill="#162b39" >0.993</text>
+<text x="18" y="159" font-size="12" fill="#162b39" >Realistic headless</text>
+<rect x="280.0" y="143.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="280.0" y="143.0" width="34.7" height="22.0" fill="#237885"/>
+<text x="516" y="159" font-size="12" fill="#162b39" >15.1%</text>
+<rect x="595.0" y="143.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="595.0" y="143.0" width="208.7" height="22.0" fill="#8b9aaa"/>
+<text x="831" y="159" font-size="12" fill="#162b39" >0.998</text>
+<text x="18" y="202" font-size="12" fill="#162b39" >Realistic Gazebo</text>
+<rect x="280.0" y="186.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="280.0" y="186.0" width="142.7" height="22.0" fill="#237885"/>
+<text x="516" y="202" font-size="12" fill="#162b39" >62.0%</text>
+<rect x="595.0" y="186.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="595.0" y="186.0" width="204.5" height="22.0" fill="#8b9aaa"/>
+<text x="831" y="202" font-size="12" fill="#162b39" >0.978</text>
+<text x="18" y="245" font-size="12" fill="#162b39" >Realistic Gazebo + RViz</text>
+<rect x="280.0" y="229.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="280.0" y="229.0" width="179.7" height="22.0" fill="#237885"/>
+<text x="516" y="245" font-size="12" fill="#162b39" >78.1%</text>
+<rect x="595.0" y="229.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="595.0" y="229.0" width="190.8" height="22.0" fill="#8b9aaa"/>
+<text x="831" y="245" font-size="12" fill="#162b39" >0.913</text>
+<text x="18" y="288" font-size="12" fill="#162b39" >Realistic Gazebo + RViz (15 min)</text>
+<rect x="280.0" y="272.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="280.0" y="272.0" width="182.2" height="22.0" fill="#237885"/>
+<text x="516" y="288" font-size="12" fill="#162b39" >79.2%</text>
+<rect x="595.0" y="272.0" width="230.0" height="22.0" fill="#f0f5f6"/>
+<rect x="595.0" y="272.0" width="192.4" height="22.0" fill="#8b9aaa"/>
+<text x="831" y="288" font-size="12" fill="#162b39" >0.920</text>
+<text x="280" y="330" font-size="11" fill="#162b39" >Average over each disarmed window</text>
+</svg>

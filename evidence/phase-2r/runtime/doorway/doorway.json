@@ -1,0 +1,79 @@
+{
+  "body_displacement_m": 0.12329955937088458,
+  "cancel_ack": true,
+  "end_y": -2.0793668912032643,
+  "final_state": "idle",
+  "leg_hull_local_max": [
+    0.1916258744917295,
+    0.21813741452559396,
+    0.22291621894170408
+  ],
+  "leg_hull_local_min": [
+    -0.1951077450433837,
+    -0.21928429298714883,
+    0.08074255388614375
+  ],
+  "min_jamb_margin_m": 0.22283790864015485,
+  "min_leg_mesh_world_z": -0.011747350861926312,
+  "mode": "doorway",
+  "peak_leg_hull_radius_m": 0.2540321052239613,
+  "samples": 211,
+  "scan_fit": {
+    "close_beams": 465,
+    "common_beams": 473,
+    "error_median_m": 0.00023767852177858373,
+    "error_p95_m": 0.0033007489564094595,
+    "frame": "lidar_visual_link",
+    "matches_by_collision": {
+      "activity_table/leg_0": 1,
+      "activity_table/leg_1": 2,
+      "activity_table/leg_2": 2,
+      "books/shelving": 22,
+      "cubbies/cabinet": 10,
+      "floor_props/basket": 65,
+      "north_chair/leg_0": 1,
+      "north_chair/leg_1": 1,
+      "north_chair/leg_2": 1,
+      "north_chair/leg_3": 1,
+      "sofa/seat": 57,
+      "south_chair/leg_0": 1,
+      "south_chair/leg_1": 1,
+      "south_chair/leg_2": 1,
+      "south_chair/leg_3": 1,
+      "structure/east": 74,
+      "structure/left_jamb": 50,
+      "structure/north_east": 18,
+      "structure/north_west": 22,
+      "structure/right_jamb": 48,
+      "structure/south_east": 2,
+      "structure/west": 84
+    },
+    "origin": [
+      -1.5144637755577461,
+      -1.9380210080835854,
+      0.16195495633641904
+    ]
+  },
+  "simulated_seconds": 13.030000000000001,
+  "start_y": -1.9586039249080593,
+  "supervisor_statuses": [
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "startup",
+      "sim": 3.6,
+      "source": null,
+      "wall": 3284.845192851
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "authorized",
+      "sim": 14.68,
+      "source": "manual",
+      "wall": 3295.943631739
+    }
+  ],
+  "trailing_leg_y_at_end": -1.8917245190564949,
+  "unexpected_stop": null
+}

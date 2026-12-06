@@ -1,0 +1,28 @@
+Starting standard at 2026-12-05T08:28:59-08:00
+Unable to register with master node [http://127.0.0.1:17525]: master may not be running yet. Will keep trying.
+standard measurement exit 0
+standard movement exit 1
+standard geometry exit 1
+standard contact probes exit 0
+roslaunch shutdown exit 0
+Starting hazard-all at 2026-12-05T08:29:49-08:00
+Unable to register with master node [http://127.0.0.1:17525]: master may not be running yet. Will keep trying.
+hazard-all measurement exit 0
+hazard-all scan fit exit 0
+roslaunch shutdown exit 0
+Starting hazard-selective at 2026-12-05T08:30:30-08:00
+Unable to register with master node [http://127.0.0.1:17525]: master may not be running yet. Will keep trying.
+hazard-selective measurement exit 0
+roslaunch shutdown exit 0
+Starting simple-regression at 2026-12-05T08:31:07-08:00
+Unable to register with master node [http://127.0.0.1:17525]: master may not be running yet. Will keep trying.
+simple measurement exit 0
+simple movement exit 1
+roslaunch shutdown exit 0
+Starting doorway at 2026-12-05T08:31:46-08:00
+Unable to register with master node [http://127.0.0.1:17525]: master may not be running yet. Will keep trying.
+doorway geometry exit 0
+roslaunch shutdown exit 0
+Starting final-visual at 2026-12-05T08:32:34-08:00
+client shutdown exit 143
+roslaunch shutdown exit 0

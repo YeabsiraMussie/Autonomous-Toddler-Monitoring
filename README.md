@@ -6,6 +6,100 @@ packages remain in the existing workspace. See [test results](TEST_RESULTS.md)
 for the current verification status and [technical report](TECHNICAL_REPORT.md)
 for the controller and TF details.
 
+## Phase 2R realistic playroom
+
+The [approved design and conversion notes](design/phase-2r/ROOM_DESIGN.md)
+cover the editable home, source export, Gazebo geometry and asset credits.
+The [acceptance report](evidence/phase-2r/ACCEPTANCE.md) covers the original
+validation, performance and screenshots. See the [timekeeping follow-up](evidence/timekeeping/REPORT.md)
+for the feedback-fault remedy, stable-demo qualification and supervisor diagnostics.
+
+Build a separate catkin overlay over the already built JetHexa workspace.
+Keep the overlay and Phase 2R worktree outside the original `src` tree.
+
+```zsh
+mkdir -p /tmp/jethexa-phase2r-demo/src
+cd /tmp/jethexa-phase2r-demo
+[[ -e src/toddler_sim ]] || ln -s ~/jethexa_vm/phase-2r src/toddler_sim
+catkin config --extend ~/jethexa_vm/devel --install
+catkin build toddler_sim --no-deps
+```
+
+Run in each terminal that will access this simulation. Check that the two ports
+are free before starting the launch and keep the published ROS and Gazebo
+endpoints on loopback.
+
+```zsh
+source /tmp/jethexa-phase2r-demo/install/setup.zsh
+source /usr/share/gazebo/setup.sh
+export TODDLER_SIM_ROS_PORT=17525 TODDLER_SIM_GAZEBO_PORT=17526
+export ROS_MASTER_URI=http://127.0.0.1:${TODDLER_SIM_ROS_PORT}
+export GAZEBO_MASTER_URI=http://127.0.0.1:${TODDLER_SIM_GAZEBO_PORT}
+export ROS_IP=127.0.0.1 GAZEBO_IP=127.0.0.1
+export GAZEBO_MODEL_DATABASE_URI=file:///usr/share/gazebo-9/models
+export ROS_HOME=/tmp/jethexa-phase2r-demo/ros ROS_LOG_DIR=/tmp/jethexa-phase2r-demo/ros/log
+unset ROS_HOSTNAME
+python3 ~/jethexa_vm/phase-2r/scripts/check_ports.py &&
+  roslaunch toddler_sim realistic_playroom.launch gui:=true rviz:=true
+```
+
+Stop the running launch with Ctrl+C before switching variants:
+
+```zsh
+roslaunch toddler_sim realistic_playroom.launch variant:=hazard_test gui:=true rviz:=true
+roslaunch toddler_sim realistic_playroom.launch variant:=standard fallen_chair:=true
+roslaunch toddler_sim playroom.launch gui:=true rviz:=true
+```
+
+The standard variant starts with no hazard props. The hazard preset starts
+with six. Override any of `scattered_toys`, `fallen_chair`, `loose_cable`,
+`small_object_cluster`, `hot_liquid_proxy` and `sharp_object_proxy` with
+`:=true` or `:=false`. The regular start pose is `(-0.15, -1.00)` m, facing
+north. Headless is the default. Motion still uses the supervised interface
+described below. The original basic-room geometry check is specific to
+`playroom.launch`.
+
+## Monitor a movement experiment
+
+Use the Phase 2R [overlay build and environment commands](#phase-2r-realistic-playroom)
+above to rebuild `toddler_sim` and start the realistic playroom with
+`gui:=true`. If that isolated playroom is already open, leave it running.
+In a second VM terminal, source the same overlay and export the same two
+loopback endpoints. Wait for the robot to settle and keep the floor
+around it clear. The monitor obtains the manual lease and cancels it.
+
+```zsh
+source /tmp/jethexa-phase2r-demo/install/setup.zsh
+source /usr/share/gazebo/setup.sh
+export ROS_MASTER_URI=http://127.0.0.1:17525
+export GAZEBO_MASTER_URI=http://127.0.0.1:17526
+export ROS_IP=127.0.0.1 GAZEBO_IP=127.0.0.1
+unset ROS_HOSTNAME
+
+rosrun toddler_sim monitor_experiment.py forward --duration 1.4 --speed 0.04
+```
+
+The four modes are `forward`, `backward`, `sideways` (body left), and
+`turn` (positive yaw). Enter a positive speed magnitude in m/s for
+translation or rad/s for turning. Use 0.1–2.0 simulation seconds for
+`--duration`. The limits are 0.04 m/s and 0.18 rad/s, subject to the
+active supervisor configuration. Run one command at a time. Ctrl+C
+requests cancellation when the monitor has the lease and saves available
+data. In an emergency, call `rosservice call /motion/estop` from the
+sourced terminal.
+
+The terminal prints a unique UTC-timestamped folder under
+`~/jethexa_experiments`. Use `--output /path/to/folder` to change the
+parent. Start with `report.json` for the verdict and event times and
+`command_vs_actual.png` for a visual overview. The CSV files hold the
+measured streams and event markers. PNG rendering uses the VM's installed
+Matplotlib through `/usr/bin/python2`. The recorder uses Python 3.
+The optional `--plot-python` flag selects another interpreter with
+Matplotlib.
+
+See the [experiment report and measured examples](evidence/experiment-monitor/REPORT.md)
+for metric definitions, validation evidence and interpretation.
+
 ## Build and start
 
 Run these commands in two Zsh terminals inside the JetHexa Ubuntu VM. Leave
@@ -111,6 +205,12 @@ the active publisher, with X/Y in m/s and yaw in rad/s relative to the body.
 Configure the 0.5 s dual-clock command timeout, 0.04 m/s planar magnitude cap,
 0.18 rad/s yaw cap and 0.8 s gait cycle in
 [`config/motion.yaml`](config/motion.yaml).
+
+`rostopic echo -n 1 /motion/status` shows the current state. A feedback or
+clock-reset latch retains its `fault_detail` during subsequent transitions.
+Authorization denials return JSON in the Trigger response's `message` with
+the applicable `reasons`, health ages, and standing checks. The timing
+parameters are under `/jethexa_controller`.
 
 The default launch exposes no vendor velocity, traveling, pose or action
 ingress. The lease is task-level arbitration on the isolated ROS 1 graph.

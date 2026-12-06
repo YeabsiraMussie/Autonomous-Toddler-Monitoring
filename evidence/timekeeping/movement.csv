@@ -1,0 +1,8 @@
+mode,confirmed,motion_applied,primary_response,stop_sim_s,stop_path_m,max_directed_motion,directed_unit,stationary_observed_sim_s,loss_to_timeout_wall_s
+forward,True,True,cancel,0.84,0.0161,0.013752,m,2.84,
+backward,True,True,cancel,0.76,0.014194,0.012815,m,2.91,
+lateral,True,True,cancel,0.85,0.014762,0.033442,m,2.84,
+rotate,True,True,cancel,0.78,0.013105,0.02354,rad,2.92,
+estop,True,True,estop,0.83,0.014041,0.017277,m,2.84,
+disconnect,True,True,timeout,1.66,0.035613,0.014933,m,2.79,0.506945
+gui-forward,True,True,cancel,0.91,0.024118,0.016467,m,2.78,

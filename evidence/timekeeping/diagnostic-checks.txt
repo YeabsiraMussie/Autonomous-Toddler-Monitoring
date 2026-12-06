@@ -1,0 +1,2 @@
+Baseline decisions matched across 14 gate scenarios and disconnected transport.
+Fault transition, authorization denial, joint acceptance boundaries, and controller details passed.

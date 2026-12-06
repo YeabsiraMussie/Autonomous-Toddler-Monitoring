@@ -1,5 +1,34 @@
 # Technical report
 
+## Phase 2R timekeeping and supervisor diagnostics
+
+Gazebo Classic's world pacing depends on the guest realtime clock. Repeated
+VM clock corrections interrupted physics and feedback long enough to trip
+the monotonic supervisor watchdog. Ubuntu time sync remains enabled and
+VMware Tools periodic synchronization was disabled. See the [timekeeping
+report](evidence/timekeeping/REPORT.md) for before/after evidence and rollback.
+
+The supervisor evaluates the same health and posture gates. It now retains a
+fault snapshot with the first failed check, observed ages, thresholds, and last
+rejections. Authorization denials include current reasons and any latched
+snapshot. The changes are on Phase 2R for validation against the shared Phase 3
+baseline, in a source-only commit that can be reviewed separately.
+
+## Phase 2R environment design
+
+The Stage A and B results are recorded in the [room design review](design/phase-2r/ROOM_DESIGN.md).
+Sweet Home 3D 7.5 successfully saved and reopened the room on Ubuntu 18.04
+using its bundled Java. The design review includes two software-rendered interior
+views and an offline sampling of the installed gait's foot-center envelope.
+The approved home was exported using Sweet Home 3D's Java3D object factory
+and OBJ writer. An indexed COLLADA asset preserves the export's placements,
+UVs, colors and geometry in Gazebo metres with Z up. Static collision
+primitives model the floor, doorway, separate wall sections and furniture
+supports. The ROS launch reuses the same supervisor, controllers, LiDAR,
+odometry and TF configuration as the basic playroom. See the
+[Phase 2R acceptance report](evidence/phase-2r/ACCEPTANCE.md) for the measured
+results and limitations.
+
 ## Phase 3 motion control
 
 The vendor `cmd_vel` callback builds a `CmdVelGenerator` for every

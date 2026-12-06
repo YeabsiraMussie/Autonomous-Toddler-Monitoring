@@ -1,5 +1,28 @@
 # Changelog
 
+## Phase 2R timekeeping and diagnostics
+
+- Retained Ubuntu time synchronization and disabled VMware Tools periodic sync.
+- Added transition-only supervisor fault details and specific authorization-denial reasons.
+- Recorded the disarmed timekeeping comparison and supervised follow-up.
+
+## Phase 2R Gazebo integration
+
+- Exported the approved native home and converted the visual geometry and oak
+  texture to an indexed local COLLADA asset.
+- Added a separate realistic world, static collision proxies, supervised
+  launch and six independently configurable simulation props.
+- Added Gazebo and RViz captures, environment verification and comparative
+  benchmark evidence to the Phase 2R report.
+
+## Phase 2R design review
+
+- Created the editable 5 × 4 m Sweet Home 3D playroom, dimensioned floor plan
+  and two interior renders with embedded local assets.
+- Recorded furniture dimensions and attribution, VM compatibility, and a
+  preliminary JetHexa foot sweep from the installed kinematics library.
+- Reached the design review gate before the Gazebo export and runtime stages.
+
 ## Phase 3 development
 
 - Default project bring-up uses an exclusive stamped-command lease and a

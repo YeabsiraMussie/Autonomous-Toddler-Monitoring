@@ -1,0 +1,48 @@
+{
+  "hazards": [
+    "fallen_chair",
+    "hot_liquid_proxy",
+    "loose_cable",
+    "scattered_toys",
+    "sharp_object_proxy",
+    "small_object_cluster"
+  ],
+  "scan_fit": {
+    "close_beams": 693,
+    "common_beams": 693,
+    "error_median_m": 4.753849465188864e-07,
+    "error_p95_m": 2.3819241881106734e-06,
+    "frame": "lidar_visual_link",
+    "matches_by_collision": {
+      "activity_table/leg_0": 3,
+      "activity_table/leg_1": 4,
+      "activity_table/leg_2": 3,
+      "books/shelving": 25,
+      "cubbies/cabinet": 59,
+      "floor_props/basket": 26,
+      "floor_props/plant_pot": 5,
+      "north_chair/leg_0": 2,
+      "north_chair/leg_1": 3,
+      "north_chair/leg_2": 2,
+      "north_chair/leg_3": 2,
+      "prop/seat": 14,
+      "sofa/seat": 88,
+      "south_chair/leg_0": 3,
+      "south_chair/leg_1": 2,
+      "south_chair/leg_3": 2,
+      "structure/east": 107,
+      "structure/left_jamb": 11,
+      "structure/north_east": 25,
+      "structure/north_west": 7,
+      "structure/right_jamb": 6,
+      "structure/south_east": 222,
+      "structure/south_west": 8,
+      "structure/west": 64
+    },
+    "origin": [
+      -0.1349975933721999,
+      -1.023091949353369,
+      0.16313948522869057
+    ]
+  }
+}

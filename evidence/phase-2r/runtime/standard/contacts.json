@@ -1,0 +1,23 @@
+{
+  "above_top": {
+    "expected_z_m": 0.52,
+    "initial_z_m": 0.72,
+    "passed": true,
+    "settled_z_m": 0.5199999999994119,
+    "vertical_speed_mps": 0.0
+  },
+  "below_top": {
+    "expected_z_m": 0.02,
+    "initial_z_m": 0.28,
+    "passed": true,
+    "settled_z_m": 0.019999999999412005,
+    "vertical_speed_mps": 0.0
+  },
+  "rug_floor": {
+    "expected_z_m": 0.02,
+    "initial_z_m": 0.28,
+    "passed": true,
+    "settled_z_m": 0.019999999999412005,
+    "vertical_speed_mps": 0.0
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "body_displacement_m": 0.06363913646036368,
+  "cancel_ack": true,
+  "end_y": -2.059453031991598,
+  "final_state": "idle",
+  "leg_hull_local_max": [
+    0.1909931744958448,
+    0.21762203553235082,
+    0.2233250419419759
+  ],
+  "leg_hull_local_min": [
+    -0.19539722120784603,
+    -0.21747521063121994,
+    0.08120831443966327
+  ],
+  "min_jamb_margin_m": 0.19599768844876975,
+  "min_leg_mesh_world_z": -0.010624098600453269,
+  "mode": "doorway",
+  "peak_leg_hull_radius_m": 0.25424488352169633,
+  "samples": 136,
+  "scan_fit": {
+    "close_beams": 457,
+    "common_beams": 457,
+    "error_median_m": 1.8246128301147024e-05,
+    "error_p95_m": 0.00010507862132715926,
+    "frame": "lidar_visual_link",
+    "matches_by_collision": {
+      "activity_table/leg_0": 2,
+      "activity_table/leg_1": 2,
+      "activity_table/leg_2": 2,
+      "books/shelving": 22,
+      "cubbies/cabinet": 12,
+      "floor_props/basket": 61,
+      "north_chair/leg_0": 1,
+      "north_chair/leg_1": 1,
+      "north_chair/leg_2": 1,
+      "north_chair/leg_3": 1,
+      "sofa/seat": 57,
+      "south_chair/leg_0": 1,
+      "south_chair/leg_1": 2,
+      "south_chair/leg_2": 1,
+      "south_chair/leg_3": 1,
+      "structure/east": 73,
+      "structure/left_jamb": 47,
+      "structure/north_east": 20,
+      "structure/north_west": 21,
+      "structure/right_jamb": 52,
+      "structure/west": 77
+    },
+    "origin": [
+      -1.473878177842065,
+      -1.9773332801629893,
+      0.16339980025178558
+    ]
+  },
+  "simulated_seconds": 8.26,
+  "start_y": -1.998561883266543,
+  "supervisor_statuses": [
+    {
+      "latch": null,
+      "phase": "standing",
+      "reason": "startup",
+      "sim": 1.53,
+      "source": null,
+      "wall": 4020.535961533
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "startup",
+      "sim": 3.39,
+      "source": null,
+      "wall": 4022.422840241
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "authorized",
+      "sim": 3.43,
+      "source": "manual",
+      "wall": 4022.479716542
+    },
+    {
+      "latch": null,
+      "phase": "draining",
+      "reason": "timeout",
+      "sim": 10.37,
+      "source": null,
+      "wall": 4029.964384847
+    },
+    {
+      "latch": null,
+      "phase": "draining",
+      "reason": "cancel",
+      "sim": 10.37,
+      "source": null,
+      "wall": 4029.991211507
+    },
+    {
+      "latch": "feedback_fault",
+      "phase": "draining",
+      "reason": "feedback_fault",
+      "sim": 10.37,
+      "source": null,
+      "wall": 4030.205622901
+    },
+    {
+      "latch": "feedback_fault",
+      "phase": "standing",
+      "reason": "feedback_fault",
+      "sim": 10.68,
+      "source": null,
+      "wall": 4031.418468727
+    },
+    {
+      "latch": "feedback_fault",
+      "phase": "idle",
+      "reason": "feedback_fault",
+      "sim": 11.67,
+      "source": null,
+      "wall": 4032.416555322
+    }
+  ],
+  "trailing_leg_y_at_end": -1.8748578636166457,
+  "travel_limit": null,
+  "unexpected_stop": {
+    "latch": null,
+    "phase": "draining",
+    "reason": "timeout",
+    "sim": 10.37,
+    "source": null,
+    "wall": 4029.964384847
+  }
+}

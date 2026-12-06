@@ -1,0 +1,36 @@
+NOTICE: Could not determine the width of the terminal. A default width of 80 will be used. This warning will only be printed once.
+------------------------------------------------------------
+Profile:                     default
+Extending:        [explicit] /home/hiwonder/jethexa_vm/devel
+Workspace:                   /tmp/phase2r-c/ws
+------------------------------------------------------------
+Build Space:        [exists] /tmp/phase2r-c/ws/build
+Devel Space:        [exists] /tmp/phase2r-c/ws/devel
+Install Space:      [exists] /tmp/phase2r-c/ws/install
+Log Space:          [exists] /tmp/phase2r-c/ws/logs
+Source Space:       [exists] /tmp/phase2r-c/ws/src
+DESTDIR:            [unused] None
+------------------------------------------------------------
+Devel Space Layout:          linked
+Install Space Layout:        merged
+------------------------------------------------------------
+Additional CMake Args:       None
+Additional Make Args:        None
+Additional catkin Make Args: None
+Internal Make Job Server:    True
+Cache Job Environments:      False
+------------------------------------------------------------
+Whitelisted Packages:        None
+Blacklisted Packages:        None
+------------------------------------------------------------
+Workspace configuration appears valid.
+------------------------------------------------------------
+[build] Found '1' packages in 0.0 seconds.
+Starting >>> toddler_sim
+Finished <<< toddler_sim                [ 0.3 seconds ]
+[build] Summary: All 1 packages succeeded!
+[build] Ignored: None.
+[build] Warnings: None.
+[build] Abandoned: No packages were abandoned.
+[build] Failed: No packages failed.
+[build] Runtime: 0.3 seconds total.

@@ -1,0 +1,17 @@
+late doorway probe exit 0
+killing /jethexa/controller_spawner
+killed
+roslaunch exit 0
+Unable to register with master node [http://127.0.0.1:17525]: master may not be running yet. Will keep trying.
+normal GUI launch probe exit 0
+killing /jethexa/controller_spawner
+killed
+roslaunch exit 0
+captured gazebo-doorway
+captured gazebo-entrance
+captured gazebo-storage
+captured gazebo-table
+client exit 143
+killing /jethexa/controller_spawner
+killed
+roslaunch exit 0

@@ -1,0 +1,4 @@
+20261206T003435.348130Z-forward: pose path, onset, speed, stop/hold, joint maxima, odometry errors, PNGs and CPU verified
+20261206T003513.334274Z-backward: pose path, onset, speed, stop/hold, joint maxima, odometry errors, PNGs and CPU verified
+20261206T003547.740098Z-sideways: pose path, onset, speed, stop/hold, joint maxima, odometry errors, PNGs and CPU verified
+20261206T003622.442267Z-turn: pose path, onset, speed, stop/hold, joint maxima, odometry errors, PNGs and CPU verified

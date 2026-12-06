@@ -1,0 +1,26 @@
+2026-12-05T12:16:21-08:00
+Enabled
+                      Local time: Sat 2026-12-05 12:16:21 PST
+                  Universal time: Sat 2026-12-05 20:16:21 UTC
+                        RTC time: Sat 2026-12-05 20:16:20
+                       Time zone: America/Los_Angeles (PST, -0800)
+       System clock synchronized: yes
+systemd-timesyncd.service active: yes
+                 RTC in local TZ: no
+● systemd-timesyncd.service - Network Time Synchronization
+   Loaded: loaded (/lib/systemd/system/systemd-timesyncd.service; enabled; vendor preset: enabled)
+   Active: active (running) since Sat 2026-12-05 07:37:18 PST; 4h 39min ago
+     Docs: man:systemd-timesyncd.service(8)
+ Main PID: 584
+   Status: "Synchronized to time server 91.189.91.157:123 (ntp.ubuntu.com)."
+    Tasks: 2 (limit: 9451)
+   CGroup: /system.slice/systemd-timesyncd.service
+           └─584 /lib/systemd/systemd-timesyncd
+
+Dec 05 07:37:18 ubuntu systemd[1]: Starting Network Time Synchronization...
+Dec 05 07:37:18 ubuntu systemd[1]: Started Network Time Synchronization.
+Dec 05 07:37:48 ubuntu systemd-timesyncd[584]: Synchronized to time server 91.189.91.157:123 (ntp.ubuntu.com).
+-- Logs begin at Sat 2026-12-05 07:37:17 PST, end at Sat 2026-12-05 12:16:05 PST. --
+Dec 05 07:37:18 ubuntu systemd[1]: Starting Network Time Synchronization...
+Dec 05 07:37:18 ubuntu systemd[1]: Started Network Time Synchronization.
+Dec 05 07:37:48 ubuntu systemd-timesyncd[584]: Synchronized to time server 91.189.91.157:123 (ntp.ubuntu.com).

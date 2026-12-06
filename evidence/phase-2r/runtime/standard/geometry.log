@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/hiwonder/jethexa_vm/phase-2r/evidence/phase-2r/probe_geometry.py", line 270, in <module>
+    run(args.output,args.doorway,args.scan_only)
+  File "/home/hiwonder/jethexa_vm/phase-2r/evidence/phase-2r/probe_geometry.py", line 225, in run
+    raise RuntimeError('Supervisor rejected manual authority')
+RuntimeError: Supervisor rejected manual authority

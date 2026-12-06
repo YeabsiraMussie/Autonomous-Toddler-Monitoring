@@ -1,0 +1,2 @@
+run,startup_s,rtf,fps,scan_sim_hz,scan_wall_hz,server_cpu_pct,client_cpu_pct,server_rss_mib,client_rss_mib,host_cpu_pct,host_ram_used_mib,viewport
+final-visual,6.3762,0.9807,27.8950,10.0000,9.8049,48.1388,99.2734,308.1133,298.3281,61.5721,3358.8125,686×782

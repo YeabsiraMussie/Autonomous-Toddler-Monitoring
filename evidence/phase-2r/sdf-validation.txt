@@ -1,0 +1,7 @@
+libsdformat 6 validated phase-2r/models/hazards/fallen_chair.sdf
+libsdformat 6 validated phase-2r/models/hazards/hot_liquid_proxy.sdf
+libsdformat 6 validated phase-2r/models/hazards/loose_cable.sdf
+libsdformat 6 validated phase-2r/models/hazards/scattered_toys.sdf
+libsdformat 6 validated phase-2r/models/hazards/sharp_object_proxy.sdf
+libsdformat 6 validated phase-2r/models/hazards/small_object_cluster.sdf
+libsdformat 6 validated phase-2r/models/realistic_playroom/model.sdf

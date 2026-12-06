@@ -1,0 +1,127 @@
+{
+  "body_displacement_m": 0.017996219270689465,
+  "cancel_ack": true,
+  "end_y": 0.004047158019198031,
+  "final_state": "idle",
+  "leg_hull_local_max": [
+    0.20117325273334533,
+    0.2204093077313875,
+    0.22327929736627047
+  ],
+  "leg_hull_local_min": [
+    -0.19036460056966997,
+    -0.22245851772411857,
+    0.08016435922534154
+  ],
+  "min_jamb_margin_m": null,
+  "min_leg_mesh_world_z": -0.011630052006273539,
+  "mode": "combined",
+  "peak_leg_hull_radius_m": 0.25612212927120664,
+  "samples": 45,
+  "scan_fit": {
+    "close_beams": 686,
+    "common_beams": 692,
+    "error_median_m": 0.0004526321256910215,
+    "error_p95_m": 0.0018867084043913995,
+    "frame": "lidar_visual_link",
+    "matches_by_collision": {
+      "activity_table/leg_0": 3,
+      "activity_table/leg_1": 3,
+      "activity_table/leg_2": 3,
+      "books/shelving": 22,
+      "cubbies/cabinet": 61,
+      "floor_props/basket": 20,
+      "floor_props/plant_pot": 12,
+      "north_chair/leg_0": 3,
+      "north_chair/leg_1": 3,
+      "north_chair/leg_3": 2,
+      "sofa/seat": 146,
+      "south_chair/leg_0": 2,
+      "south_chair/leg_1": 2,
+      "south_chair/leg_2": 1,
+      "south_chair/leg_3": 2,
+      "structure/east": 114,
+      "structure/left_jamb": 8,
+      "structure/north_east": 36,
+      "structure/right_jamb": 3,
+      "structure/south_east": 155,
+      "structure/south_west": 9,
+      "structure/west": 76
+    },
+    "origin": [
+      -0.022460373947529182,
+      -0.014954660455852073,
+      0.1633641650800291
+    ]
+  },
+  "simulated_seconds": 2.7199999999999998,
+  "start_y": -0.013519044302576702,
+  "supervisor_statuses": [
+    {
+      "latch": null,
+      "phase": "startup",
+      "reason": "startup",
+      "sim": 0.0,
+      "source": null,
+      "wall": 3646.542183793
+    },
+    {
+      "latch": null,
+      "phase": "draining",
+      "reason": "startup",
+      "sim": 1.5699999999999998,
+      "source": null,
+      "wall": 3649.025502924
+    },
+    {
+      "latch": null,
+      "phase": "standing",
+      "reason": "startup",
+      "sim": 1.5899999999999999,
+      "source": null,
+      "wall": 3649.046417736
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "startup",
+      "sim": 3.42,
+      "source": null,
+      "wall": 3650.87673511
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "authorized",
+      "sim": 3.55,
+      "source": "manual",
+      "wall": 3651.007591461
+    },
+    {
+      "latch": null,
+      "phase": "draining",
+      "reason": "cancel",
+      "sim": 5.17,
+      "source": null,
+      "wall": 3652.630218239
+    },
+    {
+      "latch": null,
+      "phase": "standing",
+      "reason": "cancel",
+      "sim": 5.2,
+      "source": null,
+      "wall": 3652.666046571
+    },
+    {
+      "latch": null,
+      "phase": "idle",
+      "reason": "cancel",
+      "sim": 6.24,
+      "source": null,
+      "wall": 3653.728077594
+    }
+  ],
+  "trailing_leg_y_at_end": 0.2171044114974604,
+  "unexpected_stop": null
+}

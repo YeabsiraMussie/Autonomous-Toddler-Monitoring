@@ -1,0 +1,4 @@
+crossing probe exit 0
+killing /jethexa/controller_spawner
+killed
+roslaunch exit 0

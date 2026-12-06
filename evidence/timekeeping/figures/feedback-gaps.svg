@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" font-family="DejaVu Sans,sans-serif">
+<rect x="0.0" y="0.0" width="900.0" height="385.0" fill="#ffffff"/>
+<text x="30" y="36" font-size="20" fill="#162b39" >Maximum feedback gap before and after the timekeeping change</text>
+<rect x="260.0" y="54.0" width="14.0" height="10.0" fill="#8b9aaa"/>
+<text x="280" y="64" font-size="13" fill="#162b39" >Before (90 s observation)</text>
+<rect x="500.0" y="54.0" width="14.0" height="10.0" fill="#237885"/>
+<text x="520" y="64" font-size="13" fill="#162b39" >After (5 or 15 min observation)</text>
+<path d="M266 90 V339" stroke="#dfebee" stroke-width="1"/>
+<text x="266" y="357" font-size="11" fill="#162b39" text-anchor="middle">0</text>
+<path d="M345.5 90 V339" stroke="#dfebee" stroke-width="1"/>
+<text x="345.5" y="357" font-size="11" fill="#162b39" text-anchor="middle">0.25</text>
+<path d="M425.0 90 V339" stroke="#dfebee" stroke-width="1"/>
+<text x="425.0" y="357" font-size="11" fill="#162b39" text-anchor="middle">0.5</text>
+<path d="M504.5 90 V339" stroke="#a94132" stroke-width="1.8"/>
+<text x="504.5" y="357" font-size="11" fill="#162b39" text-anchor="middle">0.75</text>
+<path d="M584 90 V339" stroke="#dfebee" stroke-width="1"/>
+<text x="584" y="357" font-size="11" fill="#162b39" text-anchor="middle">1</text>
+<path d="M663.5 90 V339" stroke="#dfebee" stroke-width="1"/>
+<text x="663.5" y="357" font-size="11" fill="#162b39" text-anchor="middle">1.25</text>
+<path d="M743.0 90 V339" stroke="#dfebee" stroke-width="1"/>
+<text x="743.0" y="357" font-size="11" fill="#162b39" text-anchor="middle">1.5</text>
+<path d="M822.5 90 V339" stroke="#dfebee" stroke-width="1"/>
+<text x="822.5" y="357" font-size="11" fill="#162b39" text-anchor="middle">1.75</text>
+<text x="504.5" y="83" font-size="11" fill="#162b39" text-anchor="middle">0.750 s freshness limit</text>
+<text x="18" y="114" font-size="12" fill="#162b39" >Basic headless</text>
+<rect x="266.0" y="99.0" width="511.9" height="10.0" fill="#8b9aaa"/>
+<text x="782.867746" y="108" font-size="11" fill="#162b39" >1.610</text>
+<rect x="266.0" y="114.0" width="45.5" height="10.0" fill="#237885"/>
+<text x="316.4611353096916" y="123" font-size="11" fill="#162b39" >0.143</text>
+<text x="18" y="162" font-size="12" fill="#162b39" >Realistic headless</text>
+<rect x="266.0" y="147.0" width="519.0" height="10.0" fill="#8b9aaa"/>
+<text x="789.987766" y="156" font-size="11" fill="#162b39" >1.632</text>
+<rect x="266.0" y="162.0" width="53.3" height="10.0" fill="#237885"/>
+<text x="324.2858220031776" y="171" font-size="11" fill="#162b39" >0.168</text>
+<text x="18" y="210" font-size="12" fill="#162b39" >Realistic Gazebo</text>
+<rect x="266.0" y="195.0" width="510.2" height="10.0" fill="#8b9aaa"/>
+<text x="781.1976099999999" y="204" font-size="11" fill="#162b39" >1.604</text>
+<rect x="266.0" y="210.0" width="47.3" height="10.0" fill="#237885"/>
+<text x="318.3473373639499" y="219" font-size="11" fill="#162b39" >0.149</text>
+<text x="18" y="258" font-size="12" fill="#162b39" >Realistic Gazebo + RViz</text>
+<rect x="266.0" y="243.0" width="511.7" height="10.0" fill="#8b9aaa"/>
+<text x="782.726554" y="252" font-size="11" fill="#162b39" >1.609</text>
+<rect x="266.0" y="258.0" width="49.0" height="10.0" fill="#237885"/>
+<text x="319.9577011308211" y="267" font-size="11" fill="#162b39" >0.154</text>
+<text x="18" y="306" font-size="12" fill="#162b39" >Realistic Gazebo + RViz (15 min)</text>
+<rect x="266.0" y="306.0" width="49.7" height="10.0" fill="#237885"/>
+<text x="320.73483779787784" y="315" font-size="11" fill="#162b39" >0.156</text>
+<text x="560" y="377" font-size="12" fill="#162b39" text-anchor="middle">Wall seconds</text>
+</svg>

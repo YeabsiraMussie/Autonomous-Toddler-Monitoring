@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="scattered_toys">
+    <static>true</static>
+    <link name="prop">
+      <collision name="block_0">
+        <pose>-0.6 -0.81 0.03 0 0 0.3</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.06</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="block_0">
+        <pose>-0.6 -0.81 0.03 0 0 0.3</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.06</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.52 0.24 0.16 1</ambient>
+          <diffuse>0.52 0.24 0.16 1</diffuse>
+        </material>
+      </visual>
+      <collision name="block_1">
+        <pose>-0.74 -0.92 0.05 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.05</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name="block_1">
+        <pose>-0.74 -0.92 0.05 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.05</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.69 0.52 0.29 1</ambient>
+          <diffuse>0.69 0.52 0.29 1</diffuse>
+        </material>
+      </visual>
+      <collision name="block_2">
+        <pose>-0.5 -0.96 0.025 0 0 -0.3</pose>
+        <geometry>
+          <box>
+            <size>0.07 0.05 0.05</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="block_2">
+        <pose>-0.5 -0.96 0.025 0 0 -0.3</pose>
+        <geometry>
+          <box>
+            <size>0.07 0.05 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.35 0.52 0.62 1</ambient>
+          <diffuse>0.35 0.52 0.62 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

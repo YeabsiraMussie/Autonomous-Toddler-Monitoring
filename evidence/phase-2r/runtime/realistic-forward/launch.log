@@ -1,0 +1,292 @@
+... logging to /tmp/phase2r-c/ros/log/2ccb6148-f0ca-11f1-b9c8-000c2990786b/roslaunch-ubuntu-20302.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+
+started roslaunch server http://127.0.0.1:43243/
+
+SUMMARY
+========
+
+PARAMETERS
+ * /gazebo/enable_ros_network: True
+ * /jethexa/coxa_joint_LF_position_controller/joint: coxa_joint_LF
+ * /jethexa/coxa_joint_LF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LM_position_controller/joint: coxa_joint_LM
+ * /jethexa/coxa_joint_LM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LR_position_controller/joint: coxa_joint_LR
+ * /jethexa/coxa_joint_LR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RF_position_controller/joint: coxa_joint_RF
+ * /jethexa/coxa_joint_RF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RM_position_controller/joint: coxa_joint_RM
+ * /jethexa/coxa_joint_RM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RR_position_controller/joint: coxa_joint_RR
+ * /jethexa/coxa_joint_RR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LF_position_controller/joint: femur_joint_LF
+ * /jethexa/femur_joint_LF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LM_position_controller/joint: femur_joint_LM
+ * /jethexa/femur_joint_LM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LR_position_controller/joint: femur_joint_LR
+ * /jethexa/femur_joint_LR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RF_position_controller/joint: femur_joint_RF
+ * /jethexa/femur_joint_RF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RM_position_controller/joint: femur_joint_RM
+ * /jethexa/femur_joint_RM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RR_position_controller/joint: femur_joint_RR
+ * /jethexa/femur_joint_RR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/joint_state_controller/publish_rate: 100
+ * /jethexa/joint_state_controller/type: joint_state_contr...
+ * /jethexa/tibia_joint_LF_position_controller/joint: tibia_joint_LF
+ * /jethexa/tibia_joint_LF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LM_position_controller/joint: tibia_joint_LM
+ * /jethexa/tibia_joint_LM_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LR_position_controller/joint: tibia_joint_LR
+ * /jethexa/tibia_joint_LR_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RF_position_controller/joint: tibia_joint_RF
+ * /jethexa/tibia_joint_RF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RM_position_controller/joint: tibia_joint_RM
+ * /jethexa/tibia_joint_RM_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RR_position_controller/joint: tibia_joint_RR
+ * /jethexa/tibia_joint_RR_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RR_position_controller/type: effort_controller...
+ * /jethexa_controller/command_timeout: 0.5
+ * /jethexa_controller/controller_timeout_wall: 1.5
+ * /jethexa_controller/enabled_sources: ['manual']
+ * /jethexa_controller/feedback_timeout_wall: 0.75
+ * /jethexa_controller/gait_period: 0.8
+ * /jethexa_controller/max_angular: 0.18
+ * /jethexa_controller/max_linear: 0.04
+ * /jethexa_controller/settle_sim: 0.5
+ * /jethexa_controller/stop_timeout_sim: 4.0
+ * /robot_description: <?xml version="1....
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    gazebo_reference_odom (toddler_sim/reference_odom.py)
+    jethexa_controller (toddler_sim/motion_supervisor.py)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    urdf_spawner (gazebo_ros/spawn_model)
+  /jethexa/
+    controller_spawner (controller_manager/spawner)
+  /jethexa_controller/
+    jethexa_tf (jethexa_controller/tf_broadcaster.py)
+
+auto-starting new master
+process[master]: started with pid [20322]
+ROS_MASTER_URI=http://127.0.0.1:17525
+
+setting /run_id to 2ccb6148-f0ca-11f1-b9c8-000c2990786b
+process[rosout-1]: started with pid [20334]
+started core service [/rosout]
+process[gazebo-2]: started with pid [20341]
+process[urdf_spawner-3]: started with pid [20344]
+process[jethexa/controller_spawner-4]: started with pid [20347]
+process[robot_state_publisher-5]: started with pid [20350]
+process[jethexa_controller-6]: started with pid [20351]
+process[jethexa_controller/jethexa_tf-7]: started with pid [20355]
+process[gazebo_reference_odom-8]: started with pid [20360]
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+[INFO] [1796488656.599980, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+[INFO] [1796488656.734385, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1796488656.757166, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+Simulation gait: skipping privileged renice
+[INFO] [1796488657.063287, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1796488657.735847, 0.000000]: Spawn status: SpawnModel: Successfully spawned entity
+[urdf_spawner-3] process has finished cleanly
+log file: /tmp/phase2r-c/ros/log/2ccb6148-f0ca-11f1-b9c8-000c2990786b/urdf_spawner-3*.log
+[INFO] [1796488658.116588, 0.130000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1796488658.127174, 0.140000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1796488658.133375, 0.140000]: Loading controller: joint_state_controller
+[INFO] [1796488658.156941, 0.170000]: Loading controller: coxa_joint_LR_position_controller
+[INFO] [1796488658.279243, 0.280000]: Loading controller: coxa_joint_RR_position_controller
+[INFO] [1796488658.314383, 0.320000]: Loading controller: coxa_joint_LM_position_controller
+[INFO] [1796488658.354183, 0.360000]: Loading controller: coxa_joint_RM_position_controller
+[INFO] [1796488658.406155, 0.410000]: Loading controller: coxa_joint_LF_position_controller
+[INFO] [1796488658.446447, 0.450000]: Loading controller: coxa_joint_RF_position_controller
+[INFO] [1796488658.487229, 0.480000]: Loading controller: femur_joint_LR_position_controller
+[INFO] [1796488658.540095, 0.540000]: Loading controller: femur_joint_RR_position_controller
+[INFO] [1796488658.601892, 0.600000]: Loading controller: femur_joint_LM_position_controller
+[INFO] [1796488658.641201, 0.640000]: Loading controller: femur_joint_RM_position_controller
+[INFO] [1796488658.715813, 0.710000]: Loading controller: femur_joint_LF_position_controller
+[INFO] [1796488658.765837, 0.760000]: Loading controller: femur_joint_RF_position_controller
+[INFO] [1796488658.809897, 0.800000]: Loading controller: tibia_joint_LR_position_controller
+[INFO] [1796488658.841239, 0.830000]: Loading controller: tibia_joint_RR_position_controller
+[INFO] [1796488658.881860, 0.860000]: Loading controller: tibia_joint_LM_position_controller
+[INFO] [1796488658.932226, 0.920000]: Loading controller: tibia_joint_RM_position_controller
+[INFO] [1796488658.974909, 0.960000]: Loading controller: tibia_joint_LF_position_controller
+[INFO] [1796488659.041668, 1.030000]: Loading controller: tibia_joint_RF_position_controller
+[INFO] [1796488659.090938, 1.080000]: Controller Spawner: Loaded controllers: joint_state_controller, coxa_joint_LR_position_controller, coxa_joint_RR_position_controller, coxa_joint_LM_position_controller, coxa_joint_RM_position_controller, coxa_joint_LF_position_controller, coxa_joint_RF_position_controller, femur_joint_LR_position_controller, femur_joint_RR_position_controller, femur_joint_LM_position_controller, femur_joint_RM_position_controller, femur_joint_LF_position_controller, femur_joint_RF_position_controller, tibia_joint_LR_position_controller, tibia_joint_RR_position_controller, tibia_joint_LM_position_controller, tibia_joint_RM_position_controller, tibia_joint_LF_position_controller, tibia_joint_RF_position_controller
+[INFO] [1796488659.104174, 1.090000]: Started controllers: joint_state_controller, coxa_joint_LR_position_controller, coxa_joint_RR_position_controller, coxa_joint_LM_position_controller, coxa_joint_RM_position_controller, coxa_joint_LF_position_controller, coxa_joint_RF_position_controller, femur_joint_LR_position_controller, femur_joint_RR_position_controller, femur_joint_LM_position_controller, femur_joint_RM_position_controller, femur_joint_LF_position_controller, femur_joint_RF_position_controller, tibia_joint_LR_position_controller, tibia_joint_RR_position_controller, tibia_joint_LM_position_controller, tibia_joint_RM_position_controller, tibia_joint_LF_position_controller, tibia_joint_RF_position_controller
+shutdown request: user request
+[INFO] [1796488667.885796, 9.860000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1796488667.887264, 9.860000]: Stopping all controllers...
+[INFO] [1796488667.903180, 9.880000]: Unloading all loaded controllers...
+[INFO] [1796488667.904965, 9.880000]: Trying to unload tibia_joint_RF_position_controller
+[INFO] [1796488667.914393, 9.890000]: Succeeded in unloading tibia_joint_RF_position_controller
+[INFO] [1796488667.915830, 9.890000]: Trying to unload tibia_joint_LF_position_controller
+[INFO] [1796488667.925197, 9.900000]: Succeeded in unloading tibia_joint_LF_position_controller
+[INFO] [1796488667.927197, 9.900000]: Trying to unload tibia_joint_RM_position_controller
+[INFO] [1796488667.945290, 9.920000]: Succeeded in unloading tibia_joint_RM_position_controller
+[INFO] [1796488667.946477, 9.920000]: Trying to unload tibia_joint_LM_position_controller
+[INFO] [1796488667.957157, 9.930000]: Succeeded in unloading tibia_joint_LM_position_controller
+[INFO] [1796488667.958784, 9.930000]: Trying to unload tibia_joint_RR_position_controller
+[INFO] [1796488667.975024, 9.950000]: Succeeded in unloading tibia_joint_RR_position_controller
+[INFO] [1796488667.976403, 9.950000]: Trying to unload tibia_joint_LR_position_controller
+[INFO] [1796488667.990717, 9.960000]: Succeeded in unloading tibia_joint_LR_position_controller
+[INFO] [1796488667.992648, 9.970000]: Trying to unload femur_joint_RF_position_controller
+[INFO] [1796488668.005956, 9.980000]: Succeeded in unloading femur_joint_RF_position_controller
+[INFO] [1796488668.007625, 9.980000]: Trying to unload femur_joint_LF_position_controller
+[INFO] [1796488668.025801, 10.000000]: Succeeded in unloading femur_joint_LF_position_controller
+[INFO] [1796488668.027272, 10.000000]: Trying to unload femur_joint_RM_position_controller
+[INFO] [1796488668.045609, 10.020000]: Succeeded in unloading femur_joint_RM_position_controller
+[INFO] [1796488668.047341, 10.020000]: Trying to unload femur_joint_LM_position_controller
+[INFO] [1796488668.064292, 10.040000]: Succeeded in unloading femur_joint_LM_position_controller
+[INFO] [1796488668.065539, 10.040000]: Trying to unload femur_joint_RR_position_controller
+[INFO] [1796488668.081938, 10.060000]: Succeeded in unloading femur_joint_RR_position_controller
+[INFO] [1796488668.084020, 10.060000]: Trying to unload femur_joint_LR_position_controller
+[INFO] [1796488668.098992, 10.070000]: Succeeded in unloading femur_joint_LR_position_controller
+[INFO] [1796488668.100916, 10.080000]: Trying to unload coxa_joint_RF_position_controller
+[INFO] [1796488668.118256, 10.090000]: Succeeded in unloading coxa_joint_RF_position_controller
+[INFO] [1796488668.120002, 10.090000]: Trying to unload coxa_joint_LF_position_controller
+[INFO] [1796488668.137759, 10.110000]: Succeeded in unloading coxa_joint_LF_position_controller
+[INFO] [1796488668.141513, 10.120000]: Trying to unload coxa_joint_RM_position_controller
+[INFO] [1796488668.153593, 10.130000]: Succeeded in unloading coxa_joint_RM_position_controller
+[INFO] [1796488668.155156, 10.130000]: Trying to unload coxa_joint_LM_position_controller
+[INFO] [1796488668.175095, 10.150000]: Succeeded in unloading coxa_joint_LM_position_controller
+[INFO] [1796488668.178459, 10.150000]: Trying to unload coxa_joint_RR_position_controller
+[INFO] [1796488668.195624, 10.170000]: Succeeded in unloading coxa_joint_RR_position_controller
+[INFO] [1796488668.196711, 10.170000]: Trying to unload coxa_joint_LR_position_controller
+[INFO] [1796488668.213564, 10.190000]: Succeeded in unloading coxa_joint_LR_position_controller
+[INFO] [1796488668.215185, 10.190000]: Trying to unload joint_state_controller
+[INFO] [1796488668.231055, 10.210000]: Succeeded in unloading joint_state_controller
+[jethexa/controller_spawner-4] process has finished cleanly
+log file: /tmp/phase2r-c/ros/log/2ccb6148-f0ca-11f1-b9c8-000c2990786b/jethexa-controller_spawner-4*.log
+[gazebo_reference_odom-8] killing on exit
+[jethexa_controller-6] killing on exit
+[jethexa_controller/jethexa_tf-7] killing on exit
+[robot_state_publisher-5] killing on exit
+[gazebo-2] killing on exit
+Exception in thread Thread-4:
+Traceback (most recent call last):
+  File "/usr/lib/python3.6/threading.py", line 916, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.6/threading.py", line 864, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/hiwonder/jethexa_vm/src/jethexa_controller/jethexa_controller/src/jethexa_controller/jethexa.py", line 211, in loop
+    rospy.sleep(0.02)
+  File "/tmp/phase2r-c/ws/install/lib/toddler_sim/motion_supervisor.py", line 47, in sleep
+    rospy.sleep(duration)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+
+[ INFO] [1796488656.581261862]: Finished loading Gazebo ROS API Plugin.
+[ INFO] [1796488656.583147963]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...
+[ INFO] [1796488657.044369744]: waitForService: Service [/gazebo/set_physics_properties] is now available.
+[ INFO] [1796488657.062073354]: Physics dynamic reconfigure ready.
+[ INFO] [1796488657.736019755, 0.100000000]: Laser Plugin: Using the 'robotNamespace' param: '/'
+[ INFO] [1796488657.736120390, 0.100000000]: Starting Laser Plugin (ns = /)
+[ INFO] [1796488657.738075706, 0.100000000]: Laser Plugin (ns = /)  <tf_prefix_>, set to ""
+[ INFO] [1796488657.941953818, 0.100000000]: Loading gazebo_ros_control plugin
+[ INFO] [1796488657.942575361, 0.100000000]: Starting gazebo_ros_control plugin in namespace: /jethexa
+[ INFO] [1796488657.943970303, 0.100000000]: gazebo_ros_control plugin is waiting for model URDF in parameter [/robot_description] on the ROS param server.
+[ INFO] [1796488658.085438658, 0.100000000]: Loaded gazebo_ros_control.
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+done
