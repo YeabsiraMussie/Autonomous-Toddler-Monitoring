@@ -1,0 +1,9 @@
+wall_s,sim_s,stamp_sim_s,event,details_json
+32243.6682011,1.04,,,"{""latch"": null, ""phase"": ""startup"", ""reason"": ""startup"", ""sim"": 0.0, ""source"": null, ""wall"": 32240.664149636}"
+32245.439879132,2.63,,,"{""latch"": null, ""phase"": ""draining"", ""reason"": ""startup"", ""sim"": 2.63, ""source"": null, ""wall"": 32245.438766243}"
+32245.465711569,2.65,,,"{""latch"": null, ""phase"": ""standing"", ""reason"": ""startup"", ""sim"": 2.64, ""source"": null, ""wall"": 32245.461287608}"
+32246.848525418,3.98,,,"{""latch"": null, ""phase"": ""idle"", ""reason"": ""startup"", ""sim"": 3.98, ""source"": null, ""wall"": 32246.848183089}"
+32247.359036286,4.49,,,"{""latch"": null, ""phase"": ""idle"", ""reason"": ""authorized"", ""sim"": 4.49, ""source"": ""manual"", ""wall"": 32247.35779107}"
+32249.025536269,5.9399999999999995,,,"{""latch"": null, ""phase"": ""draining"", ""reason"": ""cancel"", ""sim"": 5.9399999999999995, ""source"": null, ""wall"": 32249.024873975}"
+32249.387811141,6.25,,,"{""latch"": null, ""phase"": ""standing"", ""reason"": ""cancel"", ""sim"": 6.25, ""source"": null, ""wall"": 32249.386987131}"
+32250.40135988,7.24,,,"{""latch"": null, ""phase"": ""idle"", ""reason"": ""cancel"", ""sim"": 7.24, ""source"": null, ""wall"": 32250.401073191}"

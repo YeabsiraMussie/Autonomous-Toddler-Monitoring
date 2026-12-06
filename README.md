@@ -59,6 +59,47 @@ north. Headless is the default. Motion still uses the supervised interface
 described below. The original basic-room geometry check is specific to
 `playroom.launch`.
 
+## Monitor a movement experiment
+
+Use the Phase 2R [overlay build and environment commands](#phase-2r-realistic-playroom)
+above to rebuild `toddler_sim` and start the realistic playroom with
+`gui:=true`. If that isolated playroom is already open, leave it running.
+In a second VM terminal, source the same overlay and export the same two
+loopback endpoints. Wait for the robot to settle and keep the floor
+around it clear. The monitor obtains the manual lease and cancels it.
+
+```zsh
+source /tmp/jethexa-phase2r-demo/install/setup.zsh
+source /usr/share/gazebo/setup.sh
+export ROS_MASTER_URI=http://127.0.0.1:17525
+export GAZEBO_MASTER_URI=http://127.0.0.1:17526
+export ROS_IP=127.0.0.1 GAZEBO_IP=127.0.0.1
+unset ROS_HOSTNAME
+
+rosrun toddler_sim monitor_experiment.py forward --duration 1.4 --speed 0.04
+```
+
+The four modes are `forward`, `backward`, `sideways` (body left), and
+`turn` (positive yaw). Enter a positive speed magnitude in m/s for
+translation or rad/s for turning. Use 0.1–2.0 simulation seconds for
+`--duration`. The limits are 0.04 m/s and 0.18 rad/s, subject to the
+active supervisor configuration. Run one command at a time. Ctrl+C
+requests cancellation when the monitor has the lease and saves available
+data. In an emergency, call `rosservice call /motion/estop` from the
+sourced terminal.
+
+The terminal prints a unique UTC-timestamped folder under
+`~/jethexa_experiments`. Use `--output /path/to/folder` to change the
+parent. Start with `report.json` for the verdict and event times and
+`command_vs_actual.png` for a visual overview. The CSV files hold the
+measured streams and event markers. PNG rendering uses the VM's installed
+Matplotlib through `/usr/bin/python2`. The recorder uses Python 3.
+The optional `--plot-python` flag selects another interpreter with
+Matplotlib.
+
+See the [experiment report and measured examples](evidence/experiment-monitor/REPORT.md)
+for metric definitions, validation evidence and interpretation.
+
 ## Build and start
 
 Run these commands in two Zsh terminals inside the JetHexa Ubuntu VM. Leave
