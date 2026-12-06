@@ -76,6 +76,8 @@ def evaluate(path, out):
     anchor = body_pose(body[0])
     t0 = body[0]['sim']
     streams = {kind: pose_stream(rows, kind, t0) for kind in ('odom', 'candidate')}
+    turnaround = next((r for r in rows if r['kind']=='turnaround'), None)
+    first_stop = next(r for r in rows if r['kind']=='stop_request') if turnaround else None
     gains = (.5493668044383848, .885404071875796, .16610440152356887)
     onset = None
     passed = 0.
@@ -90,6 +92,8 @@ def evaluate(path, out):
         values = dict(t=r['sim']-begin['sim'], x=actual[0], y=actual[1], yaw=actual[2],
                       cumulative_m=passed, speed=r['values'][6],
                       phase=('stop' if r['wall'] >= cancel['wall'] else
+                             'turnaround_stop' if first_stop and
+                             first_stop['wall'] <= r['wall'] < turnaround['wall'] else
                              'startup' if onset is None else 'movement'))
         if len(r['values']) >= 11:
             values['vx'], values['vy'] = local_xy(*r['values'][8:10], body_pose(r)[2])
@@ -128,7 +132,7 @@ def evaluate(path, out):
         result['joint_tracking_samples'] = len(tracking)
         result['joint_tracking_median_rad'] = statistics.median(tracking)
         result['joint_tracking_p95_rad'] = sorted(tracking)[math.ceil(.95*len(tracking))-1]
-    for phase in ('startup','movement','stop'):
+    for phase in ('startup','movement','turnaround_stop','stop'):
         speeds = [r['speed'] for r in data if r['phase']==phase]
         if speeds:
             result[phase+'_median_planar_speed_m_s'] = statistics.median(speeds)
