@@ -1,4 +1,5 @@
 <launch>
+  <arg name="recovery_restart" default="false"/>
   <arg name="contact_capture" default="false"/>
   <arg name="gait_height_mm" default="40"/>
   <arg name="stance_candidate" default="false"/>
@@ -34,6 +35,7 @@
         args="-urdf -model jethexa -param robot_description -x $(arg spawn_x) -y $(arg spawn_y) -Y $(arg spawn_yaw)" output="screen"/>
   <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
   <include file="$(find toddler_sim)/launch/gait.launch">
+    <arg name="recovery_restart" value="$(arg recovery_restart)"/>
     <arg name="gait_height_mm" value="$(arg gait_height_mm)"/>
   </include>
   <node pkg="toddler_sim" type="reference_odom.py" name="gazebo_reference_odom"/>

@@ -15,7 +15,7 @@ import rospy
 from gazebo_msgs.msg import ContactsState, LinkStates, ModelStates
 from geometry_msgs.msg import Twist, TwistStamped
 from nav_msgs.msg import Odometry
-from sensor_msgs.msg import Imu, JointState
+from sensor_msgs.msg import Imu, JointState, LaserScan
 from std_msgs.msg import Float64, String
 from jethexa_controller import config
 from std_srvs.srv import Empty, Trigger
@@ -30,7 +30,7 @@ VECTORS = {
     'combined': (0.028, 0.028, 0.18),
 }
 MODES = tuple(VECTORS) + ('disconnect', 'conflict', 'estop', 'pause', 'clock_reset',
-                         'controller_fault', 'stale_limits', 'out_back')
+                         'controller_fault', 'stale_limits', 'out_back', 'recovery_check')
 MANUAL = '/motion/manual/cmd_vel'
 CONTROLLER = '/jethexa/controller_manager'
 BODY_LIMITS = (0.02, 0.10)
@@ -50,7 +50,7 @@ def pose(p):
 
 
 class Capture:
-    def __init__(self, file, instrument=False):
+    def __init__(self, file, instrument=False, scans=False):
         self.file = file
         self.events = []
         self.body = []
@@ -68,6 +68,8 @@ class Capture:
                                 for topic in (MANUAL, '/motion/navigation/cmd_vel',
                                               '/motion/following/cmd_vel'))
 
+        if scans:
+            self.subscribers.append(rospy.Subscriber('/scan', LaserScan, self.scan, queue_size=10))
         if instrument:
             self.subscribers.append(rospy.Subscriber('/gazebo/link_states', LinkStates,
                                                      self.links, queue_size=10))
@@ -84,6 +86,13 @@ class Capture:
                 self.subscribers.append(rospy.Subscriber(
                     '/jethexa/' + name + '_position_controller/command', Float64,
                     self.target, name, queue_size=10))
+
+    def scan(self, msg):
+        if msg._connection_header.get('callerid') == '/gazebo':
+            self.record('scan', dict(stamp=msg.header.stamp.to_sec(), frame=msg.header.frame_id,
+                angle_min=msg.angle_min, angle_increment=msg.angle_increment,
+                range_min=msg.range_min, range_max=msg.range_max,
+                ranges=[r if math.isfinite(r) else None for r in msg.ranges]))
 
     def links(self, msg):
         if msg._connection_header.get('callerid') == '/gazebo':
@@ -282,6 +291,8 @@ def trial(args, capture, result):
              and pub.get_num_connections() >= 2, 18, 'standing and feedback')
     wait_for(lambda: rospy.get_time() - capture.statuses[-1]['sim'] >= 0.5, 5, 'settled spawn')
     initial = capture.body[-1]
+    result['initial_heading_rad'] = initial['values'][3]
+    result['guest_load_start'] = os.getloadavg()[0]
     if math.hypot(initial['values'][0] - args.spawn_xy[0],
                   initial['values'][1] - args.spawn_xy[1]) > 0.45:
         raise RuntimeError('Expected a fresh spawn near the origin')
@@ -298,6 +309,26 @@ def trial(args, capture, result):
         result['legacy_connections'] = [p.get_num_connections() for p in legacy]
         result['navigation_rejected'] = not call('authorize_navigation', capture)
         result['following_rejected'] = not call('authorize_following', capture)
+    if mode == 'recovery_check':
+        if capture.statuses[-1]['values']['latch'] != 'recovery_restart':
+            raise RuntimeError('Restart did not begin with the recovery latch')
+        result['authorization_blocked_before_reset'] = not call('authorize_manual', capture)
+        probe = capture.record('latched_restart_command', mode)
+        stream(pub, (.01, 0, 0), .25)
+        result['latched_restart_command_blocked'] = not any(
+            any(r['values']['twist']) for r in capture.odom if r['wall'] >= probe['wall'])
+        if not (result['authorization_blocked_before_reset'] and
+                result['latched_restart_command_blocked']):
+            raise RuntimeError('Recovery latch did not block motion')
+        result['explicit_reset_accepted'] = call('reset', capture)
+        if not result['explicit_reset_accepted']:
+            raise RuntimeError('Fresh healthy standing check did not permit reset')
+        probe = capture.record('disarmed_restart_command', mode)
+        stream(pub, (.01, 0, 0), .25)
+        result['reset_left_disarmed'] = not any(
+            any(r['values']['twist']) for r in capture.odom if r['wall'] >= probe['wall'])
+        if not result['reset_left_disarmed']:
+            raise RuntimeError('Reset granted unexpected movement')
     start = capture.record('trial_start', args.duration)
     if mode == 'disconnect':
         child = subprocess.Popen([sys.executable, __file__, '--publisher-child'],
@@ -325,6 +356,10 @@ def trial(args, capture, result):
             result['duplicate_authorization_rejected'] = not call('authorize_manual', capture)
         vector = (0.08, 0.08, 0.36) if mode == 'stale_limits' else VECTORS.get(
             mode, VECTORS['forward'])
+        if mode != 'stale_limits':
+            scales = args.linear_speed / .04, args.angular_speed / .18
+            vector = (vector[0]*scales[0], vector[1]*scales[0], vector[2]*scales[1])
+        result['requested_twist'] = vector
         stream(pub, vector, args.duration,
                conflicting_input if mode == 'conflict' else lambda: None)
         request = capture.record('stop_request', mode)
@@ -367,7 +402,7 @@ def trial(args, capture, result):
         capture.record('turnaround', mode)
         if not call('authorize_manual', capture):
             raise RuntimeError('Return leg authorization failed')
-        stream(pub, VECTORS['backward'], args.duration)
+        stream(pub, (-args.linear_speed, 0, 0), args.duration)
         request = capture.record('stop_request', mode)
         call('cancel', capture)
 
@@ -390,6 +425,8 @@ def trial(args, capture, result):
         result['confirmed'] = False
         result['reset_rejected'] = not call('reset', capture)
         return
+    result['command_rtf'] = (request['sim'] - start['sim']) / (request['wall'] - start['wall'])
+    result['guest_load_end'] = os.getloadavg()[0]
     result.update(stop_check(capture, request, end, initial))
     result['odometry'] = odometry(capture, start, end)
     seen = [r['values']['twist'] for r in capture.odom if start['wall'] <= r['wall'] <= end['wall']]
@@ -446,10 +483,15 @@ def main():
     parser.add_argument('prefix', type=Path)
     parser.add_argument('--spawn-xy', nargs=2, type=float, default=(0., 0.))
     parser.add_argument('--instrument', action='store_true')
+    parser.add_argument('--scans', action='store_true')
+    parser.add_argument('--linear-speed', type=float, default=.04)
+    parser.add_argument('--angular-speed', type=float, default=.18)
     parser.add_argument('--duration', type=float, default=0.7)
     args = parser.parse_args()
     if not 0.1 <= args.duration <= 2.0:
         parser.error('Trial duration must be between 0.1 and 2.0 simulation seconds')
+    if not 0 < args.linear_speed <= .04 or not 0 < args.angular_speed <= .18:
+        parser.error('Speeds must be positive and within the existing caps')
     port = os.environ.get('TODDLER_SIM_ROS_PORT', '11425')
     if (port == '11311' or os.environ.get('ROS_MASTER_URI') != 'http://127.0.0.1:' + port
             or os.environ.get('ROS_IP') != '127.0.0.1'):
@@ -469,7 +511,7 @@ def main():
     out = str(args.prefix)
     result = dict(mode=args.mode, duration=args.duration, completed=False)
     with open(out + '.json', 'x') as report, gzip.open(out + '.jsonl.gz', 'xt') as raw:
-        capture = Capture(raw, args.instrument)
+        capture = Capture(raw, args.instrument, args.scans)
         try:
             trial(args, capture, result)
             result['completed'] = True

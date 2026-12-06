@@ -19,7 +19,7 @@ trial() {
   local name=$1 mode=$2 duration=$3 world=$4
   local prefix="$output/$name"
   shift 4
-  print -r -- "$name $mode $duration $world $*" >> "$output/planned.txt"
+  print -r -- "$name $mode $duration $world linear=${TODDLER_LINEAR_SPEED:-.04} angular=${TODDLER_ANGULAR_SPEED:-.18} $*" >> "$output/planned.txt"
   if ! python3 scripts/check_ports.py > "$prefix.preflight.txt" 2>&1; then
     print -r -- "$name preflight" | tee -a "$output/attempts.txt"
     return 1
@@ -31,7 +31,12 @@ trial() {
   if [[ "$world" == realistic_playroom ]]; then
     spawn=(-0.15 -1)
   fi
-  timeout 55 python3 scripts/qualify_motion.py "$mode" "$prefix" --duration "$duration" --instrument --spawn-xy "$spawn[@]" \
+  local -a capture_flags
+  capture_flags=(--instrument)
+  if [[ ${TODDLER_CAPTURE_SCANS:-false} == true ]]; then
+    capture_flags+=(--scans)
+  fi
+  timeout 55 python3 scripts/qualify_motion.py "$mode" "$prefix" --duration "$duration" "$capture_flags[@]" --linear-speed "${TODDLER_LINEAR_SPEED:-.04}" --angular-speed "${TODDLER_ANGULAR_SPEED:-.18}" --spawn-xy "$spawn[@]" \
     > "$prefix.client.txt" 2>&1
   local rc=$?
   cleanup
@@ -42,6 +47,14 @@ if (( $# == 0 )); then
   set -- {01..05} probes
 fi
 case $1 in
+  envelope)
+    shift
+    typeset scenario name mode speed turn duration heading
+    for scenario in "$@"; do
+      IFS=, read -r name mode speed turn duration heading <<< "$scenario"
+      TODDLER_LINEAR_SPEED=$speed TODDLER_ANGULAR_SPEED=$turn trial "$name" "$mode" "$duration" realistic_playroom         "spawn_yaw:=$heading" "stance_candidate:=${TODDLER_STANCE_CANDIDATE:-false}"         "contact_capture:=${TODDLER_CONTACT_CAPTURE:-false}"
+    done
+    ;;
   matrix)
     world=${2:-realistic_playroom}
     shift 2

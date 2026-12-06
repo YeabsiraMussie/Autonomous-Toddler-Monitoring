@@ -173,8 +173,8 @@ def graph(path, title, series):
     xx, yy = zip(*points)
     lo_x, lo_y = min(xx), min(yy)
     w, h = max(.001,max(xx)-lo_x), max(.001,max(yy)-lo_y)
-    content = ['<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430">',
-               '<rect width="760" height="430" fill="white"/>',
+    content = ['<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450">',
+               '<rect width="760" height="450" fill="white"/>',
                '<path d="M 70 50 V 365 H 720" stroke="black" fill="none"/>',
                '<text x="70" y="30" font-size="17">'+title+'</text>']
     for i in range(6):
@@ -184,8 +184,8 @@ def graph(path, title, series):
     for i,(label,color,pairs) in enumerate(series):
         chart = ' '.join('%.2f,%.2f'%(70+650*(x-lo_x)/w,365-315*(y-lo_y)/h) for x,y in pairs)
         content.append('<polyline fill="none" stroke="%s" points="%s"/>'%(color,chart))
-        content.append('<text x="%d" y="411" fill="%s" font-size="12">%s</text>'%
-                       (70+150*i,color,label))
+        content.append('<text x="%d" y="%d" fill="%s" font-size="12">%s</text>'%
+                       (70+150*(i%4),411+18*(i//4),color,label))
     path.write_text('\n'.join(content+['</svg>']))
 
 

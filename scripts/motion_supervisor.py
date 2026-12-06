@@ -64,7 +64,8 @@ class Supervisor:
         self.enabled = set(rospy.get_param('~enabled_sources'))
         if not self.enabled <= set(SOURCES):
             raise ValueError('Unknown enabled motion source')
-        self.source = self.owner = self.latch = None
+        self.source = self.owner = None
+        self.latch = 'recovery_restart' if rospy.get_param('~recovery_restart', False) else None
         self.command_sim = self.command_wall = 0.0
         self.feedback_wall = self.body_wall = self.controllers_wall = 0.0
         self.joints_not_still = self.body_not_still = 0.0
