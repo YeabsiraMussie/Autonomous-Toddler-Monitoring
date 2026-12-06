@@ -1,8 +1,11 @@
 <launch>
+  <arg name="publish_raw_tf" default="true"/>
   <arg name="recovery_restart" default="false"/>
   <arg name="contact_capture" default="false"/>
   <arg name="gait_height_mm" default="40"/>
   <arg name="stance_candidate" default="false"/>
+  <arg name="mapping_imu" default="false"/>
+  <arg name="enable_imu" value="$(eval arg('stance_candidate') or arg('mapping_imu'))"/>
   <arg name="variant" default="standard" doc="standard or hazard_test"/>
   <arg name="hazards_default" value="$(eval {'standard': 'false', 'hazard_test': 'true'}[arg('variant')])"/>
   <arg name="spawn_x" default="-0.15"/>
@@ -27,7 +30,7 @@
     <arg name="server_required" value="true"/>
   </include>
   <param name="robot_description" command="$(find xacro)/xacro '$(find toddler_sim)/urdf/playroom.urdf.xacro'
-    qualification_contacts:=$(arg contact_capture) qualification_imu:=$(arg stance_candidate) scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
+    qualification_contacts:=$(arg contact_capture) qualification_imu:=$(arg enable_imu) scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
     scan_min_angle:=$(arg scan_min_angle) scan_max_angle:=$(arg scan_max_angle)
     scan_min_range:=$(arg scan_min_range) scan_max_range:=$(arg scan_max_range)
     scan_range_resolution:=$(arg scan_range_resolution)"/>
@@ -35,6 +38,7 @@
         args="-urdf -model jethexa -param robot_description -x $(arg spawn_x) -y $(arg spawn_y) -Y $(arg spawn_yaw)" output="screen"/>
   <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
   <include file="$(find toddler_sim)/launch/gait.launch">
+    <arg name="publish_raw_tf" value="$(arg publish_raw_tf)"/>
     <arg name="recovery_restart" value="$(arg recovery_restart)"/>
     <arg name="gait_height_mm" value="$(arg gait_height_mm)"/>
   </include>

@@ -1,4 +1,5 @@
 <launch>
+  <arg name="publish_raw_tf" default="true"/>
   <arg name="recovery_restart" default="false"/>
   <arg name="gait_height_mm" default="40"/>
   <arg name="legacy_gait" default="false"/>
@@ -11,6 +12,6 @@
   <node if="$(eval arg('legacy_gait') and not arg('recovery_restart'))" pkg="toddler_sim" type="sim_gait.py" name="jethexa_controller" output="screen" required="true">
     <param name="odom_enable" value="true"/>
   </node>
-  <node pkg="jethexa_controller" type="tf_broadcaster.py" name="jethexa_tf"
+  <node if="$(arg publish_raw_tf)" pkg="jethexa_controller" type="tf_broadcaster.py" name="jethexa_tf"
         ns="jethexa_controller" output="screen" required="true"/>
 </launch>

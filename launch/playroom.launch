@@ -1,5 +1,8 @@
 <launch>
+  <arg name="publish_raw_tf" default="true"/>
   <arg name="stance_candidate" default="false"/>
+  <arg name="mapping_imu" default="false"/>
+  <arg name="enable_imu" value="$(eval arg('stance_candidate') or arg('mapping_imu'))"/>
   <arg name="spawn_yaw" default="0"/>
   <arg name="legacy_gait" default="false"/>
   <arg name="gui" default="false"/>
@@ -18,7 +21,7 @@
     <arg name="use_sim_time" value="true"/>
   </include>
   <param name="robot_description" command="$(find xacro)/xacro '$(find toddler_sim)/urdf/playroom.urdf.xacro'
-    qualification_imu:=$(arg stance_candidate) scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
+    qualification_imu:=$(arg enable_imu) scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
     scan_min_angle:=$(arg scan_min_angle) scan_max_angle:=$(arg scan_max_angle)
     scan_min_range:=$(arg scan_min_range) scan_max_range:=$(arg scan_max_range)
     scan_range_resolution:=$(arg scan_range_resolution)"/>
@@ -26,6 +29,7 @@
         args="-urdf -model jethexa -param robot_description -Y $(arg spawn_yaw)" output="screen"/>
   <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
   <include file="$(find toddler_sim)/launch/gait.launch">
+    <arg name="publish_raw_tf" value="$(arg publish_raw_tf)"/>
     <arg name="legacy_gait" value="$(arg legacy_gait)"/>
   </include>
   <node pkg="toddler_sim" type="reference_odom.py" name="gazebo_reference_odom"/>

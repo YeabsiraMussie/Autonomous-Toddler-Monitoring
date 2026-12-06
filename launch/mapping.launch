@@ -1,0 +1,25 @@
+<launch>
+  <arg name="world" default="simple" doc="simple or realistic"/>
+  <arg name="odometry" default="raw" doc="raw, gyro, or truth (simulation diagnostic only)"/>
+  <arg name="gui" default="false"/>
+  <arg name="rviz" default="false"/>
+  <arg name="raw_tf" value="$(eval {'raw': True, 'gyro': False, 'truth': False}[arg('odometry')])"/>
+  <arg name="world_launch" value="$(eval {'simple': 'playroom', 'realistic': 'realistic_playroom'}[arg('world')])"/>
+  <param name="/phase4/world" value="$(arg world)"/>
+  <param name="/phase4/odometry" value="$(arg odometry)"/>
+  <include file="$(find toddler_sim)/launch/$(arg world_launch).launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="publish_raw_tf" value="$(arg raw_tf)"/>
+    <arg name="mapping_imu" value="$(eval arg('odometry') == 'gyro')"/>
+  </include>
+  <node unless="$(arg raw_tf)" pkg="toddler_sim" type="mapping_odometry.py"
+        name="mapping_odometry" output="screen" required="true">
+    <param name="mode" value="$(arg odometry)"/>
+  </node>
+  <node pkg="gmapping" type="slam_gmapping" name="phase4_gmapping" output="screen" required="true">
+    <rosparam command="load" file="$(find toddler_sim)/config/gmapping.yaml"/>
+    <remap from="scan" to="/scan"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="phase4_rviz"
+        args="-d $(find toddler_sim)/rviz/mapping.rviz"/>
+</launch>

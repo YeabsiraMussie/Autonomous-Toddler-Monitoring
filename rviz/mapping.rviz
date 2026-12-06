@@ -1,0 +1,39 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 35; 40; 48
+    Fixed Frame: map
+    Frame Rate: 20
+  Displays:
+    - Class: rviz/Map
+      Name: Gmapping occupancy grid
+      Enabled: true
+      Topic: /map
+      Alpha: 0.85
+      Color Scheme: map
+    - Class: rviz/LaserScan
+      Name: Live lidar
+      Enabled: true
+      Topic: /scan
+      Color: 255; 151; 46
+      Color Transformer: FlatColor
+      Style: Points
+      Size (Pixels): 3
+      Position Transformer: XYZ
+    - Class: rviz/RobotModel
+      Name: JetHexa
+      Enabled: true
+      Robot Description: robot_description
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Target Frame: map
+      Scale: 105
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 1100
+  Height: 850

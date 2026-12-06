@@ -1,0 +1,7 @@
+<launch>
+  <arg name="map_file" doc="Absolute path to a saved map YAML"/>
+  <arg name="rviz" default="true"/>
+  <node pkg="map_server" type="map_server" name="saved_map" args="&quot;$(arg map_file)&quot;" required="true"/>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="saved_map_rviz"
+        args="-d $(find toddler_sim)/rviz/saved_map.rviz"/>
+</launch>

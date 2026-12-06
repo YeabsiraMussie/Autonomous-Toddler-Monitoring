@@ -1,0 +1,26 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 35; 40; 48
+    Fixed Frame: map
+    Frame Rate: 20
+  Displays:
+    - Class: rviz/Map
+      Name: Gmapping occupancy grid
+      Enabled: true
+      Topic: /map
+      Alpha: 0.85
+      Color Scheme: map
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Target Frame: map
+      Scale: 105
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 1100
+  Height: 850
