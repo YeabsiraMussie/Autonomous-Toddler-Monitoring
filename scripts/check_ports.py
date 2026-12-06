@@ -19,7 +19,9 @@ if __name__ == '__main__':
         for port in [11311] + ports:
             probe = socket.socket()
             held.append(probe)
+            probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             probe.bind(('127.0.0.1', port))
+            probe.listen(1)
             print('Loopback TCP port {} is available'.format(port))
     except ValueError as error:
         raise SystemExit('Invalid simulation endpoint: {}'.format(error))

@@ -3,4 +3,5 @@
   <!-- Use the vendor model, joints, and Gazebo control settings intact. -->
   <xacro:include filename="$(find jethexa_description)/urdf/jethexa.urdf.xacro"/>
   <xacro:include filename="$(find toddler_sim)/urdf/lidar.xacro"/>
+  <xacro:include filename="$(find toddler_sim)/urdf/qualification_sensors.xacro"/>
 </robot>

@@ -12,11 +12,12 @@ import time
 from pathlib import Path
 
 import rospy
-from gazebo_msgs.msg import ModelStates
+from gazebo_msgs.msg import ContactsState, LinkStates, ModelStates
 from geometry_msgs.msg import Twist, TwistStamped
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import JointState
-from std_msgs.msg import String
+from std_msgs.msg import Float64, String
+from jethexa_controller import config
 from std_srvs.srv import Empty, Trigger
 
 from measure_motion import delta, heading, twist, wait_for, wrap
@@ -29,7 +30,7 @@ VECTORS = {
     'combined': (0.028, 0.028, 0.18),
 }
 MODES = tuple(VECTORS) + ('disconnect', 'conflict', 'estop', 'pause', 'clock_reset',
-                         'controller_fault', 'stale_limits')
+                         'controller_fault', 'stale_limits', 'out_back')
 MANUAL = '/motion/manual/cmd_vel'
 CONTROLLER = '/jethexa/controller_manager'
 BODY_LIMITS = (0.02, 0.10)
@@ -49,7 +50,7 @@ def pose(p):
 
 
 class Capture:
-    def __init__(self, file):
+    def __init__(self, file, instrument=False):
         self.file = file
         self.events = []
         self.body = []
@@ -67,6 +68,40 @@ class Capture:
                                 for topic in (MANUAL, '/motion/navigation/cmd_vel',
                                               '/motion/following/cmd_vel'))
 
+        if instrument:
+            self.subscribers.append(rospy.Subscriber('/gazebo/link_states', LinkStates,
+                                                     self.links, queue_size=10))
+            self.subscribers.extend([
+                rospy.Subscriber('/odom/stance_candidate', Odometry, self.candidate, queue_size=20),
+                rospy.Subscriber('/odom/stance_quality', String, self.quality, queue_size=20),
+            ])
+            for leg in ('LF', 'LM', 'LR', 'RF', 'RM', 'RR'):
+                self.subscribers.append(rospy.Subscriber('/phase3/contact/' + leg,
+                    ContactsState, self.contact, leg, queue_size=10))
+            for index in range(1, 19):
+                name = config.SERVOS[index]['name']
+                self.subscribers.append(rospy.Subscriber(
+                    '/jethexa/' + name + '_position_controller/command', Float64,
+                    self.target, name, queue_size=10))
+
+    def links(self, msg):
+        if msg._connection_header.get('callerid') == '/gazebo':
+            self.record('tibia_links', {
+                name: pose(msg.pose[i]) for i, name in enumerate(msg.name)
+                if name.startswith('jethexa::tibia_')})
+
+    def contact(self, msg, leg):
+        if msg._connection_header.get('callerid') != '/gazebo':
+            return
+        self.record('contacts', dict(leg=leg, stamp=msg.header.stamp.to_sec(),
+            frame=msg.header.frame_id,
+            collisions=[(s.collision1_name, s.collision2_name) for s in msg.states],
+            positions=[(p.x, p.y, p.z) for s in msg.states for p in s.contact_positions]))
+
+    def target(self, msg, name):
+        if msg._connection_header.get('callerid') == '/jethexa_controller':
+            self.record('target', dict(name=name, position=msg.data))
+
     def record(self, kind, values, series=None, stamp=None):
         sim, wall = stamp or now()
         row = dict(kind=kind, sim=sim, wall=wall, values=values)
@@ -80,7 +115,8 @@ class Capture:
             i = msg.name.index('jethexa')
             v = msg.twist[i]
             self.record('body', pose(msg.pose[i]) + [math.hypot(v.linear.x, v.linear.y),
-                         math.sqrt(v.angular.x**2 + v.angular.y**2 + v.angular.z**2)], self.body)
+                         math.sqrt(v.angular.x**2 + v.angular.y**2 + v.angular.z**2),
+                         v.linear.x, v.linear.y, v.angular.z], self.body)
 
     def legs(self, msg):
         if msg._connection_header.get('callerid') == '/gazebo':
@@ -92,6 +128,12 @@ class Capture:
         v = msg.twist.twist
         self.record('odom', dict(stamp=msg.header.stamp.to_sec(), pose=pose(msg.pose.pose),
                                  twist=[v.linear.x, v.linear.y, v.angular.z]), self.odom)
+
+    def candidate(self, msg):
+        self.record('candidate', dict(stamp=msg.header.stamp.to_sec(), pose=pose(msg.pose.pose)))
+
+    def quality(self, msg):
+        self.record('candidate_quality', json.loads(msg.data))
 
     def status(self, msg):
         state = json.loads(msg.data)
@@ -234,7 +276,8 @@ def trial(args, capture, result):
              and pub.get_num_connections() >= 2, 18, 'standing and feedback')
     wait_for(lambda: rospy.get_time() - capture.statuses[-1]['sim'] >= 0.5, 5, 'settled spawn')
     initial = capture.body[-1]
-    if math.hypot(*initial['values'][:2]) > 0.45:
+    if math.hypot(initial['values'][0] - args.spawn_xy[0],
+                  initial['values'][1] - args.spawn_xy[1]) > 0.45:
         raise RuntimeError('Expected a fresh spawn near the origin')
     mode = args.mode
     competing = (-0.04, 0, -0.18)
@@ -308,6 +351,16 @@ def trial(args, capture, result):
         else:
             result['cancel_accepted'] = call('cancel', capture)
 
+    if mode == 'out_back':
+        wait_for(lambda: capture.statuses[-1]['values']['phase'] == 'idle'
+                 and not capture.statuses[-1]['values']['latch'], 12, 'standing at turnaround')
+        capture.record('turnaround', mode)
+        if not call('authorize_manual', capture):
+            raise RuntimeError('Return leg authorization failed')
+        stream(pub, VECTORS['backward'], args.duration)
+        request = capture.record('stop_request', mode)
+        call('cancel', capture)
+
     elapsed_from = rospy.get_time()
     wait_for(lambda: rospy.get_time() - elapsed_from >= 3.7, 15, 'stop observation')
     end = capture.record('observation_end', mode)
@@ -334,6 +387,22 @@ def trial(args, capture, result):
     result['opposing_command_applied'] = any(v[0] < 0 or v[2] < 0 for v in seen)
     result['observed_stop_reasons'] = [r['values']['reason'] for r in capture.statuses
                                        if request['wall'] <= r['wall'] <= end['wall']]
+    if mode == 'controller_fault':
+        result['authorization_latched'] = not call('authorize_manual', capture)
+        restart = SwitchControllerRequest(start_controllers=['coxa_joint_LF_position_controller'],
+                                          strictness=SwitchControllerRequest.STRICT, timeout=1.0)
+        result['controller_restored'] = rospy.ServiceProxy(
+            CONTROLLER + '/switch_controller', SwitchController)(restart).ok
+        # A restart never grants a lease. Observe whether the same hold can be verified.
+        try:
+            wait_for(lambda: capture.statuses[-1]['values']['phase']=='idle', 8,
+                     'standing after controlled controller restart')
+        except RuntimeError:
+            result['recovery_standing'] = False
+        else:
+            result['recovery_standing'] = True
+        result['authorization_still_latched'] = not call('authorize_manual', capture)
+        result['recovery_reset_accepted'] = call('reset', capture)
     if mode == 'stale_limits':
         result['limits_applied'] = (result['motion_applied']
                                     and all(math.hypot(*v[:2]) <= 0.0400001
@@ -365,6 +434,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=MODES)
     parser.add_argument('prefix', type=Path)
+    parser.add_argument('--spawn-xy', nargs=2, type=float, default=(0., 0.))
+    parser.add_argument('--instrument', action='store_true')
     parser.add_argument('--duration', type=float, default=0.7)
     args = parser.parse_args()
     if not 0.1 <= args.duration <= 2.0:
@@ -388,7 +459,7 @@ def main():
     out = str(args.prefix)
     result = dict(mode=args.mode, duration=args.duration, completed=False)
     with open(out + '.json', 'x') as report, gzip.open(out + '.jsonl.gz', 'xt') as raw:
-        capture = Capture(raw)
+        capture = Capture(raw, args.instrument)
         try:
             trial(args, capture, result)
             result['completed'] = True

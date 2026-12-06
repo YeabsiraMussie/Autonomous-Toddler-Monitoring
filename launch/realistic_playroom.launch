@@ -1,4 +1,7 @@
 <launch>
+  <arg name="contact_capture" default="false"/>
+  <arg name="gait_height_mm" default="40"/>
+  <arg name="stance_candidate" default="false"/>
   <arg name="variant" default="standard" doc="standard or hazard_test"/>
   <arg name="hazards_default" value="$(eval {'standard': 'false', 'hazard_test': 'true'}[arg('variant')])"/>
   <arg name="spawn_x" default="-0.15"/>
@@ -23,7 +26,7 @@
     <arg name="server_required" value="true"/>
   </include>
   <param name="robot_description" command="$(find xacro)/xacro '$(find toddler_sim)/urdf/playroom.urdf.xacro'
-    scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
+    qualification_contacts:=$(arg contact_capture) qualification_imu:=$(arg stance_candidate) scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
     scan_min_angle:=$(arg scan_min_angle) scan_max_angle:=$(arg scan_max_angle)
     scan_min_range:=$(arg scan_min_range) scan_max_range:=$(arg scan_max_range)
     scan_range_resolution:=$(arg scan_range_resolution)"/>
@@ -31,6 +34,7 @@
         args="-urdf -model jethexa -param robot_description -x $(arg spawn_x) -y $(arg spawn_y) -Y $(arg spawn_yaw)" output="screen"/>
   <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
   <include file="$(find toddler_sim)/launch/gait.launch">
+    <arg name="gait_height_mm" value="$(arg gait_height_mm)"/>
   </include>
   <node pkg="toddler_sim" type="reference_odom.py" name="gazebo_reference_odom"/>
   <node if="$(arg rviz)" pkg="rviz" type="rviz" name="playroom_rviz"
@@ -53,4 +57,6 @@
   <arg name="sharp_object_proxy" default="$(arg hazards_default)"/>
   <node if="$(arg sharp_object_proxy)" pkg="gazebo_ros" type="spawn_model" name="spawn_sharp_object_proxy"
         args="-sdf -file $(find toddler_sim)/models/hazards/sharp_object_proxy.sdf -model sharp_object_proxy" output="screen"/>
+  <node if="$(arg stance_candidate)" pkg="toddler_sim" type="stance_odometry.py"
+        name="stance_odometry" output="screen"/>
 </launch>

@@ -18,13 +18,20 @@ trap 'cleanup; exit 130' INT TERM
 trial() {
   local name=$1 mode=$2 duration=$3 world=$4
   local prefix="$output/$name"
+  shift 4
+  print -r -- "$name $mode $duration $world $*" >> "$output/planned.txt"
   if ! python3 scripts/check_ports.py > "$prefix.preflight.txt" 2>&1; then
     print -r -- "$name preflight" | tee -a "$output/attempts.txt"
     return 1
   fi
-  roslaunch toddler_sim "$world.launch" > "$prefix.launch.txt" 2>&1 &
+  roslaunch toddler_sim "$world.launch" "$@" > "$prefix.launch.txt" 2>&1 &
   launch_pid=$!
-  timeout 40 python3 scripts/qualify_motion.py "$mode" "$prefix" --duration "$duration" \
+  local -a spawn
+  spawn=(0 0)
+  if [[ "$world" == realistic_playroom ]]; then
+    spawn=(-0.15 -1)
+  fi
+  timeout 55 python3 scripts/qualify_motion.py "$mode" "$prefix" --duration "$duration" --instrument --spawn-xy "$spawn[@]" \
     > "$prefix.client.txt" 2>&1
   local rc=$?
   cleanup
@@ -35,6 +42,26 @@ if (( $# == 0 )); then
   set -- {01..05} probes
 fi
 case $1 in
+  matrix)
+    world=${2:-realistic_playroom}
+    shift 2
+    for index in "$@"; do
+      heading=(0 0.5 -0.5 1.0 -1.0)
+      duration=(0.7 1.1 1.4 1.65 2.0)
+      for mode in ${=TODDLER_MATRIX_MODES:-forward backward lateral rotate combined}; do
+        if [[ "$world" == realistic_playroom ]]; then
+          trial "$mode-$index" "$mode" "$duration[$index]" "$world" "spawn_yaw:=$((1.57 + heading[index]))" "stance_candidate:=${TODDLER_STANCE_CANDIDATE:-false}" "gait_height_mm:=${TODDLER_GAIT_HEIGHT_MM:-40}"
+        else
+          trial "$mode-$index" "$mode" "$duration[$index]" "$world" "spawn_yaw:=$heading[$index]"
+        fi
+      done
+    done
+    ;;
+  safety)
+    for mode in forward disconnect stale_limits conflict estop pause clock_reset controller_fault; do
+      trial "$mode-01" "$mode" 0.7 realistic_playroom "gait_height_mm:=${TODDLER_GAIT_HEIGHT_MM:-40}"
+    done
+    ;;
   smoke)
     trial forward-01 forward 0.7 baseline
     trial disconnect-01 disconnect 0.7 baseline
@@ -42,7 +69,7 @@ case $1 in
     ;;
   trial)
     shift
-    trial "$1" "$2" "${3:-0.7}" "${4:-baseline}"
+    trial "$@"
     ;;
   recovery)
     for index in 01 03 05; do

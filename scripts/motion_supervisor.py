@@ -91,6 +91,10 @@ class Supervisor:
         x_joint_control.initialize_publisher('/jethexa')
         self.controller = jethexa.JetHexa(self, pwm=False)
         self.controller.cmd_period = period
+        height = float(rospy.get_param('~gait_height_mm', 40))
+        if not 25 <= height <= 40:
+            raise ValueError('Simulation gait lift must be between 25 and 40 mm')
+        self.controller.cmd_height = height
 
         # Reuse the vendor odometry output format without registering its motion endpoints.
         vendor = roslib.packages.find_node('jethexa_controller', 'jethexa_controller_main.py')[0]

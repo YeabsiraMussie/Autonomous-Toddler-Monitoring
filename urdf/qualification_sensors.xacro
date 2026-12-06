@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="qualification_imu" default="false"/>
+  <xacro:if value="$(arg qualification_imu)">
+    <gazebo>
+      <plugin name="phase3_rate_gyro" filename="libgazebo_ros_imu.so">
+        <bodyName>base_link</bodyName>
+        <frameName>base_link</frameName>
+        <topicName>/phase3/imu</topicName>
+        <updateRate>100</updateRate>
+        <gaussianNoise>0.001</gaussianNoise>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+  <xacro:arg name="qualification_contacts" default="false"/>
+  <xacro:macro name="qualification_contact" params="leg">
+    <gazebo reference="tibia_${leg}">
+      <sensor name="contact_${leg}" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <contact><collision>tibia_${leg}_collision</collision></contact>
+        <plugin name="contact_ros_${leg}" filename="libgazebo_ros_bumper.so">
+          <bumperTopicName>/phase3/contact/${leg}</bumperTopicName>
+          <frameName>world</frameName>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+  <xacro:if value="$(arg qualification_contacts)">
+    <xacro:qualification_contact leg="LF"/>
+    <xacro:qualification_contact leg="LM"/>
+    <xacro:qualification_contact leg="LR"/>
+    <xacro:qualification_contact leg="RF"/>
+    <xacro:qualification_contact leg="RM"/>
+    <xacro:qualification_contact leg="RR"/>
+  </xacro:if>
+</robot>

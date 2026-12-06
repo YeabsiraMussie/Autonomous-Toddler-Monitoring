@@ -26,6 +26,7 @@ from std_srvs.srv import Trigger
 
 from measure_motion import wait_for, wrap
 from motion_supervisor import LEG_NAMES, standing_targets
+from qualification_metrics import local_xy
 from qualify_motion import MANUAL, VECTORS, pose, stamped, stop_check
 
 
@@ -369,8 +370,8 @@ def aligned_odometry(data, events, max_pair_gap=.20):
         ag,ae = anchors
         theta = wrap(ag['yaw_rad']-ae['yaw_rad'])
         dx,dy = estimate['x_m']-ae['x_m'], estimate['y_m']-ae['y_m']
-        ex = ag['x_m']+math.cos(theta)*dx-math.sin(theta)*dy
-        ey = ag['y_m']+math.sin(theta)*dx+math.cos(theta)*dy
+        rx, ry = local_xy(dx, dy, -theta)
+        ex, ey = ag['x_m']+rx, ag['y_m']+ry
         aligned.append(dict(stamp_sim_s=t, actual_x_m=g['x_m'],actual_y_m=g['y_m'],
                             estimated_x_m=ex,estimated_y_m=ey,
                             position_error_m=math.hypot(ex-g['x_m'],ey-g['y_m']),

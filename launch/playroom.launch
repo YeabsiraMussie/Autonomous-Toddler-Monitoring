@@ -1,4 +1,6 @@
 <launch>
+  <arg name="stance_candidate" default="false"/>
+  <arg name="spawn_yaw" default="0"/>
   <arg name="legacy_gait" default="false"/>
   <arg name="gui" default="false"/>
   <arg name="rviz" default="false"/>
@@ -16,12 +18,12 @@
     <arg name="use_sim_time" value="true"/>
   </include>
   <param name="robot_description" command="$(find xacro)/xacro '$(find toddler_sim)/urdf/playroom.urdf.xacro'
-    scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
+    qualification_imu:=$(arg stance_candidate) scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)
     scan_min_angle:=$(arg scan_min_angle) scan_max_angle:=$(arg scan_max_angle)
     scan_min_range:=$(arg scan_min_range) scan_max_range:=$(arg scan_max_range)
     scan_range_resolution:=$(arg scan_range_resolution)"/>
   <node pkg="gazebo_ros" type="spawn_model" name="urdf_spawner"
-        args="-urdf -model jethexa -param robot_description" output="screen"/>
+        args="-urdf -model jethexa -param robot_description -Y $(arg spawn_yaw)" output="screen"/>
   <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
   <include file="$(find toddler_sim)/launch/gait.launch">
     <arg name="legacy_gait" value="$(arg legacy_gait)"/>
@@ -29,4 +31,6 @@
   <node pkg="toddler_sim" type="reference_odom.py" name="gazebo_reference_odom"/>
   <node if="$(arg rviz)" pkg="rviz" type="rviz" name="playroom_rviz"
         args="-d $(find toddler_sim)/rviz/playroom.rviz"/>
+  <node if="$(arg stance_candidate)" pkg="toddler_sim" type="stance_odometry.py"
+        name="stance_odometry" output="screen"/>
 </launch>
