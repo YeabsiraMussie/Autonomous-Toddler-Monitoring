@@ -336,6 +336,7 @@ def trial(args, capture, result):
             deadline = time.monotonic() + 0.7
             while time.monotonic() < deadline:
                 stamped(pub, vector, replay_stamp)
+                stamped(pub, vector, rospy.get_time() + 1.0)
                 time.sleep(0.04)
         elif mode == 'pause':
             rospy.ServiceProxy('/gazebo/pause_physics', Empty)()

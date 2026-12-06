@@ -7,6 +7,7 @@ import json
 import math
 import statistics
 from pathlib import Path
+from collections import defaultdict
 
 from qualification_metrics import interpolate_pose, local_xy, wrap
 
@@ -206,11 +207,37 @@ def main():
                       [(label,color,[(r['t'],r[key]) for r in data if key in r])
                        for label,color,key in [('Raw','#b33','odom_error'),('Offline gain','#458','gain_error'),
                                                ('Stance candidate','#284','candidate_error')]])
+                graph(args.output/(directory.name+'-'+path.name.split('.')[0]+'-body.svg'),
+                      'Elapsed simulation time (s) and body velocity (m/s)',
+                      [(label,color,[(r['t'],r[key]) for r in data if key in r])
+                       for label,color,key in [('Forward','#b33','vx'),('Lateral','#458','vy'),
+                                               ('Planar speed','#284','speed')]])
         for path in sorted(directory.glob('*.preflight.txt')):
             case = path.name.split('.')[0]
             if case not in captured:
                 reports.append(dict(trial=directory.name+'/'+case, completed=False,
                                     error='No raw capture. See preflight or launch/client logs.'))
+    groups = defaultdict(list)
+    for report in reports:
+        groups[(report['trial'].split('/')[0],report.get('mode','unclassified'))].append(report)
+    aggregate = []
+    fields = ('forward_m','lateral_m','path_m','peak_direction_cross_track_m','peak_yaw_rad',
+              'response_sim_s','stop_sim_s','stop_path_m','standing_confirmation_sim_s',
+              'movement_median_planar_speed_m_s','joint_tracking_median_rad',
+              'odom_endpoint_m','gain_endpoint_m','candidate_endpoint_m',
+              'odom_endpoint_yaw_rad','gain_endpoint_yaw_rad','candidate_endpoint_yaw_rad',
+              'odom_integrated_m_s','gain_integrated_m_s','candidate_integrated_m_s')
+    for (group,mode), cases in sorted(groups.items()):
+        for key in fields:
+            measured = [r[key] for r in cases if r.get(key) is not None and r.get('completed')
+                        and r.get('motion_applied')]
+            if measured:
+                aggregate.append(dict(group=group,mode=mode,metric=key,attempted=len(cases),
+                                      n=len(measured),median=statistics.median(measured),
+                                      sd=statistics.stdev(measured) if len(measured)>1 else '',
+                                      min=min(measured),max=max(measured)))
+    write_csv(args.output/'group-statistics.csv',
+              ['group','mode','metric','attempted','n','median','sd','min','max'],aggregate)
     (args.output/'metrics.json').write_text(json.dumps(reports,indent=2,sort_keys=True)+'\n')
 
 
