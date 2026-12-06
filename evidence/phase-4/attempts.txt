@@ -1,0 +1,10 @@
+simple-raw-3 1
+simple-gyro-1 1
+simple-truth-1 1
+realistic-raw-1 0
+realistic-gyro-1 0
+realistic-truth-1 0
+realistic-raw-2 0
+simple-raw-4 0
+simple-gyro-2 0
+simple-truth-2 0

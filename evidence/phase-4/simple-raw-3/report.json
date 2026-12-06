@@ -1,0 +1,67 @@
+{
+  "complete": false,
+  "error": "RuntimeError('Timed out waiting for initial map and healthy standing',)",
+  "faults": [],
+  "final_grid": {
+    "kind": "grid",
+    "sim": 6.2,
+    "values": {
+      "frame": "map",
+      "height": 192,
+      "known": 6018,
+      "occupied": 318,
+      "origin": [
+        -6.0,
+        -5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "resolution": 0.05000000074505806,
+      "sha256": "b0737e8a0b2be6f5bfdcf25fb60b31ca234fc4b191c2453c1a762acc7ce0c361",
+      "stamp": 6.17,
+      "width": 224
+    },
+    "wall": 73134.278224124
+  },
+  "odometry": "raw",
+  "pulses": [],
+  "scan_count": 86,
+  "tf_authorities": {
+    "base_link -> body_link": [
+      "/robot_state_publisher"
+    ],
+    "body_link -> depth_camera_link": [
+      "/robot_state_publisher"
+    ],
+    "body_link -> lidar_visual_link": [
+      "/robot_state_publisher"
+    ],
+    "map -> odom": [
+      "/phase4_gmapping"
+    ],
+    "odom -> base_link": [
+      "/jethexa_controller/jethexa_tf"
+    ],
+    "tibia_LF -> end_LF": [
+      "/robot_state_publisher"
+    ],
+    "tibia_LM -> end_LM": [
+      "/robot_state_publisher"
+    ],
+    "tibia_LR -> end_LR": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RF -> end_RF": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RM -> end_RM": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RR -> end_RR": [
+      "/robot_state_publisher"
+    ]
+  },
+  "world": "simple"
+}

@@ -27,7 +27,7 @@ for spec in "$@"; do
   fi
   roslaunch toddler_sim mapping.launch "world:=$world" "odometry:=$mode" "rviz:=$visual" > "$folder/launch.txt" 2>&1 &
   pid=$!
-  timeout 120 python3 scripts/mapping_trial.py "$folder" > "$folder/client.txt" 2>&1
+  timeout 160 python3 scripts/mapping_trial.py "$folder" > "$folder/client.txt" 2>&1
   rc=$?
   if [[ "$visual" == true ]]; then
     window=$(xwininfo -root -tree | awk '/"mapping.rviz.*RViz"/ && !found++ {print $1}')

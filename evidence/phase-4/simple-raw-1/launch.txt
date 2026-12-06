@@ -1,0 +1,7 @@
+[31mRLException: Invalid left parenthesis '(' in substitution args [$(find xacro)/xacro '$(find toddler_sim)/urdf/playroom.urdf.xacro'     qualification_imu:=$(eval arg('stance_candidate') or arg('mapping_imu')) scan_samples:=$(arg scan_samples) scan_rate:=$(arg scan_rate)     scan_min_angle:=$(arg scan_min_angle) scan_max_angle:=$(arg scan_max_angle)     scan_min_range:=$(arg scan_min_range) scan_max_range:=$(arg scan_max_range)     scan_range_resolution:=$(arg scan_range_resolution)][0m
+[31mThe traceback for the exception was written to the log file[0m
+... logging to /tmp/p4trial/log/60cffd34-f15e-11f1-b9c8-000c2990786b/roslaunch-ubuntu-2.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/mapping.launch

@@ -1,0 +1,8 @@
+realistic-gyro-1 /mapping_odometry unique odometry and map TF, all four verified stops
+realistic-raw-1 /jethexa_controller/jethexa_tf unique odometry and map TF, all four verified stops
+realistic-raw-2 /jethexa_controller/jethexa_tf unique odometry and map TF, all four verified stops
+realistic-truth-1 /mapping_odometry unique odometry and map TF, all four verified stops
+simple-gyro-2 /mapping_odometry unique odometry and map TF, all four verified stops
+simple-raw-2 /jethexa_controller/jethexa_tf unique odometry and map TF, all four verified stops
+simple-raw-4 /jethexa_controller/jethexa_tf unique odometry and map TF, all four verified stops
+simple-truth-2 /mapping_odometry unique odometry and map TF, all four verified stops

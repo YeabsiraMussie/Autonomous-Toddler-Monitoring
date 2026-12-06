@@ -340,3 +340,12 @@ For a clock or controller fault, use the explicit guarded restart
 procedure. It keeps a recovery latch on the fresh launch until healthy
 standing is verified and an operator resets it. Reset leaves motion
 disarmed. [Recovery procedure and commands](evidence/phase-3-envelope/RECOVERY.md)
+
+## Phase 4 · SLAM and indoor mapping
+
+Use [the Phase 4 demo guide](PHASE4_DEMO.md) to build the user-owned
+Gmapping overlay, launch Gazebo and RViz, issue supervised pulses,
+and save or reopen a map. The production default uses raw odometry.
+The gyro and Gazebo-truth choices are exclusive inputs on fresh
+diagnostic launches. See [Phase 4 evidence](evidence/phase-4/README.md)
+for the measured maps and comparisons.

@@ -100,9 +100,13 @@ def sim_wait(seconds, wall=12):
 
 def trial(capture, report, output, count):
     pub = rospy.Publisher(MANUAL,TwistStamped,queue_size=1,tcp_nodelay=True)
-    wait_for(lambda: capture.maps and capture.maps[-1]['values']['known']>0 and
-             capture.statuses and capture.statuses[-1]['values']['phase']=='idle' and
-             len(capture.body)>10 and pub.get_num_connections()>=2,28,'initial map and healthy standing')
+    def ready():
+        if capture.latches:
+            raise RuntimeError('Supervisor fault before mapping trial')
+        return (capture.maps and capture.maps[-1]['values']['known']>0 and
+                capture.statuses and capture.statuses[-1]['values']['phase']=='idle' and
+                len(capture.body)>10 and pub.get_num_connections()>=2)
+    wait_for(ready,45,'initial map and healthy standing')
     sim_wait(.6)
     capture.ensure_healthy()
     report['initial_grid'] = capture.maps[-1]
@@ -110,8 +114,9 @@ def trial(capture, report, output, count):
     begin_wall,begin_sim = time.monotonic(),rospy.get_time()
     try:
         cpu = node_cpu('/phase4_gmapping')
-    except (RuntimeError,OSError,ValueError):
+    except (RuntimeError,OSError,ValueError) as error:
         cpu = None
+        report['cpu_measurement_error'] = repr(error)
     start_maps = len(capture.maps)
     for index,vector in enumerate(PULSES[:count],1):
         capture.ensure_healthy()
@@ -124,7 +129,7 @@ def trial(capture, report, output, count):
             request = capture.record('pulse_cancel',index)
         finally:
             call('cancel',capture)
-        sim_wait(3.7,18)
+        sim_wait(3.7,27)
         end = capture.record('pulse_observation_end',index)
         metrics = stop_check(capture,request,end,initial)
         moves = [r for r in capture.body if start['wall']<=r['wall']<=end['wall']]

@@ -1,0 +1,12 @@
+[ INFO] [1796566778.667488031]: Waiting for the map
+[ INFO] [1796566778.906779977]: Received a 224 X 192 map @ 0.050 m/pix
+[ INFO] [1796566778.906848273]: Writing map occupancy data to initial.pgm
+[ INFO] [1796566778.922273382, 5.570000000]: Writing map occupancy data to initial.yaml
+[ INFO] [1796566778.924044680, 5.570000000]: Done
+
+[ INFO] [1796566800.222973381]: Waiting for the map
+[ INFO] [1796566800.419572573]: Received a 224 X 192 map @ 0.050 m/pix
+[ INFO] [1796566800.419711314]: Writing map occupancy data to final.pgm
+[ INFO] [1796566800.420925560]: Writing map occupancy data to final.yaml
+[ INFO] [1796566800.421188921]: Done
+

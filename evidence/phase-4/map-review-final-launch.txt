@@ -1,0 +1,32 @@
+... logging to /tmp/p4mapreview2/log/2c22119a-f180-11f1-b9c8-000c2990786b/roslaunch-ubuntu-29.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/map_review.launch
+[1mstarted roslaunch server http://127.0.0.1:37967/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+
+NODES
+  /
+    saved_map (map_server/map_server)
+
+auto-starting new master
+[1mprocess[master]: started with pid [45][0m
+[1mROS_MASTER_URI=http://127.0.0.1:15455[0m
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/map_review.launch http://127.0.0.1:15455
+[1msetting /run_id to 2c22119a-f180-11f1-b9c8-000c2990786b[0m
+[1mprocess[rosout-1]: started with pid [58][0m
+started core service [/rosout]
+[1mprocess[saved_map-2]: started with pid [64][0m
+[saved_map-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

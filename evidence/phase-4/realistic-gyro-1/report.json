@@ -1,0 +1,195 @@
+{
+  "complete": true,
+  "elapsed_sim_s": 18.15,
+  "elapsed_wall_s": 23.893573566005216,
+  "faults": [],
+  "final_grid": {
+    "kind": "grid",
+    "sim": 20.99,
+    "values": {
+      "frame": "map",
+      "height": 192,
+      "known": 6932,
+      "occupied": 356,
+      "origin": [
+        -6.0,
+        -5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "resolution": 0.05000000074505806,
+      "sha256": "8a5c86fe6dae1534a7805f5842957e1b15223cebf6c0a22c1b413add1bae68a8",
+      "stamp": 20.96,
+      "width": 224
+    },
+    "wall": 73327.839280674
+  },
+  "gmapping_cpu_percent_one_core": 55.328684775762746,
+  "initial_grid": {
+    "kind": "grid",
+    "sim": 3.39,
+    "values": {
+      "frame": "map",
+      "height": 192,
+      "known": 6871,
+      "occupied": 337,
+      "origin": [
+        -6.0,
+        -5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "resolution": 0.05000000074505806,
+      "sha256": "239d111df3dccb7ce26e6c0d256ee6cf0384b5574f258de72fab0b8f61e49680",
+      "stamp": 3.36,
+      "width": 224
+    },
+    "wall": 73303.920393546
+  },
+  "map_updates": 4,
+  "odometry": "gyro",
+  "pulses": [
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08701056368376162,
+        0.008566864108325554,
+        0.005646590384251477
+      ],
+      "index": 1,
+      "net_yaw_rad": -0.004563132435816852,
+      "observed_path_m": 0.01880060517340604,
+      "peak_translation_m": 0.017326025765217218,
+      "residual_leg_excursion_rad": 0.2468526516560816,
+      "residual_yaw_rad": 0.019077543176492018,
+      "stable": true,
+      "stop_path_m": 0.010201472801846197,
+      "stop_request_latency_sim_s": 0.0,
+      "stop_request_latency_wall_s": 0.005319394011166878,
+      "stop_sim_s": 0.7700000000000005,
+      "stop_wall_s": 1.0188639010011684,
+      "vector": [
+        0.02,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08701036371148657,
+        0.009700186368228267,
+        0.0035275146067225327
+      ],
+      "index": 2,
+      "net_yaw_rad": 0.023189492720606886,
+      "observed_path_m": 0.01945907041952985,
+      "peak_translation_m": 0.009611298216255516,
+      "residual_leg_excursion_rad": 0.21490561726965574,
+      "residual_yaw_rad": 0.03107783567500899,
+      "stable": true,
+      "stop_path_m": 0.011382441462503248,
+      "stop_request_latency_sim_s": 0.0,
+      "stop_request_latency_wall_s": 0.014424145003431477,
+      "stop_sim_s": 0.8200000000000003,
+      "stop_wall_s": 1.180380605001119,
+      "vector": [
+        0.0,
+        0.0,
+        0.09
+      ]
+    },
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08693576114914123,
+        0.010176000711303725,
+        0.0018647171236995772
+      ],
+      "index": 3,
+      "net_yaw_rad": -0.0059289985545618595,
+      "observed_path_m": 0.024737849265985927,
+      "peak_translation_m": 0.024554389702286468,
+      "residual_leg_excursion_rad": 0.27702714324508815,
+      "residual_yaw_rad": 0.004350852405623051,
+      "stable": true,
+      "stop_path_m": 0.016947127284326513,
+      "stop_request_latency_sim_s": 0.010000000000001563,
+      "stop_request_latency_wall_s": 0.03995188299450092,
+      "stop_sim_s": 0.8500000000000014,
+      "stop_wall_s": 1.125089063993073,
+      "vector": [
+        0.0,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08688763938850702,
+        0.008456181175006022,
+        0.0015958845464814858
+      ],
+      "index": 4,
+      "net_yaw_rad": -0.002007361995041146,
+      "observed_path_m": 0.018398309921881215,
+      "peak_translation_m": 0.013470596811202044,
+      "residual_leg_excursion_rad": 0.18694230084502728,
+      "residual_yaw_rad": 0.011998022259227525,
+      "stable": true,
+      "stop_path_m": 0.01091480509990129,
+      "stop_request_latency_sim_s": 0.0,
+      "stop_request_latency_wall_s": 0.007054867994156666,
+      "stop_sim_s": 0.8300000000000018,
+      "stop_wall_s": 1.086918708999292,
+      "vector": [
+        -0.02,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "rtf": 0.7596184785779831,
+  "scan_count": 240,
+  "tf_authorities": {
+    "base_link -> body_link": [
+      "/robot_state_publisher"
+    ],
+    "body_link -> depth_camera_link": [
+      "/robot_state_publisher"
+    ],
+    "body_link -> lidar_visual_link": [
+      "/robot_state_publisher"
+    ],
+    "map -> odom": [
+      "/phase4_gmapping"
+    ],
+    "odom -> base_link": [
+      "/mapping_odometry"
+    ],
+    "tibia_LF -> end_LF": [
+      "/robot_state_publisher"
+    ],
+    "tibia_LM -> end_LM": [
+      "/robot_state_publisher"
+    ],
+    "tibia_LR -> end_LR": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RF -> end_RF": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RM -> end_RM": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RR -> end_RR": [
+      "/robot_state_publisher"
+    ]
+  },
+  "world": "realistic"
+}

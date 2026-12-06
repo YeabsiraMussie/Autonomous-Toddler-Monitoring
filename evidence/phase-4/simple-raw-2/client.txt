@@ -1,0 +1,12 @@
+[ INFO] [1796552353.796533807]: Waiting for the map
+[ INFO] [1796552354.019033043]: Received a 224 X 192 map @ 0.050 m/pix
+[ INFO] [1796552354.019116275]: Writing map occupancy data to evidence/phase-4/simple-raw-2/initial.pgm
+[ INFO] [1796552354.020987076]: Writing map occupancy data to evidence/phase-4/simple-raw-2/initial.yaml
+[ INFO] [1796552354.021141012]: Done
+
+[ INFO] [1796552380.673350791]: Waiting for the map
+[ INFO] [1796552380.864798322]: Received a 224 X 192 map @ 0.050 m/pix
+[ INFO] [1796552380.864837809]: Writing map occupancy data to evidence/phase-4/simple-raw-2/final.pgm
+[ INFO] [1796552380.865879956]: Writing map occupancy data to evidence/phase-4/simple-raw-2/final.yaml
+[ INFO] [1796552380.865965676]: Done
+

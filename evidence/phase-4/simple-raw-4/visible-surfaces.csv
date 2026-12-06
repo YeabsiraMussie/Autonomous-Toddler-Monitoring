@@ -1,0 +1,17 @@
+surface,visible_rays,near_occupied_rays
+foam_block/structure/body,9262,9262
+foam_step/structure/body,9003,9003
+small_table/structure/leg_0,2038,2038
+small_table/structure/leg_1,1627,1627
+small_table/structure/leg_2,1590,1590
+small_table/structure/leg_3,661,661
+sofa/structure/seat,24912,24912
+toy_bin/structure/body,9085,9085
+toy_shelf/structure/back,8738,8738
+toy_shelf/structure/side_0,344,344
+toy_shelf/structure/side_1,2346,2346
+walls/structure/east,14189,14189
+walls/structure/north,27769,27769
+walls/structure/south_east,14341,14341
+walls/structure/south_west,17066,17066
+walls/structure/west,30715,30715

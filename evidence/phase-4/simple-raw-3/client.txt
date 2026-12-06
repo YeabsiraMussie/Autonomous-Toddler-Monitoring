@@ -1,0 +1,7 @@
+[ INFO] [1796566550.490758531]: Waiting for the map
+[ INFO] [1796566550.718458239]: Received a 224 X 192 map @ 0.050 m/pix
+[ INFO] [1796566550.721357868]: Writing map occupancy data to aborted.pgm
+[ INFO] [1796566550.722366994]: Writing map occupancy data to aborted.yaml
+[ INFO] [1796566550.722830313]: Done
+
+RuntimeError('Timed out waiting for initial map and healthy standing',)

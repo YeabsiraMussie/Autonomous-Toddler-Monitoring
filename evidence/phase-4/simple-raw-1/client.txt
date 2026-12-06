@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "scripts/mapping_trial.py", line 208, in <module>
+    main()
+  File "scripts/mapping_trial.py", line 168, in main
+    wait_for(configured,20,'isolated mapping parameters')
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for isolated mapping parameters

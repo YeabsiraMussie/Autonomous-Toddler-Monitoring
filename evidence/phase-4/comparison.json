@@ -1,0 +1,392 @@
+{
+  "realistic-gyro-1": {
+    "captured_scans": 240,
+    "complete": true,
+    "cpu_pct": 55.328684775762746,
+    "distinct_grid_contents": 5,
+    "doorway_cells": {
+      "free": 1,
+      "occupied": 0,
+      "unknown": 8
+    },
+    "endpoint_yaw_error_rad": 0.0014863665369201726,
+    "height_m": 3.9999565521966276,
+    "interior_known_fraction": 0.8555,
+    "known_cells": 6932,
+    "mean_scan_nonreturn_rays": 28.748953974895397,
+    "obstacle_visible_match": 1.0,
+    "occupied_agreement_with": {
+      "realistic-raw-1": 0.9985915492957746,
+      "realistic-raw-2": 1.0,
+      "realistic-truth-1": 1.0
+    },
+    "occupied_cells": 356,
+    "odometry": "gyro",
+    "paired_scans": 239,
+    "peak_abs_tilt_rad": 0.01884640877203946,
+    "rtf": 0.7596184785779831,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.129999999999999,
+    "scan_median_hz": 10.000000000000014,
+    "trajectory_endpoint_error_m": 0.009210295472650776,
+    "trajectory_peak_error_m": 0.01790901529240618,
+    "updates_in_pulse_windows": 4,
+    "wall_face_m": {
+      "east": 2.475010730066718,
+      "north": 2.0249287784335883,
+      "south": -1.9750277737630393,
+      "west": -2.5249562104258527
+    },
+    "wall_visible_match": 0.9713841343519324,
+    "width_m": 4.999966940492571,
+    "world": "realistic"
+  },
+  "realistic-raw-1": {
+    "captured_scans": 241,
+    "complete": true,
+    "cpu_pct": 44.03936757408968,
+    "distinct_grid_contents": 5,
+    "doorway_cells": {
+      "free": 2,
+      "occupied": 0,
+      "unknown": 7
+    },
+    "endpoint_yaw_error_rad": 0.010117203198544394,
+    "height_m": 4.00000308390644,
+    "interior_known_fraction": 0.855625,
+    "known_cells": 6933,
+    "mean_scan_nonreturn_rays": 28.816666666666666,
+    "obstacle_visible_match": 0.9998554530342817,
+    "occupied_agreement_with": {
+      "realistic-raw-2": 0.998589562764457,
+      "realistic-truth-1": 0.9985955056179775
+    },
+    "occupied_cells": 354,
+    "odometry": "raw",
+    "paired_scans": 240,
+    "peak_abs_tilt_rad": 0.021625209295947082,
+    "rtf": 0.5234541725407514,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.21000000000000085,
+    "scan_median_hz": 9.999999999999998,
+    "trajectory_endpoint_error_m": 0.010441574042129797,
+    "trajectory_peak_error_m": 0.01052039746436168,
+    "updates_in_pulse_windows": 4,
+    "wall_face_m": {
+      "east": 2.474960199629894,
+      "north": 2.0249998833402074,
+      "south": -1.975003200566233,
+      "west": -2.5250423445848353
+    },
+    "wall_visible_match": 0.9714265081122719,
+    "width_m": 5.00000254421473,
+    "world": "realistic"
+  },
+  "realistic-raw-2": {
+    "captured_scans": 244,
+    "complete": true,
+    "cpu_pct": 50.68820927202429,
+    "distinct_grid_contents": 5,
+    "doorway_cells": {
+      "free": 2,
+      "occupied": 0,
+      "unknown": 7
+    },
+    "endpoint_yaw_error_rad": 0.00450988752653329,
+    "height_m": 4.000003365918745,
+    "interior_known_fraction": 0.856,
+    "known_cells": 6941,
+    "mean_scan_nonreturn_rays": 28.577868852459016,
+    "obstacle_visible_match": 1.0,
+    "occupied_agreement_with": {
+      "realistic-truth-1": 1.0
+    },
+    "occupied_cells": 355,
+    "odometry": "raw",
+    "paired_scans": 244,
+    "peak_abs_tilt_rad": 0.01560664275345949,
+    "rtf": 0.7543233102277573,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.14000000000000057,
+    "scan_median_hz": 10.000000000000036,
+    "trajectory_endpoint_error_m": 0.006349230035863888,
+    "trajectory_peak_error_m": 0.02088732276316986,
+    "updates_in_pulse_windows": 4,
+    "wall_face_m": {
+      "east": 2.474991139604046,
+      "north": 2.0250053661255256,
+      "south": -1.974997999793219,
+      "west": -2.5250118624221067
+    },
+    "wall_visible_match": 0.9716737114377642,
+    "width_m": 5.000003002026153,
+    "world": "realistic"
+  },
+  "realistic-truth-1": {
+    "captured_scans": 249,
+    "complete": true,
+    "cpu_pct": 60.46734391597093,
+    "distinct_grid_contents": 6,
+    "doorway_cells": {
+      "free": 3,
+      "occupied": 0,
+      "unknown": 6
+    },
+    "endpoint_yaw_error_rad": 0.002156011658912882,
+    "height_m": 4.000003397687736,
+    "interior_known_fraction": 0.8585,
+    "known_cells": 6962,
+    "mean_scan_nonreturn_rays": 29.11336032388664,
+    "obstacle_visible_match": 0.9994140258766173,
+    "occupied_cells": 358,
+    "odometry": "truth",
+    "paired_scans": 247,
+    "peak_abs_tilt_rad": 0.018086471543182745,
+    "rtf": 0.8913298102362328,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.120000000000001,
+    "scan_median_hz": 10.000000000000036,
+    "trajectory_endpoint_error_m": 0.0033135905953492317,
+    "trajectory_peak_error_m": 0.0033409363977845584,
+    "updates_in_pulse_windows": 5,
+    "wall_face_m": {
+      "east": 2.474996051286805,
+      "north": 2.0250058771077586,
+      "south": -1.974997520579977,
+      "west": -2.525006979073674
+    },
+    "wall_visible_match": 0.9713120188445249,
+    "width_m": 5.000003030360479,
+    "world": "realistic"
+  },
+  "simple-gyro-1": {
+    "error": "[Errno 2] No such file or directory: 'evidence/phase-4/simple-gyro-1/report.json'"
+  },
+  "simple-gyro-2": {
+    "captured_scans": 244,
+    "complete": true,
+    "cpu_pct": 58.51545841377249,
+    "distinct_grid_contents": 5,
+    "doorway_cells": {
+      "free": 0,
+      "occupied": 0,
+      "unknown": 9
+    },
+    "endpoint_yaw_error_rad": 0.00013133797447321266,
+    "height_m": 3.9999204065078793,
+    "interior_known_fraction": 0.746875,
+    "known_cells": 6059,
+    "mean_scan_nonreturn_rays": 48.27160493827161,
+    "obstacle_visible_match": 1.0,
+    "occupied_agreement_with": {
+      "simple-raw-2": 1.0,
+      "simple-raw-3": 1.0,
+      "simple-raw-4": 1.0,
+      "simple-truth-2": 1.0
+    },
+    "occupied_cells": 325,
+    "odometry": "gyro",
+    "paired_scans": 243,
+    "peak_abs_tilt_rad": 0.01388337504814839,
+    "rtf": 0.8880063296069989,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.120000000000001,
+    "scan_median_hz": 10.000000000000014,
+    "trajectory_endpoint_error_m": 0.01638346307150019,
+    "trajectory_peak_error_m": 0.022045770297441748,
+    "updates_in_pulse_windows": 4,
+    "wall_face_m": {
+      "east": 2.5249133082622333,
+      "north": 2.024979528261855,
+      "south": -1.9749408782460245,
+      "west": -2.474995489945041
+    },
+    "wall_visible_match": 1.0,
+    "width_m": 4.999908798207274,
+    "world": "simple"
+  },
+  "simple-raw-1": {
+    "error": "[Errno 2] No such file or directory: 'evidence/phase-4/simple-raw-1/report.json'"
+  },
+  "simple-raw-2": {
+    "captured_scans": 241,
+    "complete": true,
+    "cpu_pct": null,
+    "distinct_grid_contents": 6,
+    "doorway_cells": {
+      "free": 0,
+      "occupied": 0,
+      "unknown": 9
+    },
+    "endpoint_yaw_error_rad": 0.0013153382725807333,
+    "height_m": 3.999999952981548,
+    "interior_known_fraction": 0.74725,
+    "known_cells": 6063,
+    "mean_scan_nonreturn_rays": 48.25726141078838,
+    "obstacle_visible_match": 1.0,
+    "occupied_agreement_with": {
+      "simple-raw-3": 1.0,
+      "simple-raw-4": 1.0,
+      "simple-truth-2": 1.0
+    },
+    "occupied_cells": 328,
+    "odometry": "raw",
+    "paired_scans": 241,
+    "peak_abs_tilt_rad": 0.02143258421680993,
+    "rtf": 0.7062980982053231,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.13000000000000256,
+    "scan_median_hz": 9.999999999999995,
+    "trajectory_endpoint_error_m": 0.011867998576870204,
+    "trajectory_peak_error_m": 0.02567953076217659,
+    "updates_in_pulse_windows": 3,
+    "wall_face_m": {
+      "east": 2.524999433927618,
+      "north": 2.025005127266594,
+      "south": -1.9749948257149543,
+      "west": -2.47500051105079
+    },
+    "wall_visible_match": 1.0,
+    "width_m": 4.999999944978408,
+    "world": "simple"
+  },
+  "simple-raw-3": {
+    "captured_scans": 86,
+    "complete": false,
+    "cpu_pct": null,
+    "distinct_grid_contents": 1,
+    "doorway_cells": {
+      "free": 0,
+      "occupied": 0,
+      "unknown": 9
+    },
+    "endpoint_yaw_error_rad": 0.0027882096609462307,
+    "height_m": 3.9999999805311908,
+    "interior_known_fraction": 0.742,
+    "known_cells": 6018,
+    "mean_scan_nonreturn_rays": 48.609756097560975,
+    "obstacle_visible_match": 0.9337423312883436,
+    "occupied_agreement_with": {
+      "simple-raw-4": 1.0,
+      "simple-truth-2": 1.0
+    },
+    "occupied_cells": 318,
+    "odometry": "raw",
+    "paired_scans": 82,
+    "peak_abs_tilt_rad": 0.035361408791961924,
+    "rtf": null,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.9000000000000004,
+    "scan_median_hz": 9.999999999999991,
+    "trajectory_endpoint_error_m": 0.006958485846306665,
+    "trajectory_peak_error_m": 0.009635253813430276,
+    "updates_in_pulse_windows": 0,
+    "wall_face_m": {
+      "east": 2.524999763513566,
+      "north": 2.025002545154422,
+      "south": -1.974997435376769,
+      "west": -2.475000213367223
+    },
+    "wall_visible_match": 1.0,
+    "width_m": 4.999999976880789,
+    "world": "simple"
+  },
+  "simple-raw-4": {
+    "captured_scans": 259,
+    "complete": true,
+    "cpu_pct": 63.19455255666756,
+    "distinct_grid_contents": 6,
+    "doorway_cells": {
+      "free": 0,
+      "occupied": 0,
+      "unknown": 9
+    },
+    "endpoint_yaw_error_rad": 0.004152653248326251,
+    "height_m": 3.999999394099318,
+    "interior_known_fraction": 0.749375,
+    "known_cells": 6081,
+    "mean_scan_nonreturn_rays": 47.94961240310077,
+    "obstacle_visible_match": 1.0,
+    "occupied_agreement_with": {
+      "simple-truth-2": 1.0
+    },
+    "occupied_cells": 330,
+    "odometry": "raw",
+    "paired_scans": 258,
+    "peak_abs_tilt_rad": 0.01850593625581651,
+    "rtf": 0.855789018962776,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.1299999999999999,
+    "scan_median_hz": 10.000000000000036,
+    "trajectory_endpoint_error_m": 0.006702829427467709,
+    "trajectory_peak_error_m": 0.020192497106593432,
+    "updates_in_pulse_windows": 5,
+    "wall_face_m": {
+      "east": 2.5249946332246296,
+      "north": 2.025032708149317,
+      "south": -1.974966685950001,
+      "west": -2.4750046448511216
+    },
+    "wall_visible_match": 1.0,
+    "width_m": 4.999999278075752,
+    "world": "simple"
+  },
+  "simple-truth-1": {
+    "error": "[Errno 2] No such file or directory: 'evidence/phase-4/simple-truth-1/report.json'"
+  },
+  "simple-truth-2": {
+    "captured_scans": 243,
+    "complete": true,
+    "cpu_pct": 63.367533332904664,
+    "distinct_grid_contents": 6,
+    "doorway_cells": {
+      "free": 0,
+      "occupied": 0,
+      "unknown": 9
+    },
+    "endpoint_yaw_error_rad": 0.0007763371533350064,
+    "height_m": 4.0,
+    "interior_known_fraction": 0.749625,
+    "known_cells": 6084,
+    "mean_scan_nonreturn_rays": 48.10288065843621,
+    "obstacle_visible_match": 1.0,
+    "occupied_cells": 328,
+    "odometry": "truth",
+    "paired_scans": 243,
+    "peak_abs_tilt_rad": 0.019692230475319948,
+    "rtf": 0.8787351304288381,
+    "scan_frames": [
+      "lidar_visual_link"
+    ],
+    "scan_max_gap_sim_s": 0.13999999999999968,
+    "scan_median_hz": 10.000000000000036,
+    "trajectory_endpoint_error_m": 0.0032685144137576507,
+    "trajectory_peak_error_m": 0.004035240327043684,
+    "updates_in_pulse_windows": 5,
+    "wall_face_m": {
+      "east": 2.5250000000000004,
+      "north": 2.0250000000000004,
+      "south": -1.9749999999999996,
+      "west": -2.4749999999999996
+    },
+    "wall_visible_match": 1.0,
+    "width_m": 5.0,
+    "world": "simple"
+  }
+}

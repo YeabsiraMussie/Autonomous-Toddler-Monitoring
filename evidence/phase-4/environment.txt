@@ -1,0 +1,11 @@
+Ubuntu 18.04.6 LTS
+melodic
+Disabled
+active
+gazebo9	9.0.0+dfsg5-3ubuntu1+ppa2
+ros-melodic-map-server	1.16.7-1bionic.20220127.150654
+  backup/shutdown-evidence    2f2d1a5 Archive Phase 2R supplemental evidence and shutdown checkpoint
+  master                      e114388 Record Phase 3 stopping trials and held-out odometry results
+  phase-2r-realistic-playroom d8106ec Add supervised experiment monitoring and recorded playroom trials
+  phase-3-integration         88a64cc Record envelope, restart qualification and held-out odometry comparisons
+* phase-4-slam                88a64cc Record envelope, restart qualification and held-out odometry comparisons

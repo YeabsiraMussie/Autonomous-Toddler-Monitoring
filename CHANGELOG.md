@@ -68,3 +68,9 @@
 - Screened velocity and cancellation phase within the existing supervisor limits.
 - Added bounded gait-tick probes, an explicit recovery-latched simulator start, and replayable LiDAR and gyro evidence.
 - Evaluated local scan registration, gyro assistance and a stance cross-check without changing production odometry or TF authority.
+
+## Phase 4 SLAM
+
+- Added supervised Gmapping launches, isolated odometry comparisons and RViz layouts.
+- Added saved-map review, bounded mapping trials, geometry scoring and trajectory capture.
+- Recorded simple and realistic playroom maps, live screenshots, aborts and runtime results.

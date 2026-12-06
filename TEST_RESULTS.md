@@ -536,3 +536,22 @@ changed. [Odometry results](evidence/phase-3-envelope/ODOMETRY.md)
 **Phase 3 remains open.** The test data support continued stationary
 monitoring and bounded supervised motion development. They do not
 qualify reliable navigation or readiness for SLAM qualification.
+
+## Phase 4 SLAM and indoor mapping
+
+Eight of twelve launch attempts completed bounded movement with actual
+Gmapping maps. Raw, experimental gyro and simulation truth modes each
+completed in both rooms. Raw mode also repeated independently in
+both. The raw repeats agreed on 100% of simple-room and 99.9% of
+realistic-room occupied samples at 0.12 m tolerance. Each mode retained
+one odometry TF authority and one map TF authority. A saved-map replay
+loaded at the expected frame and 0.05 m grid scale.
+
+Mapping near the start established room dimensions, exterior wall
+segments, and visible obstacles. It left much of the doorway and
+occluded furniture space unknown. The short course does not qualify
+long-run drift. All 32 completed pulses verified standing, while
+three exceeded the earlier Phase 3 time or distance targets. Phase 3
+remains unqualified. The evidence supports simulation-only Phase 5
+localization development under the existing supervised restrictions.
+[Details, maps and raw captures](evidence/phase-4/README.md)

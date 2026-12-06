@@ -1,0 +1,10 @@
+[build 3.1 s] [0/1 complete] [1/4 jobs] [0 queued] [High Load] [toddler_sim... 
+[build 3.2 s] [0/1 complete] [1/4 jobs] [0 queued] [High Load] [toddler_sim... 
+[build 3.3 s] [0/1 complete] [1/4 jobs] [0 queued] [High Load] [toddler_sim... 
+Finished <<< toddler_sim                [ 3.0 seconds ]                        
+[build] Summary: All 1 packages succeeded!                                     
+[build] Ignored: 8 packages were skipped or are blacklisted.                   
+[build] Warnings: None.                                                        
+[build] Abandoned: No packages were abandoned.                                 
+[build] Failed: No packages failed.                                            
+[build] Runtime: 3.3 seconds total.                                            

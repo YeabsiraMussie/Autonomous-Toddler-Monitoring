@@ -215,3 +215,39 @@ The [measurement compatibility and design assessment](evidence/phase-3-resumed/H
 distinguishes the physical sensor capabilities from simulation instrumentation.
 The [locomotion report](evidence/phase-3-resumed/LOCOMOTION.md) describes measured
 contact and the controlled lift intervention.
+
+## Phase 4 Gmapping architecture
+
+The dedicated `mapping.launch` includes either supervised playroom
+bring-up. ROS simulation time stamps the laser, TF and map streams.
+Gmapping uses `/scan` in `lidar_visual_link`, `base_link` as the robot
+frame, `odom` as the incremental pose frame and `map` as the global
+correction frame. The existing robot state publisher owns the sensor
+mount transforms. Gmapping owns `map -> odom`. The scan, TF and
+occupancy map can be observed in the version-controlled RViz layout.
+
+The default relay remains the sole `odom -> base_link` authority.
+Selecting gyro or simulation truth disables that relay within the
+dedicated mapping launch and starts one diagnostic bridge. The gyro
+implementation integrates fresh measured rate and rotates the nominal
+raw body velocity into its estimated heading. The truth bridge rebases
+Gazebo pose to its launch origin and publishes a planar edge. Neither
+bridge rewrites `/odom/raw`. There is no simultaneous origin for the
+robot's odometry edge. Stop the session and use a new isolated master
+between configurations.
+
+The matching resolution is 0.05 m. Motion and temporal update thresholds
+are intentionally modest for short pulses and the 10 Hz simulated scanner.
+The fixed map bounds leave unknown space beyond the room. Approximate
+visible-surface scoring casts rays against SDF collision boxes at
+the measured base height plus the fixed sensor mount. It ignores the
+small instantaneous tilt when tracing reference rays. Maps are scored
+using a single initial rigid pose alignment without fitting geometry.
+Confidence in collision traversability or real-world odometry requires
+separate evidence.
+
+Phase 3 remains unresolved. The 0.500 s watchdog and 0.750 s freshness
+limit, authorization, native gait drain and standing checks remain
+active. A mapping run that loses availability or fails the sustained
+stop check aborts. End-to-end mapping success provides no unrestricted
+locomotion or autonomous-navigation qualification.

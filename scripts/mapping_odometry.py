@@ -4,10 +4,10 @@ import math
 import threading
 
 import rospy
-import tf2_ros
 from geometry_msgs.msg import TransformStamped
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import Imu
+from tf2_msgs.msg import TFMessage
 
 from qualification_metrics import local_xy, wrap
 
@@ -19,7 +19,9 @@ def heading(q):
 class MappingOdometry:
     def __init__(self, mode):
         self.mode = mode
-        self.broadcaster = tf2_ros.TransformBroadcaster()
+        # Melodic's installed tf2_py extension is built for Python 2.
+        # A dynamic edge is a standard generated message, with no native import.
+        self.broadcaster = rospy.Publisher('/tf', TFMessage, queue_size=10)
         self.publisher = rospy.Publisher('/phase4/odometry_input', Odometry, queue_size=4)
         self.origin = self.latest = self.previous = None
         self.x = self.y = self.yaw = 0.
@@ -89,7 +91,7 @@ class MappingOdometry:
         tf.transform.translation.y = y
         tf.transform.rotation.z = math.sin(angle/2)
         tf.transform.rotation.w = math.cos(angle/2)
-        self.broadcaster.sendTransform(tf)
+        self.broadcaster.publish(TFMessage([tf]))
         odom = Odometry()
         odom.header, odom.child_frame_id = tf.header, tf.child_frame_id
         odom.pose.pose.position.x, odom.pose.pose.position.y = x, y
