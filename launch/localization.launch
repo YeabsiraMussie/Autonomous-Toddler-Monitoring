@@ -1,0 +1,48 @@
+<launch>
+  <arg name="world" default="simple" doc="simple or realistic"/>
+  <arg name="odometry" default="raw" doc="raw, gyro, or truth (simulation diagnostic only)"/>
+  <arg name="map_file" default="$(eval find('toddler_sim') + '/evidence/phase-4/' + {'simple': 'simple-raw-2', 'realistic': 'realistic-raw-1'}[arg('world')] + '/final.yaml')"/>
+  <arg name="spawn_x" default="$(eval 0 if arg('world') == 'simple' else -0.15)"/>
+  <arg name="spawn_y" default="$(eval 0 if arg('world') == 'simple' else -1.0)"/>
+  <arg name="spawn_yaw" default="$(eval 0 if arg('world') == 'simple' else 1.5707963)"/>
+  <arg name="gui" default="false"/>
+  <arg name="rviz" default="false"/>
+  <arg name="mask_half_angle_deg" default="0" doc="Experimental forward-sector scan dropout"/>
+  <arg name="changed_obstacles" default="false" doc="Enable realistic-playroom hazard models"/>
+  <param name="/phase5/mask_half_angle_deg" value="$(arg mask_half_angle_deg)"/>
+  <param name="/phase5/changed_obstacles" value="$(arg changed_obstacles)"/>
+  <arg name="raw_tf" value="$(eval {'raw': True, 'gyro': False, 'truth': False}[arg('odometry')])"/>
+  <arg name="world_launch" value="$(eval {'simple': 'playroom', 'realistic': 'realistic_playroom'}[arg('world')])"/>
+  <param name="/phase5/world" value="$(arg world)"/>
+  <param name="/phase5/odometry" value="$(arg odometry)"/>
+  <rosparam param="/phase5/spawn" subst_value="true">[$(arg spawn_x), $(arg spawn_y), $(arg spawn_yaw)]</rosparam>
+  <param name="/phase5/ready" value="true"/>
+  <include file="$(find toddler_sim)/launch/$(arg world_launch).launch">
+    <arg name="spawn_x" value="$(arg spawn_x)"/>
+    <arg name="spawn_y" value="$(arg spawn_y)"/>
+    <arg name="spawn_yaw" value="$(arg spawn_yaw)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg if="$(eval arg('world') == 'realistic')" name="variant" value="$(eval 'hazard_test' if arg('changed_obstacles') else 'standard')"/>
+    <arg name="publish_raw_tf" value="$(arg raw_tf)"/>
+    <arg name="mapping_imu" value="$(eval arg('odometry') == 'gyro')"/>
+  </include>
+  <node unless="$(arg raw_tf)" pkg="toddler_sim" type="mapping_odometry.py"
+        name="mapping_odometry" output="screen" required="true">
+    <param name="mode" value="$(arg odometry)"/>
+  </node>
+  <param name="/phase5/registration" value="$(find toddler_sim)/config/localization_maps.yaml"/>
+  <param name="/phase5/map_file" value="$(arg map_file)"/>
+  <node pkg="map_server" type="map_server" name="map_server" args="$(arg map_file)" required="true">
+    <param name="frame_id" value="map"/>
+  </node>
+  <node if="$(eval arg('mask_half_angle_deg') > 0)" pkg="toddler_sim"
+        type="localization_scan_mask.py" name="localization_scan_mask" required="true">
+    <param name="half_angle_deg" value="$(arg mask_half_angle_deg)"/>
+  </node>
+  <node pkg="amcl" type="amcl" name="amcl" output="screen" required="true">
+    <rosparam command="load" file="$(find toddler_sim)/config/amcl.yaml"/>
+    <remap from="scan" to="$(eval '/phase5/masked_scan' if arg('mask_half_angle_deg') > 0 else '/scan')"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="phase5_rviz"
+        args="-d $(find toddler_sim)/rviz/localization.rviz"/>
+</launch>
