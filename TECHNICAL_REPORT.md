@@ -251,3 +251,69 @@ limit, authorization, native gait drain and standing checks remain
 active. A mapping run that loses availability or fails the sustained
 stop check aborts. End-to-end mapping success provides no unrestricted
 locomotion or autonomous-navigation qualification.
+
+## Phase 5 AMCL localization architecture
+
+`localization.launch` starts the selected simulated playroom, loads a saved
+Phase 4 occupancy grid through `map_server`, and runs AMCL. AMCL is the
+only `map -> odom` publisher in this launch. Raw command-integrated
+odometry remains the default for `odom -> base_link`. The existing
+`robot_state_publisher` supplies `base_link -> body_link -> lidar_visual_link`.
+AMCL uses ROS simulation time, `/scan`, `/initialpose`, `/amcl_pose`,
+and `/particlecloud`. The optional gyro mode reuses the existing Phase 4
+bridge for isolated runs. It retains raw linear velocities and integrates
+simulated IMU yaw rate. The explicitly selected `truth` mode is a diagnostic
+bridge and is outside operational qualification.
+
+Both room maps are actual Phase 4 raster products at 0.05 m resolution.
+Their YAML origin is the lower-left raster coordinate in `map`. To
+score localization, the evaluator applies a fixed rigid world-to-map
+registration derived from the first Phase 4 scan with paired truth,
+map-to-odom and odom-to-base samples. With transforms written as parent
+from child, this gives `T_map_world = T_map_odom T_odom_base inv(T_world_base)`.
+The simple origin is within 6 µm
+of the simulator origin at that anchor. The realistic transform translates
+the origin by approximately (+1.000, −0.150) m and rotates −1.571 rad.
+The capture, anchor timestamp, image hash and YAML hash are recorded.
+World ground truth from `/simulation/ground_truth/odom` is interpolated
+to each pose's scan timestamp for scoring. The evaluator rejects
+unregistered map hashes. The final harness derives seed poses from declared spawn coordinates and a
+nominal launch datum, then adds the declared offset. The separately
+registered world-to-map transform is used for evaluation. Registration
+aligns the coordinate systems near the anchor, so distortion elsewhere
+and the 0.05 m grid discretization contribute to the measured errors.
+
+Melodic AMCL 1.16.7 supports `omni-corrected`, which models translation,
+rotation and translation perpendicular to reported travel. That matches
+JetHexa's commanded lateral capability. Its noise coefficients start
+at 0.2, and do not model every interaction between gait, command-integrated
+odometry and actual support. The likelihood field uses up to 60 samples
+from the 721-ray scan and a 0.15 m hit spread. The particle filter adapts
+between 500 and 3000 configured particles, using 20 mm and 0.035 rad
+motion-update thresholds. Small pulses can yield few new
+`/amcl_pose` messages even while AMCL republishes its transform.
+The evaluation retains both direct pose observations and a scan-rate
+TF-propagated track through that transform and odometry.
+
+Stationary trials use a passive first second followed by a no-motion request
+every 0.25 simulated seconds. The request forces processing of a subsequent
+scan without commanding any movement. The reported covariance is AMCL's
+posterior spread and cannot validate the hypothesis by itself. Global
+initialization and intentionally wrong local priors are scored separately.
+The dropout diagnostic removes a specified scan sector as NaNs on a
+separate topic and provides a repeatable approximation of missing returns.
+The changed-obstacle diagnostic enables existing realistic-playroom props.
+Actual obstruction of a physical LiDAR and relocation after kidnapping
+remain outside these experiments.
+
+The motion supervisor and its 0.750 s feedback freshness and 0.500 s
+command watchdog settings are unchanged. Every movement case takes a
+manual lease for a single fixed pulse, cancels, and checks physical and
+supervisor standing before the next pulse. The provisional engineering
+limits, raw artifacts and measured outcomes are linked from the
+[Phase 5 evidence](evidence/phase-5/RESULTS.md).
+
+The AMCL package was built in a user-owned catkin overlay against the
+VM's installed Melodic dependencies. The source revision for the
+omnidirectional model and no-motion service is recorded with the
+[AMCL source](https://github.com/ros-navigation/navigation/tree/c81a8b1da643a58fe31957b6da2aa02f1ddc3fc7/amcl).

@@ -349,3 +349,10 @@ and save or reopen a map. The production default uses raw odometry.
 The gyro and Gazebo-truth choices are exclusive inputs on fresh
 diagnostic launches. See [Phase 4 evidence](evidence/phase-4/README.md)
 for the measured maps and comparisons.
+
+### Phase 5 localization
+
+The simulation-only `localization.launch` starts AMCL against the saved
+Phase 4 maps, with raw odometry as its default. See the
+[personal AMCL walkthrough](PHASE5_DEMO.md) and
+[Phase 5 evidence](evidence/phase-5/RESULTS.md).

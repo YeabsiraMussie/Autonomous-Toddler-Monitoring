@@ -1,0 +1,17 @@
+{
+  "complete": false,
+  "error": "ConnectionRefusedError(111, 'Connection refused')",
+  "global_localization": false,
+  "offset": [
+    0.1,
+    0.0,
+    0.1
+  ],
+  "pulses": [],
+  "requested_pulses": 4,
+  "sigma": [
+    0.25,
+    0.25,
+    0.35
+  ]
+}

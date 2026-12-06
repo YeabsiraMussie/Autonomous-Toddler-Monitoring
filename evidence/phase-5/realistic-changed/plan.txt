@@ -1,0 +1,1 @@
+realistic-changed,realistic,raw,false,-.15,-1,1.5707963,.05,-.05,.10,.25,.25,.35,0,false,0,true

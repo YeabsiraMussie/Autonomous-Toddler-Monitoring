@@ -1,0 +1,9 @@
+# Phase 5 protocol registered before runtime trials
+
+Use the frozen Phase 4 raw maps, with the first paired scan and original TF and truth from each mapping capture defining a rigid map/world registration. Score live Gazebo body poses after that fixed transform. Initial poses come from nominal launch coordinates and declared perturbations. The fixed registration aligns coordinate origins and headings and cannot remove distortion elsewhere in a saved map.
+
+Stationary convergence requires position error at most 0.15 m and absolute heading error at most 0.15 rad for at least 1.0 simulation second, with four or more scored observations and at most 0.60 simulation seconds between them. Require sustained convergence by 8 simulation seconds after initialization. Report estimate availability, covariance, particle count and stationary peak drift. Compare the first passive second with the forced-update window. Use 5 fresh starts per room for local initialization and report separately by perturbation. Use an isolated global-localization case and a misleading prior per room for exploration. A particle cloud alone cannot establish convergence.
+
+Movement requires verified stationarity after every bounded pulse, zero latches, and a 95th-percentile error at most 0.20 m and 0.20 rad across scored movement and stopping samples, with peaks at most 0.30 m and 0.30 rad. Record the existing Phase 3 stopping targets separately. The provisional compute budgets are at most 25% of one core for AMCL and at least 0.50 simulation seconds per wall second during the observation interval. These are engineering gates for isolated planning development.
+
+Keep failures in the denominator. Do not adjust the gates using held-out outcomes. Use a simple-room visual pilot for integration debugging before launching the remaining cases.

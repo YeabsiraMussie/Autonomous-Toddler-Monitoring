@@ -1,0 +1,71 @@
+{
+  "amcl_cpu_percent_one_core": 6.311591618932512,
+  "changed_obstacles": false,
+  "complete": true,
+  "elapsed_wall_s": 18.537321022013202,
+  "faults": [],
+  "global_localization": false,
+  "grid": {
+    "frame": "map",
+    "height": 192,
+    "known": 6933,
+    "occupied": 354,
+    "origin": [
+      -6.0,
+      -5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "resolution": 0.05000000074505806,
+    "sha256": "683fb1012f5f3394607ba9564bf72a51e68b5338196ae4431d15c78cd1027c6f",
+    "stamp": 0.02,
+    "width": 224
+  },
+  "map_metadata": {
+    "free_thresh": 0.196,
+    "image": "final.pgm",
+    "negate": 0,
+    "occupied_thresh": 0.65,
+    "origin": [
+      -6.0,
+      -5.0,
+      0.0
+    ],
+    "resolution": 0.05
+  },
+  "mask_half_angle_deg": 0,
+  "odometry": "raw",
+  "offset": [
+    0.85,
+    0.45,
+    1.4
+  ],
+  "prior": [
+    0.8500052821080389,
+    0.449963514845958,
+    1.3999968892796417
+  ],
+  "pulses": [],
+  "requested_pulses": 0,
+  "reseed": true,
+  "rtf": 0.8863200880261639,
+  "scan_count": 199,
+  "sigma": [
+    0.12,
+    0.12,
+    0.18
+  ],
+  "spawn": [
+    -0.15,
+    -1.0,
+    1.5707963
+  ],
+  "world": "realistic",
+  "world_to_map": [
+    1.0000048195144644,
+    -0.15003956907879032,
+    -1.5707994107203582
+  ]
+}

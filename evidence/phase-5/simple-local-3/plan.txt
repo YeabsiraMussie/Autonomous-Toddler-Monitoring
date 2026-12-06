@@ -1,0 +1,1 @@
+simple-local-3,simple,raw,false,.30,0,.18,.03,-.03,.09,.12,.12,.18,0,false

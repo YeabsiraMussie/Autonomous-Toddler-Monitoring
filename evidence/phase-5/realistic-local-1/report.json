@@ -1,0 +1,17 @@
+{
+  "complete": false,
+  "error": "TypeError(\"can't multiply sequence by non-int of type 'float'\",)",
+  "global_localization": false,
+  "offset": [
+    0.04,
+    -0.03,
+    0.08
+  ],
+  "pulses": [],
+  "requested_pulses": 0,
+  "sigma": [
+    0.25,
+    0.25,
+    0.35
+  ]
+}

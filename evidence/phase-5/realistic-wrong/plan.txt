@@ -1,0 +1,1 @@
+realistic-wrong,realistic,raw,false,-.15,-1,1.5707963,.85,.45,1.4,.12,.12,.18,0,false

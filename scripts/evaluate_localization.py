@@ -11,7 +11,6 @@ from evaluate_qualification import graph, read_rows
 from qualification_metrics import compose_pose, interpolate_pose, wrap
 
 
-
 def quantile(values, fraction):
     return sorted(values)[math.ceil(fraction*len(values))-1] if values else None
 

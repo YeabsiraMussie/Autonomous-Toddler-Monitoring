@@ -1,0 +1,1 @@
+realistic-local-1-retry,realistic,raw,true,-.15,-1,1.5707963,.04,-.03,.08,.25,.25,.35,0,false

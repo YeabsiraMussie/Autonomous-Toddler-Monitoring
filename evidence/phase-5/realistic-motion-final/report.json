@@ -1,0 +1,164 @@
+{
+  "amcl_cpu_percent_one_core": 5.60889789271694,
+  "changed_obstacles": false,
+  "complete": true,
+  "elapsed_wall_s": 39.40168001399434,
+  "faults": [],
+  "global_localization": false,
+  "grid": {
+    "frame": "map",
+    "height": 192,
+    "known": 6933,
+    "occupied": 354,
+    "origin": [
+      -6.0,
+      -5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "resolution": 0.05000000074505806,
+    "sha256": "683fb1012f5f3394607ba9564bf72a51e68b5338196ae4431d15c78cd1027c6f",
+    "stamp": 0.04,
+    "width": 224
+  },
+  "map_metadata": {
+    "free_thresh": 0.196,
+    "image": "final.pgm",
+    "negate": 0,
+    "occupied_thresh": 0.65,
+    "origin": [
+      -6.0,
+      -5.0,
+      0.0
+    ],
+    "resolution": 0.05
+  },
+  "mask_half_angle_deg": 0,
+  "odometry": "raw",
+  "offset": [
+    0.05,
+    -0.05,
+    0.1
+  ],
+  "prior": [
+    0.050005282108038965,
+    -0.05003648515404202,
+    0.09999688927964182
+  ],
+  "pulses": [
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08692432680353601,
+        0.008861756519543537,
+        0.0033910723595003737
+      ],
+      "index": 1,
+      "observed_path_m": 0.029059846800274444,
+      "residual_leg_excursion_rad": 0.33472498867946143,
+      "residual_yaw_rad": 0.042285556987902595,
+      "stable": true,
+      "stop_path_m": 0.019464722023679097,
+      "stop_request_latency_sim_s": 0.009999999999999787,
+      "stop_request_latency_wall_s": 0.04057415999704972,
+      "stop_sim_s": 1.049999999999999,
+      "stop_wall_s": 1.2253011130087543,
+      "vector": [
+        0.02,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08692534785791056,
+        0.008887750695141083,
+        0.0040888497396223645
+      ],
+      "index": 2,
+      "observed_path_m": 0.029851553284446546,
+      "residual_leg_excursion_rad": 0.2306877496120201,
+      "residual_yaw_rad": 0.02187081132449209,
+      "stable": true,
+      "stop_path_m": 0.020651565103558745,
+      "stop_request_latency_sim_s": 0.0,
+      "stop_request_latency_wall_s": 0.018388522003078833,
+      "stop_sim_s": 1.3100000000000023,
+      "stop_wall_s": 2.025261924005463,
+      "vector": [
+        0.0,
+        0.0,
+        0.09
+      ]
+    },
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08816585110518617,
+        0.013272251887064114,
+        0.005006183467936086
+      ],
+      "index": 3,
+      "observed_path_m": 0.0223846951661332,
+      "residual_leg_excursion_rad": 0.3520637474558308,
+      "residual_yaw_rad": 0.0013885609127337606,
+      "stable": true,
+      "stop_path_m": 0.012624967388029954,
+      "stop_request_latency_sim_s": 0.0,
+      "stop_request_latency_wall_s": 0.0058784480061149225,
+      "stop_sim_s": 1.1500000000000021,
+      "stop_wall_s": 1.6055775510030799,
+      "vector": [
+        0.0,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "confirmed": true,
+      "final_z_roll_pitch": [
+        -0.08705521031722512,
+        0.011644687959967875,
+        -0.0005898015666192029
+      ],
+      "index": 4,
+      "observed_path_m": 0.027345048656789373,
+      "residual_leg_excursion_rad": 0.2537288568850604,
+      "residual_yaw_rad": 0.025082182580880907,
+      "stable": true,
+      "stop_path_m": 0.01901234837668272,
+      "stop_request_latency_sim_s": 0.010000000000001563,
+      "stop_request_latency_wall_s": 0.02497863699682057,
+      "stop_sim_s": 1.0,
+      "stop_wall_s": 1.729907834000187,
+      "vector": [
+        -0.02,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "requested_pulses": 4,
+  "reseed": false,
+  "rtf": 0.730679503761632,
+  "scan_count": 329,
+  "sigma": [
+    0.25,
+    0.25,
+    0.35
+  ],
+  "spawn": [
+    -0.15,
+    -1.0,
+    1.5707963
+  ],
+  "world": "realistic",
+  "world_to_map": [
+    1.0000048195144644,
+    -0.15003956907879032,
+    -1.5707994107203582
+  ]
+}

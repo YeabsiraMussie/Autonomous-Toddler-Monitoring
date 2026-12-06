@@ -1,0 +1,1 @@
+simple-local-4-retry,simple,raw,false,-.25,.20,-.20,.15,-.10,.30,.40,.40,.55,0,false

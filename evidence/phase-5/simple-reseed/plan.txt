@@ -1,0 +1,1 @@
+simple-reseed,simple,raw,false,0,0,0,.85,.45,1.4,.12,.12,.18,0,false,0,false,true

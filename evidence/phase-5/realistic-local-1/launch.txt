@@ -1,0 +1,366 @@
+... logging to /tmp/p5held/log/9bbc0a6a-f1c6-11f1-b9c8-000c2990786b/roslaunch-ubuntu-2096.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/localization.launch
+[1mstarted roslaunch server http://127.0.0.1:39041/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /amcl/base_frame_id: base_link
+ * /amcl/global_frame_id: map
+ * /amcl/gui_publish_rate: 10.0
+ * /amcl/kld_err: 0.03
+ * /amcl/kld_z: 0.99
+ * /amcl/laser_likelihood_max_dist: 0.5
+ * /amcl/laser_max_beams: 60
+ * /amcl/laser_model_type: likelihood_field
+ * /amcl/laser_sigma_hit: 0.15
+ * /amcl/laser_z_hit: 0.9
+ * /amcl/laser_z_rand: 0.1
+ * /amcl/max_particles: 3000
+ * /amcl/min_particles: 500
+ * /amcl/odom_alpha1: 0.2
+ * /amcl/odom_alpha2: 0.2
+ * /amcl/odom_alpha3: 0.2
+ * /amcl/odom_alpha4: 0.2
+ * /amcl/odom_alpha5: 0.2
+ * /amcl/odom_frame_id: odom
+ * /amcl/odom_model_type: omni-corrected
+ * /amcl/resample_interval: 1
+ * /amcl/save_pose_rate: -1.0
+ * /amcl/tf_broadcast: True
+ * /amcl/transform_tolerance: 0.2
+ * /amcl/update_min_a: 0.035
+ * /amcl/update_min_d: 0.02
+ * /gazebo/enable_ros_network: True
+ * /jethexa/coxa_joint_LF_position_controller/joint: coxa_joint_LF
+ * /jethexa/coxa_joint_LF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LM_position_controller/joint: coxa_joint_LM
+ * /jethexa/coxa_joint_LM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LR_position_controller/joint: coxa_joint_LR
+ * /jethexa/coxa_joint_LR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RF_position_controller/joint: coxa_joint_RF
+ * /jethexa/coxa_joint_RF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RM_position_controller/joint: coxa_joint_RM
+ * /jethexa/coxa_joint_RM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RR_position_controller/joint: coxa_joint_RR
+ * /jethexa/coxa_joint_RR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LF_position_controller/joint: femur_joint_LF
+ * /jethexa/femur_joint_LF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LM_position_controller/joint: femur_joint_LM
+ * /jethexa/femur_joint_LM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LR_position_controller/joint: femur_joint_LR
+ * /jethexa/femur_joint_LR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RF_position_controller/joint: femur_joint_RF
+ * /jethexa/femur_joint_RF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RM_position_controller/joint: femur_joint_RM
+ * /jethexa/femur_joint_RM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RR_position_controller/joint: femur_joint_RR
+ * /jethexa/femur_joint_RR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/joint_state_controller/publish_rate: 100
+ * /jethexa/joint_state_controller/type: joint_state_contr...
+ * /jethexa/tibia_joint_LF_position_controller/joint: tibia_joint_LF
+ * /jethexa/tibia_joint_LF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LM_position_controller/joint: tibia_joint_LM
+ * /jethexa/tibia_joint_LM_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LR_position_controller/joint: tibia_joint_LR
+ * /jethexa/tibia_joint_LR_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LR_position_controllTraceback (most recent call last):
+  File "/opt/ros/melodic/lib/gazebo_ros/spawn_model", line 34, in <module>
+    from tf.transformations import quaternion_from_euler
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/tf/__init__.py", line 30, in <module>
+    from tf2_ros import TransformException as Exception, ConnectivityException, LookupException, ExtrapolationException
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/tf2_ros/__init__.py", line 39, in <module>
+    from .buffer_interface import *
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/tf2_ros/buffer_interface.py", line 32, in <module>
+    import roslib; roslib.load_manifest('tf2_ros')
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/roslib/launcher.py", line 64, in load_manifest
+    sys.path = _generate_python_path(package_name, _rospack) + sys.path
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/roslib/launcher.py", line 97, in _generate_python_path
+    m = rospack.get_manifest(pkg)
+  File "/usr/lib/python2.7/dist-packages/rospkg/rospack.py", line 171, in get_manifest
+    return self._load_manifest(name)
+  File "/usr/lib/python2.7/dist-packages/rospkg/rospack.py", line 215, in _load_manifest
+    retval = self._manifests[name] = parse_manifest_file(self.get_path(name), self._manifest_name, rospack=self)
+  File "/usr/lib/python2.7/dist-packages/rospkg/manifest.py", line 410, in parse_manifest_file
+    from rosdep2.rospack import init_rospack_interface, is_ros_package, is_system_dependency, is_view_empty
+  File "/usr/lib/python2.7/dist-packages/rosdep2/__init__.py", line 45, in <module>
+    from .lookup import RosdepDefinition, RosdepView, RosdepLookup, \
+  File "/usr/lib/python2.7/dist-packages/rosdep2/lookup.py", line 44, in <module>
+    from .sources_list import SourcesListLoader
+  File "/usr/lib/python2.7/dist-packages/rosdep2/sources_list.py", line 42, in <module>
+    from .gbpdistro_support import get_gbprepo_as_rosdep_data, download_gbpdistro_as_rosdep_data
+  File "/usr/lib/python2.7/dist-packages/rosdep2/gbpdistro_support.py", line 14, in <module>
+    from .platforms.debian import APT_INSTALLER
+  File "/usr/lib/python2.7/dist-packages/rosdep2/platforms/debian.py", line 46, in <module>
+    from .pip import PIP_INSTALLER
+  File "/usr/lib/python2.7/dist-packages/rosdep2/platforms/pip.py", line 33, in <module>
+    import pkg_resources
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 3088, in <module>
+    @_call_aside
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 3072, in _call_aside
+Traceback (most recent call last):
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/motion_supervisor.py", line 11, in <module>
+    import roslib.packages
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/roslib/__init__.py", line 53, in <module>
+    import roslib.stacks  # noqa: F401, I100
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/roslib/stacks.py", line 45, in <module>
+    import roslib.packages
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/roslib/packages.py", line 48, in <module>
+    from catkin.find_in_workspaces import find_in_workspaces as catkin_find
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/catkin/find_in_workspaces.py", line 39, in <module>
+    from catkin_pkg.packages import find_packages
+  File "/usr/local/lib/python3.6/dist-packages/catkin_pkg/packages.py", line 38, in <module>
+    from .package import _get_package_xml
+  File "/usr/local/lib/python3.6/dist-packages/catkin_pkg/package.py", line 44, in <module>
+    from catkin_pkg.condition import evaluate_condition
+  File "/usr/local/lib/python3.6/dist-packages/catkin_pkg/condition.py", line 17, in <module>
+    import pyparsing as pp
+  File "/usr/local/lib/python3.6/dist-packages/pyparsing/__init__.py", line 141, in <module>
+    from .helpers import *
+  File "/usr/local/lib/python3.6/dist-packages/pyparsing/helpers.py", line 688, in <module>
+    common_html_entity = Regex("&(?P<entity>" + "|".join(_htmlEntityMap) + ");").set_name(
+  File "/usr/local/lib/python3.6/dist-packages/pyparsing/core.py", line 2933, in __init__
+    self.re = re.compile(self.pattern, self.flags)
+  File "/usr/lib/python3.6/re.py", line 233, in compile
+    return _compile(pattern, flags)
+  File "/usr/lib/python3.6/re.py", line 301, in _compile
+    p = sre_compile.compile(pattern, flags)
+  File "/usr/lib/python3.6/sre_compile.py", line 562, in compile
+    p = sre_parse.parse(p, flags)
+  File "/usr/lib/python3.6/sre_parse.py", line 855, in parse
+    p = _parse_sub(source, pattern, flags & SRE_FLAG_VERBOSE, 0)
+  File "/usr/lib/python3.6/sre_parse.py", line 416, in _parse_sub
+    not nested and not items))
+  File "/usr/lib/python3.6/sre_parse.py", line 770, in _parse
+    state.closegroup(group, p)
+  File "/usr/lib/python3.6/sre_parse.py", line 97, in closegroup
+    self.groupwidths[gid] = p.getwidth()
+  File "/usr/lib/python3.6/sre_parse.py", line 183, in getwidth
+    l, h = av.getwidth()
+  File "/usr/lib/python3.6/sre_parse.py", line 192, in getwidth
+    elif op is SUBPATTERN:
+KeyboardInterrupt
+    f(*args, **kwargs)
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 3101, in _initialize_master_working_set
+    working_set = WorkingSet._build_master()
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 565, in _build_master
+    ws = cls()
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 558, in __init__
+    self.add_entry(entry)
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 614, in add_entry
+    for dist in find_distributions(entry, True):
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 1964, in find_on_path
+    for dist in factory(fullpath):
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 2034, in distributions_from_metadata
+    root, entry, metadata, precedence=DEVELOP_DIST,
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 2473, in from_location
+    py_version=py_version, platform=platform, **kw
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 2835, in _reload_version
+    md_version = _version_from_file(self._get_metadata(self.PKG_INFO))
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 2437, in _version_from_file
+    line = next(iter(version_lines), '')
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 2627, in _get_metadata
+    for line in self.get_metadata_lines(name):
+  File "/usr/lib/python2.7/dist-packages/pkg_resources/__init__.py", line 2261, in yield_lines
+    if isinstance(strs, six.string_types):
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/home/hiwonder/jethexa_vm/src/jethexa_controller/jethexa_controller/scripts/tf_broadcaster.py", line 4, in <module>
+    import rospy
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/__init__.py", line 47, in <module>
+    from std_msgs.msg import Header
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/std_msgs/msg/__init__.py", line 1, in <module>
+    from ._Bool import *
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/std_msgs/msg/_Bool.py", line 6, in <module>
+    import genpy
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/genpy/__init__.py", line 34, in <module>
+    from . message import Message, SerializationError, DeserializationError, MessageException, struct_I
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/genpy/message.py", line 48, in <module>
+    import yaml
+  File "/usr/lib/python2.7/dist-packages/yaml/__init__.py", line 8, in <module>
+    from loader import *
+  File "/usr/lib/python2.7/dist-packages/yaml/loader.py", line 4, in <module>
+    from reader import *
+  File "/usr/lib/python2.7/dist-packages/yaml/reader.py", line 47, in <module>
+    class Reader(object):
+  File "/usr/lib/python2.7/dist-packages/yaml/reader.py", line 140, in Reader
+    NON_PRINTABLE = re.compile(u'[^\x09\x0A\x0D\x20-\x7E\x85\xA0-\uD7FF\uE000-\uFFFD\U00010000-\U0010ffff]')
+  File "/usr/lib/python2.7/re.py", line 194, in compile
+    return _compile(pattern, flags)
+  File "/usr/lib/python2.7/re.py", line 249, in _compile
+    p = sre_compile.compile(pattern, flags)
+  File "/usr/lib/python2.7/sre_compile.py", line 576, in compile
+    code = _code(p, flags)
+  File "/usr/lib/python2.7/sre_compile.py", line 561, in _code
+    _compile(code, p.data, flags)
+  File "/usr/lib/python2.7/sre_compile.py", line 107, in _compile
+    _compile_charset(av, flags, code, fixup, fixes)
+  File "/usr/lib/python2.7/sre_compile.py", line 232, in _compile_charset
+    flags & SRE_FLAG_UNICODE):
+  File "/usr/lib/python2.7/sre_compile.py", line 274, in _optimize_charset
+    r = range(av[0], av[1]+1)
+KeyboardInterrupt
+[WARN] [1796597078.945817, 0.000000]: Controller Spawner couldn't find the expected controller_manager ROS interface.
+[INFO] [1796597078.716835, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[31mRLException: cannot add process [gazebo_reference_odom-8] after process monitor has been shut down[0m
+[31mThe traceback for the exception was written to the log file[0m
+er/pid/p: 1250.0
+ * /jethexa/tibia_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RF_position_controller/joint: tibia_joint_RF
+ * /jethexa/tibia_joint_RF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RM_position_controller/joint: tibia_joint_RM
+ * /jethexa/tibia_joint_RM_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RR_position_controller/joint: tibia_joint_RR
+ * /jethexa/tibia_joint_RR_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RR_position_controller/type: effort_controller...
+ * /jethexa_controller/command_timeout: 0.5
+ * /jethexa_controller/controller_timeout_wall: 1.5
+ * /jethexa_controller/enabled_sources: ['manual']
+ * /jethexa_controller/feedback_timeout_wall: 0.75
+ * /jethexa_controller/gait_height_mm: 40
+ * /jethexa_controller/gait_period: 0.8
+ * /jethexa_controller/max_angular: 0.18
+ * /jethexa_controller/max_linear: 0.04
+ * /jethexa_controller/recovery_restart: False
+ * /jethexa_controller/settle_sim: 0.5
+ * /jethexa_controller/stop_timeout_sim: 4.0
+ * /map_server/frame_id: map
+ * /phase5/changed_obstacles: False
+ * /phase5/map_file: /home/hiwonder/je...
+ * /phase5/mask_half_angle_deg: 0
+ * /phase5/odometry: raw
+ * /phase5/ready: True
+ * /phase5/spawn: ['-.15', -1, 1.57...
+ * /phase5/world: realistic
+ * /robot_description: <?xml version="1....
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+ * /use_sim_time: True
+
+NODES
+  /
+    amcl (amcl/amcl)
+    gazebo (gazebo_ros/gzserver)
+    gazebo_reference_odom (toddler_sim/reference_odom.py)
+    jethexa_controller (toddler_sim/motion_supervisor.py)
+    map_server (map_server/map_server)
+    phase5_rviz (rviz/rviz)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    urdf_spawner (gazebo_ros/spawn_model)
+  /jethexa/
+    controller_spawner (controller_manager/spawner)
+  /jethexa_controller/
+    jethexa_tf (jethexa_controller/tf_broadcaster.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [2113][0m
+[1mROS_MASTER_URI=http://127.0.0.1:15465[0m
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/localization.launch http://127.0.0.1:15465
+[1msetting /run_id to 9bbc0a6a-f1c6-11f1-b9c8-000c2990786b[0m
+[1mprocess[rosout-1]: started with pid [2125][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [2133][0m
+[1mprocess[urdf_spawner-3]: started with pid [2139][0m
+[1mprocess[jethexa/controller_spawner-4]: started with pid [2140][0m
+[1mprocess[robot_state_publisher-5]: started with pid [2142][0m
+[1mprocess[jethexa_controller-6]: started with pid [2188][0m
+[1mprocess[jethexa_controller/jethexa_tf-7]: started with pid [2189][0m
+[jethexa_controller/jethexa_tf-7] killing on exit
+[jethexa_controller-6] killing on exit
+[robot_state_publisher-5] killing on exit
+[jethexa/controller_spawner-4] killing on exit
+[urdf_spawner-3] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit

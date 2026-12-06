@@ -22,7 +22,6 @@ from qualify_motion import MANUAL, call, pose, stop_check, stream
 from measure_motion import wait_for
 
 
-
 class LocalizationCapture(MappingCapture):
     def __init__(self, output):
         super().__init__(output)

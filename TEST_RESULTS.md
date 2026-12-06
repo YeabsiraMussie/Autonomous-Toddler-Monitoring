@@ -555,3 +555,13 @@ three exceeded the earlier Phase 3 time or distance targets. Phase 3
 remains unqualified. The evidence supports simulation-only Phase 5
 localization development under the existing supervised restrictions.
 [Details, maps and raw captures](evidence/phase-4/README.md)
+
+## Phase 5 localization
+
+The [Phase 5 report](evidence/phase-5/RESULTS.md) records the frozen maps,
+truth alignment, stationary and movement results, recovery trials and
+computational measurements. Every attempted run has a capture or a
+failure record. The Phase 4 result remains eight completed mapping
+attempts of twelve, with all 32 completed pulses reaching verified
+standing and three exceeding the earlier stopping targets. Neither Phase 4
+mapping nor Phase 5 localization closes the Phase 3 motion qualification.

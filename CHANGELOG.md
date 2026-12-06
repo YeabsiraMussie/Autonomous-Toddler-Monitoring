@@ -74,3 +74,12 @@
 - Added supervised Gmapping launches, isolated odometry comparisons and RViz layouts.
 - Added saved-map review, bounded mapping trials, geometry scoring and trajectory capture.
 - Recorded simple and realistic playroom maps, live screenshots, aborts and runtime results.
+
+## Phase 5
+
+- Add isolated ROS Melodic AMCL bring-up, saved-map loading and a
+  localization RViz profile for both playrooms.
+- Add stationary, robustness and bounded supervised trial tooling with
+  timestamp-aligned evaluation against independently registered truth.
+- Preserve raw odometry as the default and retain the Phase 3 motion
+  qualification limits and Phase 4 mapping evidence.
