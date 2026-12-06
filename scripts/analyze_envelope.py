@@ -14,7 +14,7 @@ def summarize(path):
     row = dict(case=path.stem.split('.')[0], group=path.parent.name, **{
         k:result.get(k) for k in ('mode','duration','completed','confirmed','motion_applied',
                                   'stop_sim_s','stop_path_m','stop_request_latency_wall_s',
-                                  'guest_load_start','guest_load_end','error')})
+                                  'guest_load_start','guest_load_end','target_gait_ticks_reached','ticks_at_cancel_proxy','error')})
     source = read_rows(path)
     start = next((r for r in source if r['kind']=='trial_start'), None)
     stop = next((r for r in source if r['kind']=='stop_request'), None)
@@ -87,9 +87,22 @@ def summarize(path):
     if contacts:
         row['contact_messages'] = len(contacts)
         row['contact_fraction'] = sum(bool(r['values']['collisions']) for r in contacts)/len(contacts)
+    dispatch = next((r for r in source if r['kind']=='status' and r['wall']>=stop['wall']
+                     and r['values']['phase']=='draining'),None)
+    if dispatch:
+        row['dispatch_reason'] = dispatch['values']['reason']
+    if 'forward_m' in row:
+        x,y,yaw = row['forward_m'],row['lateral_m'],row['yaw_rad']
+        progress = {'forward':x, 'backward':-x, 'lateral':y,
+                    'combined':(x+y)/math.sqrt(2)}.get(row['mode'])
+        row['adequate_motion'] = yaw >= .02 if row['mode']=='rotate' else (
+            progress is not None and progress >= .005 and (row['mode']!='combined' or yaw>=.02))
     row['limits_pass'] = bool(row['confirmed'] and row.get('motion_applied') and
                               row['stop_sim_s'] is not None and row['stop_sim_s']<=1.30 and
                               row['stop_path_m']<=.030)
+    row['explicit_pass'] = bool(row['limits_pass'] and row.get('dispatch_reason')=='cancel'
+                                and row.get('adequate_motion')
+                                and row['target_gait_ticks_reached'] is not False)
     return row
 
 
