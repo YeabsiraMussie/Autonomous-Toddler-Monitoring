@@ -8,12 +8,8 @@ from pathlib import Path
 
 from evaluate_mapping import series
 from evaluate_qualification import graph, read_rows
-from qualification_metrics import interpolate_pose, wrap
+from qualification_metrics import compose_pose, interpolate_pose, wrap
 
-
-def compose(a, b):
-    c, s = math.cos(a[2]), math.sin(a[2])
-    return [a[0]+c*b[0]-s*b[1], a[1]+s*b[0]+c*b[1], a[2]+b[2]]
 
 
 def quantile(values, fraction):
@@ -60,6 +56,7 @@ def score(folder):
             active['cancel'] = event['sim']
         elif active and event['kind']=='pulse_observation_end':
             active['end'] = event['sim']
+    report['started_pulses'] = len(pulses)
     masks = [r['values']['missing'] for r in events if r['kind']=='masked_scan']
     report['masked_scan_count'] = len(masks)
     if masks:
@@ -78,7 +75,7 @@ def score(folder):
         ref = interpolate_pose(ticks,truth_poses,t,max_gap=.15)
         if ref is None:
             continue
-        ref = compose(report['world_to_map'],ref)
+        ref = compose_pose(report['world_to_map'],ref)
         estimate = v['pose']
         dx,dy = estimate[0]-ref[0],estimate[1]-ref[1]
         dt = t-init['sim']
@@ -141,18 +138,19 @@ def score(folder):
             peak_yaw_change_rad=max(abs(wrap(r['yaw']-anchor['yaw'])) for r in settled))
     propagated = []
     if pulses:
+        tolerance = report.get('transform_tolerance_s',.20)
         for t in sorted(scans):
             pulse = next((p for p in pulses if p['start']<=t<=p['end']),None)
             if pulse is None:
                 continue
             # Upstream AMCL dates map -> odom at scan stamp + transform tolerance.
-            mapped = interpolate_pose(*dynamic[0],t+.20,max_gap=.22)
+            mapped = interpolate_pose(*dynamic[0],t+tolerance,max_gap=.22)
             odom = interpolate_pose(*dynamic[1],t,max_gap=.15)
             ref = interpolate_pose(ticks,truth_poses,t,max_gap=.15)
             if any(p is None for p in (mapped,odom,ref)):
                 continue
-            ref = compose(report['world_to_map'],ref)
-            estimate = compose(mapped,odom)
+            ref = compose_pose(report['world_to_map'],ref)
+            estimate = compose_pose(mapped,odom)
             propagated.append(dict(stamp=t,elapsed_sim_s=t-init['sim'],x=estimate[0],
                 y=estimate[1],yaw=estimate[2],ref_x=ref[0],ref_y=ref[1],ref_yaw=ref[2],
                 segment='command' if pulse['cancel'] is None or t<pulse['cancel'] else 'stop_observation',

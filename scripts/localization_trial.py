@@ -17,13 +17,10 @@ from sensor_msgs.msg import LaserScan
 from std_srvs.srv import Empty
 
 from mapping_trial import MappingCapture, PULSES, node_cpu
+from qualification_metrics import compose_pose
 from qualify_motion import MANUAL, call, pose, stop_check, stream
 from measure_motion import wait_for
 
-
-def compose(a, b):
-    c, s = math.cos(a[2]), math.sin(a[2])
-    return [a[0]+c*b[0]-s*b[1], a[1]+s*b[0]+c*b[1], a[2]+b[2]]
 
 
 class LocalizationCapture(MappingCapture):
@@ -186,9 +183,12 @@ def main():
                 or hashlib.sha256(source.read_bytes()).hexdigest()!=registration['yaml_sha256']):
             raise RuntimeError('No registered alignment for this map and metadata')
         alignment = registration['world_to_map']
-        prior = [a+b for a,b in zip(compose(alignment,spawn),args.offset)]
+        nominal_map_pose = compose_pose(registration['nominal_world_to_map'],spawn)
+        prior = [a+b for a,b in zip(nominal_map_pose,args.offset)]
         report.update(world=world,odometry=mode,spawn=spawn,prior=prior,world_to_map=alignment,
-                      map_metadata=meta, mask_half_angle_deg=rospy.get_param('/phase5/mask_half_angle_deg'),
+                      nominal_world_to_map=registration['nominal_world_to_map'],
+                      map_metadata=meta, transform_tolerance_s=rospy.get_param('/amcl/transform_tolerance'),
+                      mask_half_angle_deg=rospy.get_param('/phase5/mask_half_angle_deg'),
                       changed_obstacles=rospy.get_param('/phase5/changed_obstacles'))
         with gzip.open(str(args.output/'capture.jsonl.gz'),'wt',compresslevel=3) as log:
             capture = LocalizationCapture(log)

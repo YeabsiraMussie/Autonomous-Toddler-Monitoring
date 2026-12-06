@@ -12,6 +12,12 @@ def local_xy(x, y, heading):
     return c*x+s*y, -s*x+c*y
 
 
+def compose_pose(parent, child):
+    """Apply a planar parent transform to a position and heading in that frame."""
+    x, y = local_xy(child[0], child[1], -parent[2])
+    return [parent[0]+x, parent[1]+y, parent[2]+child[2]]
+
+
 def interpolate_pose(ticks, values, stamp, max_gap=.20):
     index = bisect_left(ticks, stamp)
     if index < len(ticks) and ticks[index] == stamp:

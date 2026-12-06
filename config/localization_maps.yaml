@@ -1,5 +1,9 @@
 realistic:
   map: evidence/phase-4/realistic-raw-1/final.yaml
+  nominal_world_to_map:
+  - 1.0
+  - -0.15
+  - -1.5707963
   pgm_sha256: c7d6cf21b13b9239d383479223380662b43db8a706869323adc98ca41e19d3e3
   phase4_scan_stamp: 0.21
   world_to_map:
@@ -9,6 +13,10 @@ realistic:
   yaml_sha256: 872e6bbcd5deee00bdd219f0cca7788a527650dab88b2d514670cb3a38d5f61a
 simple:
   map: evidence/phase-4/simple-raw-2/final.yaml
+  nominal_world_to_map:
+  - 0.0
+  - 0.0
+  - 0.0
   pgm_sha256: 63db3f6b7a45eefd46a517545eee79370aba6d76d7504cb2fbc0ebdc9d30b36e
   phase4_scan_stamp: 0.31
   world_to_map:

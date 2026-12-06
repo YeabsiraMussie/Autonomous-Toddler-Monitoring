@@ -21,3 +21,5 @@ simple-reseed,simple,raw,false,0,0,0,.85,.45,1.4,.12,.12,.18,0,false,0,false,tru
 realistic-reseed,realistic,raw,false,-.15,-1,1.5707963,.85,.45,1.4,.12,.12,.18,0,false,0,false,true
 simple-motion-repeat,simple,raw,false,0,0,0,.05,-.05,.10,.25,.25,.35,4,false
 realistic-motion-repeat,realistic,raw,false,-.15,-1,1.5707963,.05,-.05,.10,.25,.25,.35,4,false
+simple-nominal-seed,simple,raw,false,0,0,0,-.10,.06,-.22,.25,.25,.35,0,false
+realistic-nominal-seed,realistic,raw,false,-.15,-1,1.5707963,-.10,.06,-.22,.25,.25,.35,0,false
