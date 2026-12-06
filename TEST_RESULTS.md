@@ -1,5 +1,89 @@
 # Test results
 
+## Resumed Phase 3 acceptance evaluation
+
+The realistic-playroom integration, monitor and candidate were exercised
+in Ubuntu 18.04.6, Melodic and Gazebo 9. VMware Tools periodic time sync
+was disabled and systemd-timesyncd was active. Catkin built successfully,
+the monitor's independent replay verifier passed, and a 721-ray scan
+resolved its TF at the scan timestamp. The raw odometry publisher and
+production odom TF authority were retained.
+
+### Controlled physical baseline
+
+The realistic entrance baseline comprises **26 attempts** for **25
+usable independent starts**, including the successful lateral retry.
+Each profile has five usable starts across different initial headings,
+request durations and cancel phases. One rotate client returned timeout
+during shutdown after writing its complete measurement. It remains in
+the client manifest. The principal direction results are medians.
+
+| Profile | Net forward / side (mm) | Peak directional cross-track (mm) | Response (sim s) | Physical stop (sim s / mm) | Supervisor standing confirmation (sim s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Forward | 50.7 / 11.0 | 14.4 | 0.23 | 1.48 / 32.7 | 1.93 |
+| Backward | −40.7 / 5.6 | 13.1 | 0.56 | 1.59 / 42.5 | 2.08 |
+| Lateral | −0.3 / 48.9 | 6.0 | 0.26 | 1.59 / 37.0 | 2.08 |
+| Rotate | 9.4 / 6.6 | — | 0.40 | 1.58 / 34.6 | 2.02 |
+| Combined | 29.3 / 36.2 | 11.8 | 0.60 | 1.46 / 33.4 | 1.97 |
+
+All 25 usable baseline starts reached body and leg stationarity.
+Only **5 of 25** met both proposed explicit stopping limits of
+1.3 sim s and 30 mm. The worst observation was 2.65 sim s and 103.4 mm
+in a combined run. Forward median cross-track exceeded 10 mm.
+The 1.4 s forward baseline advanced 50.7 mm with 29.2 mm peak cross-track,
+so the forward progress target and the trajectory target show different
+outcomes. This duration has one realistic baseline run on the resumed
+matrix, plus the independent personal observations recorded separately.
+
+The 30 mm single-factor comparison raised forward progress from 53.7
+to 65.7 mm at 2.0 s, while increasing its stopping distance from 30.0
+to 37.0 mm. At 1.4 s, it reduced cross-track excursion from 29.2 to
+19.1 mm, but the stop still exceeded target at 2.24 sim s and 50.2 mm.
+The default 40 mm lift is retained.
+
+### Held-out estimator and longer closure
+
+The candidate's yaw errors improved in rotation and combined motion.
+Translation exceeded 20 mm on forward, backward, one lateral run and
+rotation. One backward attempt did not complete. Six usable candidate
+starts are reported, including both lateral starts. Candidate CPU
+medians were 1.92–2.29 ms per update on those held-out profiles.
+
+The first out-and-back attempt requested return authorization before the
+post-cancel status arrived. The supervisor rejected it in draining.
+The corrected runner required the new standing confirmation before
+starting the return. On retry, two separately authorized 2 s commands
+produced a cumulative body path of 227.2 mm and a physical closure
+of 16.5 mm and 0.0022 rad. Raw and candidate planar endpoint errors
+were 16.5 and 13.0 mm. Integrated planar trajectory error was
+0.121 m·s raw, 0.188 m·s with offline gains and 0.164 m·s for the
+candidate. Peak planar errors were 24.1, 36.9 and 29.0 mm respectively.
+The candidate improved the endpoint in this run but accumulated more
+trajectory error than raw. This is one longer test, and its final physical
+stop was 1.33 sim s and 30.5 mm.
+
+### Acceptance
+
+| Gate | Finding |
+| --- | --- |
+| Build, integration and TF | Met in the exercised headless runtime. Phase 2R tools share the existing supervisor and production TF path. |
+| Command and latch containment | Met in the exercised cases. Competing sources, stale and future stamps, and latched commands were rejected. |
+| Physical stop envelope | Unmet. Five of 25 realistic baseline runs met both limits. Several lower-lift fault regressions also missed time or distance limits. |
+| Feedback and controller recovery | Unmet. Clock rollback lost fresh joint feedback. A restarted position controller failed to restore a verified standing hold. Reauthorization remained blocked in both. |
+| Physical tracking | Unmet. Cross-track targets were missed and the 30 mm intervention did not reliably improve the matched outcomes within the stop limits. |
+| Independent operational odometry | Unmet. The candidate failed the planar endpoint target in several held-out profiles and increased accumulated trajectory error on the longer test. Production remains on raw odometry. |
+
+The [resumed evidence index](evidence/phase-3-resumed/README.md) links the
+85 trial records, including preflight failures, incomplete trials and
+retests. There are 49 completed records with applied gait across the various
+experiments. Separate CSV tables give individual samples and distribution
+statistics. The invalid and interrupted runs remain in the raw evidence.
+
+**Keep Phase 3 open.** Improve verified stopping and qualify recovery
+under the target load. Investigate contact and support estimation before
+repeating independent odometry qualification. SLAM qualification remains
+premature.
+
 ## Phase 3 motion safety and odometry qualification
 
 Phase 3 used the Ubuntu 18.04.6, ROS Melodic and Gazebo 9 runtime,

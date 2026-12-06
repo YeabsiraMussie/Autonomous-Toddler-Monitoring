@@ -266,3 +266,46 @@ needs write access to its per-port directory under `~/.gazebo`, even with
 `GAZEBO_LOG_PATH` set. Use a regular VM terminal or approve the simulation
 launch when the workspace sandbox denies that directory. See the measured
 results and evidence in [TEST_RESULTS.md](TEST_RESULTS.md).
+
+## Phase 3 supervised qualification demos
+
+Build from the VM workspace in Zsh with ROS Melodic and Gazebo 9.
+
+```zsh
+cd ~/jethexa_vm
+source /opt/ros/melodic/setup.zsh
+catkin build toddler_sim --no-deps
+cd src/toddler_sim
+export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
+source scripts/session.zsh
+python3 scripts/check_ports.py
+roslaunch toddler_sim realistic_playroom.launch gui:=true rviz:=true stance_candidate:=true
+```
+
+Use the same isolated ports in another Zsh terminal. Wait for an idle
+supervisor with a clear latch, then run a bounded forward demo.
+
+```zsh
+cd ~/jethexa_vm/src/toddler_sim
+export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
+source scripts/session.zsh
+rostopic echo -n 1 /motion/status
+rosrun toddler_sim monitor_experiment.py forward --duration 1.4 --output ~/jethexa_experiments
+```
+
+The monitor's historical charts compare raw odometry with Gazebo. To
+record the candidate, contact and joint channels in the qualification
+format, start a fresh launch and use the automated runner. The demo
+starts from the realistic playroom's default entrance.
+
+```zsh
+mkdir -p evidence/runtime
+scripts/qualify_suite.zsh evidence/runtime/demo-candidate trial forward-1 forward 1.4 realistic_playroom stance_candidate:=true contact_capture:=true
+scripts/evaluate_qualification.py evidence/runtime/demo-analysis evidence/runtime/demo-candidate
+```
+
+Run the automated command after shutting down the interactive launch on
+those ports. The optional candidate has no TF publisher and appears on
+`/odom/stance_candidate`. Preserve the default 40 mm gait lift for normal
+demos. See the [resumed Phase 3 evidence](evidence/phase-3-resumed/README.md)
+for the controlled comparison and fault results.

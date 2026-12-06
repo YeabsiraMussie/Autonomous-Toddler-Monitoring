@@ -1,0 +1,8 @@
+forward-1 forward 0.7 playroom spawn_yaw:=0
+backward-1 backward 0.7 playroom spawn_yaw:=0
+lateral-1 lateral 0.7 playroom spawn_yaw:=0
+rotate-1 rotate 0.7 playroom spawn_yaw:=0
+combined-1 combined 0.7 playroom spawn_yaw:=0
+forward-2 forward 1.1 playroom spawn_yaw:=0.5
+backward-2 backward 1.1 playroom spawn_yaw:=0.5
+lateral-2 lateral 1.1 playroom spawn_yaw:=0.5

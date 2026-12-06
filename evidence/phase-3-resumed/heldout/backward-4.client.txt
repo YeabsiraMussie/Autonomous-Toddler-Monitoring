@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 453, in <module>
+    # rospy chooses its clock at init_node. Gazebo launch may still be setting parameters.
+  File "scripts/qualify_motion.py", line 438, in main
+    parser.add_argument('--instrument', action='store_true')
+  File "scripts/qualify_motion.py", line 276, in trial
+    and pub.get_num_connections() >= 2, 18, 'standing and feedback')
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for standing and feedback

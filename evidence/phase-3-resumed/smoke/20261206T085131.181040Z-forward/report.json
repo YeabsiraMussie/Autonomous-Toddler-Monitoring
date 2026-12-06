@@ -1,0 +1,164 @@
+{
+  "configuration": {
+    "command": {
+      "vx_m_s": 0.04,
+      "vy_m_s": 0.0,
+      "wz_rad_s": 0.0
+    },
+    "command_topic": "/motion/manual/cmd_vel",
+    "duration_sim_s": 0.7,
+    "models": [
+      "realistic_playroom",
+      "jethexa"
+    ],
+    "motion": "forward",
+    "node": "/monitor_experiment_28_1796547090962",
+    "plot_interpreter": "/usr/bin/python2",
+    "recorded_utc": "2026-12-06T08:51:37.397456+00:00",
+    "ros_master": "http://127.0.0.1:15425",
+    "thresholds": {
+      "command_timeout": 0.5,
+      "feedback_timeout_wall": 0.75,
+      "max_angular": 0.18,
+      "max_linear": 0.04
+    },
+    "topics": {
+      "ground_truth": "/simulation/ground_truth/odom",
+      "joints": "/jethexa/joint_states",
+      "raw_odometry": "/odom/raw",
+      "status": "/motion/status"
+    }
+  },
+  "events": {
+    "authorization_requested": {
+      "event": "authorization_requested",
+      "sim_s": 15.16,
+      "wall_s": 62059.585331892
+    },
+    "authorization_response": {
+      "event": "authorization_response",
+      "message": "manual",
+      "sim_s": 15.17,
+      "success": true,
+      "wall_s": 62059.614538454
+    },
+    "cancellation_request": {
+      "event": "cancellation_request",
+      "sim_s": 15.88,
+      "wall_s": 62060.722577144
+    },
+    "cancellation_response": {
+      "event": "cancellation_response",
+      "message": "Cancellation requested",
+      "sim_s": 15.89,
+      "success": true,
+      "wall_s": 62060.731051503
+    },
+    "command_start": {
+      "event": "command_start",
+      "sim_s": 15.17,
+      "wall_s": 62059.614673456
+    },
+    "observation_end": {
+      "event": "observation_end",
+      "sim_s": 19.6,
+      "wall_s": 62065.385926505
+    },
+    "physical_movement_start": {
+      "angular_speed_rad_s": 0.10973072096320946,
+      "child_frame": "jethexa_gazebo_model",
+      "event": "physical_movement_start",
+      "frame": "gazebo_world",
+      "pitch_rad": 0.003670999406758379,
+      "roll_rad": 0.0053330163556953875,
+      "sim_s": 15.41,
+      "stamp_sim_s": 15.41,
+      "vx_m_s": -0.017262173951770068,
+      "vy_m_s": 0.0060819827526249455,
+      "wall_s": 62059.953280024,
+      "wz_rad_s": 0.10404847473806947,
+      "x_m": -0.14613341723971632,
+      "y_m": -1.0004178057567812,
+      "yaw_rad": 1.5918909004760446,
+      "z_m": -0.08808612342911462
+    },
+    "physical_stationarity": {
+      "event": "physical_stationarity",
+      "sim_s": 17.45,
+      "wall_s": 62062.833303403
+    },
+    "supervisor_stop_confirmed": {
+      "event": "supervisor_stop_confirmed",
+      "sim_s": 17.88,
+      "wall_s": 62063.308615057
+    }
+  },
+  "failure": null,
+  "faults": [],
+  "overhead": {
+    "child_peak_rss_kib": 110960,
+    "plot_cpu_s": 6.188345,
+    "plot_wall_s": 8.977253987002769,
+    "recording_cpu_pct_one_core": 10.90771905571994,
+    "recording_peak_rss_kib": 65392,
+    "recording_process_cpu_s": 0.6523983069999999,
+    "recording_wall_s": 5.981069953006227
+  },
+  "results": {
+    "confirmed": true,
+    "final_joint_speed_rad_s": 0.08900181903775214,
+    "final_joint_target_error_rad": 0.0050709146263256955,
+    "final_position_error_m": 0.005948613790960432,
+    "final_yaw_error_rad": -0.008213352871575319,
+    "final_z_roll_pitch": [
+      -0.08684683030239049,
+      0.005998063153810259,
+      0.007182844452297926
+    ],
+    "ground_window_complete": true,
+    "joint_peak_speed_during_stop_rad_s": {
+      "coxa_joint_LF": 0.41026638089827355,
+      "coxa_joint_LM": 0.92445770914873,
+      "coxa_joint_LR": 0.4081939012811534,
+      "coxa_joint_RF": 0.45762597798758675,
+      "coxa_joint_RM": 0.8945497273223901,
+      "coxa_joint_RR": 0.4537794003533319,
+      "femur_joint_LF": 0.6384529386590528,
+      "femur_joint_LM": 0.5361902576936834,
+      "femur_joint_LR": 0.6994150842513067,
+      "femur_joint_RF": 0.5802061452071039,
+      "femur_joint_RM": 0.5819488519814182,
+      "femur_joint_RR": 0.6486378335490333,
+      "tibia_joint_LF": 1.460264435933004,
+      "tibia_joint_LM": 1.3316307883693201,
+      "tibia_joint_LR": 0.9925334275764273,
+      "tibia_joint_RF": 1.5279443573712577,
+      "tibia_joint_RM": 1.3568909020044833,
+      "tibia_joint_RR": 1.1361885613335427
+    },
+    "mean_absolute_yaw_rad_s": 0.11706896938213047,
+    "mean_planar_m_s": 0.022504338445376054,
+    "observed_path_m": 0.04170966151211814,
+    "odometry_matched_samples": 426,
+    "peak_absolute_yaw_error_rad": 0.07177670059815999,
+    "peak_absolute_yaw_rad_s": 0.2668428204549105,
+    "peak_planar_m_s": 0.05673242008064155,
+    "peak_position_error_m": 0.013201092709397117,
+    "residual_leg_excursion_rad": 0.32334968950481624,
+    "residual_yaw_rad": 0.1053251397406505,
+    "response_sim_s": 0.2400000000000002,
+    "response_wall_s": 0.3386065679951571,
+    "speed_sample_span_sim_s": 0.6900000000000013,
+    "stable": true,
+    "standing_confirmed": true,
+    "stop_joint_window_complete": true,
+    "stop_path_m": 0.034479061654128534,
+    "stop_request_latency_sim_s": 0.009999999999999787,
+    "stop_request_latency_wall_s": 0.007006070998613723,
+    "stop_sim_s": 1.5699999999999985,
+    "stop_wall_s": 2.1107262590012397,
+    "supervisor_stop_confirmed": true,
+    "total_distance_m": 0.05895414366865721
+  },
+  "verdict": "PASS"
+}

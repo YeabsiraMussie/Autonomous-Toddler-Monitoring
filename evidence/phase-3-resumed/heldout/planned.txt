@@ -1,0 +1,3 @@
+forward-4 forward 1.65 realistic_playroom spawn_yaw:=2.5700000000000003 stance_candidate:=true gait_height_mm:=40
+backward-4 backward 1.65 realistic_playroom spawn_yaw:=2.5700000000000003 stance_candidate:=true gait_height_mm:=40
+lateral-4 lateral 1.65 realistic_playroom spawn_yaw:=2.5700000000000003 stance_candidate:=true gait_height_mm:=40

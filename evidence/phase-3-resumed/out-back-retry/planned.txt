@@ -1,0 +1,1 @@
+out_back-1 out_back 2.0 realistic_playroom stance_candidate:=true

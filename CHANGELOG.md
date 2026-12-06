@@ -55,3 +55,10 @@
   for changing joint targets and pre-command drift.
 - Recorded Gazebo motion, stopping, odometry, LiDAR and TF measurements from
   fresh baseline and furnished playroom launches.
+
+## Resumed Phase 3
+
+- Integrated Phase 2R supervisor diagnostics and realistic-playroom tools on the Phase 3 integration branch.
+- Added instrumented gait, contact, joint tracking and fault qualification captures.
+- Added an opt-in stance-leg and gyro odometry candidate with its own output and quality topics.
+- Added comparative CSV and SVG exports, preserving the recorded Phase 2R and original Phase 3 results.

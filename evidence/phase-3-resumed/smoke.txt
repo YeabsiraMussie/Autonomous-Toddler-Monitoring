@@ -1,0 +1,7 @@
+Recording /home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-3-resumed/smoke/20261206T085131.181040Z-forward
+PASS | /home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-3-resumed/smoke/20261206T085131.181040Z-forward
+Distance (m)  0.0590
+Response (sim s)  0.2400
+Stop (sim s)  1.5700
+Stop distance (m)  0.0345
+Peak odometry position error (m)  0.0132

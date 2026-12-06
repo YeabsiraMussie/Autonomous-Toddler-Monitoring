@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 438, in main
+    parser.add_argument('--instrument', action='store_true')
+  File "scripts/qualify_motion.py", line 355, in trial
+    wait_for(lambda: capture.statuses[-1]['values']['phase'] == 'idle'
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for stop observation
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 453, in <module>
+    # rospy chooses its clock at init_node. Gazebo launch may still be setting parameters.
+  File "scripts/qualify_motion.py", line 445, in main
+    or os.environ.get('ROS_IP') != '127.0.0.1'):
+  File "scripts/qualify_motion.py", line 183, in call
+    result = rospy.ServiceProxy('/motion/' + name, Trigger)()
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 442, in __call__
+    return self.call(*args, **kwds)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 525, in call
+    raise ServiceException("service [%s] returned no response"%self.resolved_name)
+rospy.service.ServiceException: service [/motion/cancel] returned no response

@@ -1,0 +1,1 @@
+20261206T085131.181040Z-forward: pose path, onset, speed, stop/hold, joint maxima, odometry errors, PNGs and CPU verified

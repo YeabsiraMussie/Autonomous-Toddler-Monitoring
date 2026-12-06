@@ -1,0 +1,26 @@
+/gazebo
+/jethexa/controller_spawner
+/rosout
+ERROR: Unknown topic /tf
+WARNING: no messages received and simulated time is active.
+Is /clock being published?
+Failure at 1796547712.753415623
+Exception thrown:"odom" passed to lookupTransform argument target_frame does not exist. 
+The current list of frames is:
+
+Failure at 1796547712.753949936
+Exception thrown:"odom" passed to lookupTransform argument target_frame does not exist. 
+The current list of frames is:
+
+Failure at 1796547713.732966586
+Exception thrown:"odom" passed to lookupTransform argument target_frame does not exist. 
+The current list of frames is:
+
+Failure at 1796547714.734203560
+Exception thrown:"odom" passed to lookupTransform argument target_frame does not exist. 
+The current list of frames is:
+
+Failure at 1796547715.733435025
+Exception thrown:"odom" passed to lookupTransform argument target_frame does not exist. 
+The current list of frames is:
+

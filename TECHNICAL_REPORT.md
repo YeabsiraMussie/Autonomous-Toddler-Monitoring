@@ -198,3 +198,20 @@ simulation ports, so the trials used ROS port 15425 and Gazebo port 15426.
 Gazebo 9 attempted to create `~/.gazebo/server-15426` and received
 `Read-only file system` from the workspace sandbox. The scoped simulation
 batch ran with approved access to the per-port directory.
+
+## Resumed Phase 3 qualification
+
+The `phase-3-integration` branch integrates Phase 2R supervisor diagnostics,
+room and monitoring assets, with the existing supervisor, gait and configuration
+as the shared execution path. The diagnostics preserve the 0.750 s feedback
+freshness and 0.500 s watchdog. Historical captures and the historical
+reporting definitions are retained. The new evaluation exports separate
+trajectory, leg target, measured joint, contact and gyro streams.
+
+The optional stance estimator uses URDF forward kinematics on actual Gazebo
+joint positions and an independent simulated gyro. It performs no tracking
+control. It publishes a separate estimate and quality stream without TF.
+The [measurement compatibility and design assessment](evidence/phase-3-resumed/HARDWARE_AND_ESTIMATOR.md)
+distinguishes the physical sensor capabilities from simulation instrumentation.
+The [locomotion report](evidence/phase-3-resumed/LOCOMOTION.md) describes measured
+contact and the controlled lift intervention.

@@ -1,0 +1,8 @@
+forward-01 0
+disconnect-01 0
+stale_limits-01 0
+conflict-01 0
+estop-01 0
+pause-01 0
+clock_reset-01 0
+controller_fault-01 0

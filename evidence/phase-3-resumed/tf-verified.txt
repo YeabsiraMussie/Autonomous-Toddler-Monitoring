@@ -1,0 +1,18 @@
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+Unable to register with master node [http://127.0.0.1:15455]: master may not be running yet. Will keep trying.
+{
+  "tf_parent": "odom", 
+  "rays": 721, 
+  "raw_odom_publishers": [
+    "/jethexa_controller"
+  ], 
+  "stamp": 0.11, 
+  "scan_frame": "lidar_visual_link", 
+  "scan_publishers": [
+    "/gazebo"
+  ], 
+  "tf_publishers": [
+    "/robot_state_publisher", 
+    "/jethexa_controller/jethexa_tf"
+  ]
+}

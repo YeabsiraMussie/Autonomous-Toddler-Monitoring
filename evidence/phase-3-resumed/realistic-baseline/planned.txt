@@ -1,0 +1,3 @@
+forward-1 forward 0.7 realistic_playroom spawn_x:=0 spawn_y:=0 spawn_yaw:=0
+backward-1 backward 0.7 realistic_playroom spawn_x:=0 spawn_y:=0 spawn_yaw:=0
+lateral-1 lateral 0.7 realistic_playroom spawn_x:=0 spawn_y:=0 spawn_yaw:=0

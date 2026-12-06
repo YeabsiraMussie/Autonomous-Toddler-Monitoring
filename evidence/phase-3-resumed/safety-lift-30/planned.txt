@@ -1,0 +1,8 @@
+forward-01 forward 0.7 realistic_playroom gait_height_mm:=30
+disconnect-01 disconnect 0.7 realistic_playroom gait_height_mm:=30
+stale_limits-01 stale_limits 0.7 realistic_playroom gait_height_mm:=30
+conflict-01 conflict 0.7 realistic_playroom gait_height_mm:=30
+estop-01 estop 0.7 realistic_playroom gait_height_mm:=30
+pause-01 pause 0.7 realistic_playroom gait_height_mm:=30
+clock_reset-01 clock_reset 0.7 realistic_playroom gait_height_mm:=30
+controller_fault-01 controller_fault 0.7 realistic_playroom gait_height_mm:=30

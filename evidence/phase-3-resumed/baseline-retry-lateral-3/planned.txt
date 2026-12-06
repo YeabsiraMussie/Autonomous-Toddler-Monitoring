@@ -1,0 +1,1 @@
+lateral-3 lateral 1.4 realistic_playroom spawn_yaw:=1.0700000000000001 stance_candidate:=false gait_height_mm:=40

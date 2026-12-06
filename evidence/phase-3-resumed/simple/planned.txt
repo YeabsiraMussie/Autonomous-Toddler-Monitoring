@@ -1,0 +1,1 @@
+forward-1 forward 0.7 playroom spawn_yaw:=0

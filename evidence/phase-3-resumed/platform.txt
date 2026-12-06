@@ -1,0 +1,11 @@
+Disabled
+active
+Ubuntu 18.04.6 LTS
+melodic
+  backup/shutdown-evidence                       2f2d1a5 Archive Phase 2R supplemental evidence and shutdown checkpoint
+  master                                         e114388 Record Phase 3 stopping trials and held-out odometry results
+  phase-2r-realistic-playroom                    d8106ec Add supervised experiment monitoring and recorded playroom trials
+* phase-3-integration                            1425805 Summarize trajectory variability and probe both stale and future stamps
+  remotes/graduation/backup/shutdown-evidence    2f2d1a5 Archive Phase 2R supplemental evidence and shutdown checkpoint
+  remotes/graduation/master                      e114388 Record Phase 3 stopping trials and held-out odometry results
+  remotes/graduation/phase-2r-realistic-playroom d8106ec Add supervised experiment monitoring and recorded playroom trials
