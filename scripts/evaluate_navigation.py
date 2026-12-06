@@ -75,7 +75,9 @@ def raster_audit(points, source):
 def run(folder, package):
     file=folder/'report.json'
     report=json.loads(file.read_text()) if file.is_file() else dict(complete=False,error='No final runtime report')
-    stats=dict(runtime=report)
+    scans=csv_rows(folder/'scan_timing.csv')
+    stats=dict(runtime=report,forwarded_scan_count=len(scans),
+               max_nan_rays=max((int(r['nan']) for r in scans),default=0))
     rows=csv_rows(folder/'global.csv')
     goals=csv_rows(folder/'goals.csv')
     paths={}

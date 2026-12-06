@@ -356,3 +356,10 @@ The simulation-only `localization.launch` starts AMCL against the saved
 Phase 4 maps, with raw odometry as its default. See the
 [personal AMCL walkthrough](PHASE5_DEMO.md) and
 [Phase 5 evidence](evidence/phase-5/RESULTS.md).
+
+### Phase 6 navigation
+
+`navigation.launch` provides isolated NavFn and DWA diagnostics with
+the Phase 5 maps and AMCL. The stationary and idealized reference demos
+are described in the [Phase 6 walkthrough](PHASE6_DEMO.md). See the
+[qualification evidence](evidence/phase-6/RESULTS.md).

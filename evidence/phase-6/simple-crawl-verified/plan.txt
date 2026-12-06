@@ -1,0 +1,1 @@
+simple-crawl-verified,simple,false,true,true,0,live,true

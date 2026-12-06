@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "world": "simple",
+  "mode": "virtual",
+  "crawl": true,
+  "controller_hz": 4.0,
+  "rollout_s": 4.0,
+  "body_excursion_m": null,
+  "wall_s": 92.75214346300345,
+  "sim_s": 92.75707483291626,
+  "rtf": 1.0000534602160738,
+  "cpu_pct": 15.30961923878776,
+  "rss": "VmRSS:\t   31520 kB"
+}

@@ -284,10 +284,14 @@ class Trial:
                 intervene()
             if terminal:
                 deadline=time.monotonic()+max(20,duration*3)
+                captured=False
                 while rospy.get_time()-begin<duration and time.monotonic()<deadline:
                     self.check()
                     if self.client.get_state() in (GoalStatus.SUCCEEDED,GoalStatus.ABORTED,GoalStatus.REJECTED):
                         break
+                    if name=='virtual-forward' and not captured and rospy.get_time()-begin>=1.5:
+                        self.screenshot()
+                        captured=True
                     time.sleep(.05)
             else:
                 self.observe(duration)

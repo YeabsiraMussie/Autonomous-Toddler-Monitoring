@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "world": "realistic",
+  "mode": "stationary_jethexa",
+  "body_excursion_m": 0.0010922812029438825,
+  "wall_s": 58.85857348899299,
+  "sim_s": 37.900000000000006,
+  "rtf": 0.6439163872547404,
+  "cpu_pct": 10.27887636646749,
+  "rss": "VmRSS:\t   32268 kB"
+}

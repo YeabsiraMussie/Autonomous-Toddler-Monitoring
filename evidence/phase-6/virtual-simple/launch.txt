@@ -1,0 +1,357 @@
+... logging to /tmp/p6virtual/log/f5990332-f1ce-11f1-b9c8-000c2990786b/roslaunch-ubuntu-1626.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/navigation_reference.launch
+[1mstarted roslaunch server http://127.0.0.1:39367/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /move_base/DWAPlannerROS/acc_lim_theta: 0.28
+ * /move_base/DWAPlannerROS/acc_lim_trans: 0.045
+ * /move_base/DWAPlannerROS/acc_lim_x: 0.045
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.035
+ * /move_base/DWAPlannerROS/angular_sim_granularity: 0.04
+ * /move_base/DWAPlannerROS/forward_point_distance: 0.16
+ * /move_base/DWAPlannerROS/goal_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 0.12
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.025
+ * /move_base/DWAPlannerROS/max_vel_x: 0.025
+ * /move_base/DWAPlannerROS/max_vel_y: 0.015
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.09
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.005
+ * /move_base/DWAPlannerROS/min_vel_x: 0.0
+ * /move_base/DWAPlannerROS/min_vel_y: -0.015
+ * /move_base/DWAPlannerROS/occdist_scale: 0.1
+ * /move_base/DWAPlannerROS/odom_topic: /phase6/reference...
+ * /move_base/DWAPlannerROS/path_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/publish_cost_grid_pc: False
+ * /move_base/DWAPlannerROS/publish_traj_pc: True
+ * /move_base/DWAPlannerROS/sim_granularity: 0.01
+ * /move_base/DWAPlannerROS/sim_time: 4.0
+ * /move_base/DWAPlannerROS/stop_time_buffer: 0.6
+ * /move_base/DWAPlannerROS/twirling_scale: 0.35
+ * /move_base/DWAPlannerROS/vth_samples: 11
+ * /move_base/DWAPlannerROS/vx_samples: 5
+ * /move_base/DWAPlannerROS/vy_samples: 5
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.07
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.12
+ * /move_base/NavfnROS/allow_unknown: False
+ * /move_base/NavfnROS/default_tolerance: 0.0
+ * /move_base/base_global_planner: navfn/NavfnROS
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/clearing_rotation_allowed: False
+ * /move_base/controller_frequency: 4.0
+ * /move_base/controller_patience: 2.0
+ * /move_base/global_costmap/always_send_full_costmap: True
+ * /move_base/global_costmap/footprint: [[0.28, 0], [0.24...
+ * /move_base/global_costmap/footprint_padding: 0.01
+ * /move_base/global_costmap/global_frame: map
+ * /move_base/global_costmap/inflation/cost_scaling_factor: 5.0
+ * /move_base/global_costmap/inflation/inflation_radius: 0.48
+ * /move_base/global_costmap/lidar/observation_sources: scan
+ * /move_base/global_costmap/lidar/scan/clearing: True
+ * /move_base/global_costmap/lidar/scan/data_type: LaserScan
+ * /move_base/global_costmap/lidar/scan/expected_update_rate: 0.45
+ * /move_base/global_costmap/lidar/scan/inf_is_valid: True
+ * /move_base/global_costmap/lidar/scan/marking: True
+ * /move_base/global_costmap/lidar/scan/max_obstacle_height: 1.0
+ * /move_base/global_costmap/lidar/scan/min_obstacle_height: -0.15
+ * /move_base/global_costmap/lidar/scan/observation_persistence: 0.0
+ * /move_base/global_costmap/lidar/scan/obstacle_range: 5.0
+ * /move_base/global_costmap/lidar/scan/raytrace_range: 6.0
+ * /move_base/global_costmap/lidar/scan/topic: /phase6/obstacle_...
+ * /move_base/global_costmap/lidar/track_unknown_space: True
+ * /move_base/global_costmap/plugins: [{'type': 'costma...
+ * /move_base/global_costmap/publish_frequency: 4.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: False
+ * /move_base/global_costmap/static/map_topic: /phase6/planning_map
+ * /move_base/global_costmap/static/track_unknown_space: True
+ * /move_base/global_costmap/track_unknown_space: True
+ * /move_base/global_costmap/transform_tolerance: 0.35
+ * /move_base/global_costmap/update_frequency: 4.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[0.28, 0], [0.24...
+ * /move_base/local_costmap/footprint_padding: 0.01
+ * /move_baseQStandardPaths: could not set correct permissions on runtime directory /run/user/1000: Read-only file system
+QStandardPaths: could not set correct permissions on runtime directory /run/user/1000: Read-only file system
+[ WARN] [1796600666.982980149]: The /phase6/obstacle_scan observation buffer has not been updated for 0.93 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600667.075499269]: The /phase6/obstacle_scan observation buffer has not been updated for 0.51 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600667.199950249]: The /phase6/obstacle_scan observation buffer has not been updated for 0.64 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600667.416673903]: The goal sent to the navfn planner is off the global costmap. Planning will always fail to this goal.
+QObject::connect: Cannot queue arguments of type 'QVector<int>'
+(Make sure 'QVector<int>' is registered using qRegisterMetaType().)
+QObject::connect: Cannot queue arguments of type 'QVector<int>'
+(Make sure 'QVector<int>' is registered using qRegisterMetaType().)
+[ INFO] [1796600665.515281914]: global_costmap: Using plugin "static"
+[ INFO] [1796600665.571065080]: Requesting the map...
+[ INFO] [1796600665.890619314]: Resizing costmap to 224 X 192 at 0.050000 m/pix
+[ INFO] [1796600665.990377920]: Received a 224 X 192 map at 0.050000 m/pix
+[ INFO] [1796600665.999606682]: global_costmap: Using plugin "lidar"
+[ INFO] [1796600666.014706921]:     Subscribed to Topics: scan
+[ INFO] [1796600666.108820947]: global_costmap: Using plugin "inflation"
+[ INFO] [1796600666.331563357]: local_costmap: Using plugin "static"
+[ INFO] [1796600666.357061008]: Requesting the map...
+[ INFO] [1796600666.359591104]: Resizing static layer to 224 X 192 at 0.050000 m/pix
+[ INFO] [1796600666.459414296]: Received a 224 X 192 map at 0.050000 m/pix
+[ INFO] [1796600666.498348653]: local_costmap: Using plugin "lidar"
+[ INFO] [1796600666.530964056]:     Subscribed to Topics: scan
+[ INFO] [1796600666.614265683]: local_costmap: Using plugin "inflation"
+[ INFO] [1796600666.731326998]: Created local_planner dwa_local_planner/DWAPlannerROS
+[ INFO] [1796600666.737836580]: Sim period is set to 0.25
+[ INFO] [1796600667.202676186]: odom received!
+[ INFO] [1796600667.991799792]: Got new plan
+[ INFO] [1796600668.491942067]: Got new plan
+[ INFO] [1796600668.991808727]: Got new plan
+[ INFO] [1796600669.491769679]: Got new plan
+[ INFO] [1796600669.991971167]: Got new plan
+[ INFO] [1796600670.492374535]: Got new plan
+[ INFO] [1796600670.992077061]: Got new plan
+[ INFO] [1796600671.491688092]: Got new plan
+[ INFO] [1796600671.992398061]: Got new plan
+[ INFO] [1796600672.491695728]: Got new plan
+[ INFO] [1796600672.991825488]: Got new plan
+[ INFO] [1796600673.495276033]: Got new plan
+[ INFO] [1796600673.992481339]: Got new plan
+[ INFO] [1796600674.492140531]: Got new plan
+[ INFO] [1796600674.992226754]: Got new plan
+[ INFO] [1796600675.491502558]: Got new plan
+[ INFO] [1796600675.992829379]: Got new plan
+[ INFO] [1796600676.491589441]: Got new plan
+[ INFO] [1796600676.992823823]: Got new plan
+[ INFO] [1796600677.495408137]: Got new plan
+[ INFO] [1796600677.992356562]: Got new plan
+[ INFO] [1796600678.492065542]: Got new plan
+[ INFO] [1796600678.991952264]: Got new plan
+[ INFO] [1796600679.491976331]: Got new plan
+[ INFO] [1796600679.992226844]: Got new plan
+[ INFO] [1796600680.493446061]: Got new plan
+[ INFO] [1796600680.991885445]: Got new plan
+[ INFO] [1796600681.491938503]: Got new plan
+[ INFO] [1796600681.992006032]: Got new plan
+[ INFO] [1796600682.494889740]: Got new plan
+[ INFO] [1796600682.991519149]: Got new plan
+[ INFO] [1796600683.495065405]: Got new plan
+[ INFO] [1796600683.992362770]: Got new plan
+[ INFO] [1796600684.491772317]: Got new plan
+[ INFO] [1796600684.993197130]: Got new plan
+[ INFO] [1796600685.492299654]: Got new plan
+[ INFO] [1796600685.991944414]: Got new plan
+[ INFO] [1796600686.491607467]: Got new plan
+[ INFO] [1796600686.992545133]: Got new plan
+[ INFO] [1796600687.492226916]: Got new plan
+[ INFO] [1796600687.991698431]: Got new plan
+[ INFO] [1796600688.492292597]: Got new plan
+[ INFO] [1796600688.991583340]: Got new plan
+[ INFO] [1796600689.492093272]: Got new plan
+[ INFO] [1796600689.992771162]: Got new plan
+[ INFO] [1796600690.491685708]: Got new plan
+[ INFO] [1796600690.993115130]: Got new plan
+[ INFO] [1796600691.491819178]: Got new plan
+[ INFO] [1796600691.993048475]: Got new plan
+[ INFO] [1796600692.492525148]: Got new plan
+[ INFO] [1796600692.992322627]: Got new plan
+[ INFO] [1796600693.492061114]: Got new plan
+[ INFO] [1796600693.991737838]: Got new plan
+[ INFO] [1796600694.492077212]: Got new plan
+[ INFO] [1796600694.992257032]: Got new plan
+[ INFO] [1796600695.491931554]: Got new plan
+[ INFO] [1796600695.991779800]: Got new plan
+[ INFO] [1796600696.491728445]: Got new plan
+[ INFO] [1796600696.992065950]: Got new plan
+[ INFO] [1796600697.491749661]: Got new plan
+[ INFO] [1796600697.991703228]: Got new plan
+[ INFO] [1796600698.492707546]: Got new plan
+[ INFO] [1796600698.991792965]: Got new plan
+[ INFO] [1796600699.491682603]: Got new plan
+[ INFO] [1796600699.992453107]: Got new plan
+[ INFO] [1[ WARN] [1796600715.013746583]: Map update loop missed its desired rate of 8.0000Hz... the loop actually took 0.1893 seconds
+[ERROR] [1796600739.464772941]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors
+[ WARN] [1796600749.982792043]: Costmap2DROS transform timeout. Current time: 1796600749.9827, global_pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600749.982864928]: Could not get robot pose, cancelling reconfiguration
+[ WARN] [1796600750.638212260]: Transform timeout for global_costmap. Current time: 1796600750.6382, pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600750.639808948]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600750.892639422]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600750.983682484]: Costmap2DROS transform timeout. Current time: 1796600750.9836, global_pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600751.002090461]: Could not get robot pose, cancelling reconfiguration
+[ WARN] [1796600751.138687058]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600751.388849760]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600751.638679249]: Transform timeout for global_costmap. Current time: 1796600751.6386, pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600751.638987866]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600751.888631692]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600751.983848771]: Costmap2DROS transform timeout. Current time: 1796600751.9838, global_pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600752.082854700]: Could not get robot pose, cancelling reconfiguration
+[ WARN] [1796600752.139728407]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600752.389268344]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600752.639293359]: Transform timeout for global_costmap. Current time: 1796600752.6392, pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600752.639454096]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600752.889054918]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600753.004024678]: Costmap2DROS transform timeout. Current time: 1796600753.0038, global_pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600753.083108842]: Could not get robot pose, cancelling reconfiguration
+[ WARN] [1796600753.138647908]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600753.388764575]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600753.638652987]: Unable to get starting pose of robot, unable to create global plan
+[ WARN] [1796600754.075085824]: Costmap2DROS transform timeout. Current time: 1796600754.0748, global_pose stamp: 1796600749.6093, tolerance: 0.3500
+[ WARN] [1796600754.083429130]: Could not get robot pose, cancelling reconfiguration
+796600700.492919202]: Got new plan
+[ INFO] [1796600700.994847965]: Got new plan
+[ INFO] [1796600701.244972246]: Goal reached
+[ INFO] [1796600702.619596275]: Got new plan
+[ INFO] [1796600703.119694746]: Got new plan
+[ INFO] [1796600703.619661043]: Got new plan
+[ INFO] [1796600704.120645550]: Got new plan
+[ INFO] [1796600704.620412267]: Got new plan
+[ INFO] [1796600705.120171264]: Got new plan
+[ INFO] [1796600705.619560337]: Got new plan
+[ INFO] [1796600706.119460839]: Got new plan
+[ INFO] [1796600706.619524463]: Got new plan
+[ INFO] [1796600707.119458224]: Got new plan
+[ INFO] [1796600707.620831059]: Got new plan
+[ INFO] [1796600708.119666079]: Got new plan
+[ INFO] [1796600708.619883863]: Got new plan
+[ INFO] [1796600709.120044225]: Got new plan
+[ INFO] [1796600709.619842558]: Got new plan
+[ INFO] [1796600710.120478581]: Got new plan
+[ INFO] [1796600710.621602654]: Got new plan
+[ INFO] [1796600711.120880855]: Got new plan
+[ INFO] [1796600711.619567783]: Got new plan
+[ INFO] [1796600712.119573554]: Got new plan
+[ INFO] [1796600712.619624016]: Got new plan
+[ INFO] [1796600713.120160359]: Got new plan
+[ INFO] [1796600713.643363156]: Got new plan
+[ INFO] [1796600714.119881214]: Got new plan
+[ INFO] [1796600714.619631595]: Got new plan
+[ INFO] [1796600715.119773157]: Got new plan
+[ INFO] [1796600715.619571943]: Got new plan
+[ INFO] [1796600716.119870522]: Got new plan
+[ INFO] [1796600716.620232760]: Got new plan
+[ INFO] [1796600717.120207598]: Got new plan
+[ INFO] [1796600717.619792515]: Got new plan
+[ INFO] [1796600718.119350993]: Got new plan
+[ INFO] [1796600718.621729631]: Got new plan
+[ INFO] [1796600719.119863925]: Got new plan
+[ INFO] [1796600719.619637768]: Got new plan
+[ INFO] [1796600720.124051424]: Got new plan
+[ INFO] [1796600720.620265428]: Got new plan
+[ INFO] [1796600721.120017708]: Got new plan
+[ INFO] [1796600721.620187969]: Got new plan
+[ INFO] [1796600722.119442308]: Got new plan
+[ INFO] [1796600722.619446457]: Got new plan
+[ INFO] [1796600723.120027105]: Got new plan
+[ INFO] [1796600723.619677544]: Got new plan
+[ INFO] [1796600724.120446885]: Got new plan
+[ INFO] [1796600724.620062440]: Got new plan
+[ INFO] [1796600725.119818742]: Got new plan
+[ INFO] [1796600725.619823036]: Got new plan
+[ INFO] [1796600726.119536350]: Got new plan
+[ INFO] [1796600726.620046192]: Got new plan
+[ INFO] [1796600727.120132699]: Got new plan
+[ INFO] [1796600727.619577225]: Got new plan
+[ INFO] [1796600728.120061058]: Got new plan
+[ INFO] [1796600728.619758158]: Got new plan
+[ INFO] [1796600729.120532028]: Got new plan
+[ INFO] [1796600729.619616898]: Got new plan
+[ INFO] [1796600730.119518271]: Got new plan
+[ INFO] [1796600730.619631822]: Got new plan
+[ INFO] [1796600731.120070846]: Got new plan
+[ INFO] [1796600731.620474513]: Got new plan
+[ INFO] [1796600732.120292207]: Got new plan
+[ INFO] [1796600732.619864034]: Got new plan
+[ INFO] [1796600733.119390692]: Got new plan
+[ INFO] [1796600733.619682369]: Got new plan
+[ INFO] [1796600734.119530741]: Got new plan
+[ INFO] [1796600734.619727435]: Got new plan
+[ INFO] [1796600735.119485603]: Got new plan
+[ INFO] [1796600735.119550229]: Goal reached
+[ INFO] [1796600740.838822042]: Got new plan
+[ INFO] [1796600741.339091750]: Got new plan
+[ INFO] [1796600741.838596474]: Got new plan
+[ INFO] [1796600742.339014701]: Got new plan
+[ INFO] [1796600744.539626832]: Got new plan
+[ INFO] [1796600755.791075982]: Got new plan
+[ INFO] [1796600756.290396895]: Got new plan
+[ INFO] [1796600756.793521895]: Got new plan
+[ INFO] [1796600757.290813105]: Got new plan
+[ INFO] [1796600757.790208688]: Got new plan
+[ INFO] [1796600758.292593884]: Got new plan
+[ INFO] [1796600758.790239168]: Got new plan
+[ INFO] [1796600758.790349953]: Goal reached
+/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 3.0
+ * /move_base/local_costmap/inflation/cost_scaling_factor: 5.0
+ * /move_base/local_costmap/inflation/inflation_radius: 0.48
+ * /move_base/local_costmap/lidar/observation_sources: scan
+ * /move_base/local_costmap/lidar/scan/clearing: True
+ * /move_base/local_costmap/lidar/scan/data_type: LaserScan
+ * /move_base/local_costmap/lidar/scan/expected_update_rate: 0.45
+ * /move_base/local_costmap/lidar/scan/inf_is_valid: True
+ * /move_base/local_costmap/lidar/scan/marking: True
+ * /move_base/local_costmap/lidar/scan/max_obstacle_height: 1.0
+ * /move_base/local_costmap/lidar/scan/min_obstacle_height: -0.15
+ * /move_base/local_costmap/lidar/scan/observation_persistence: 0.0
+ * /move_base/local_costmap/lidar/scan/obstacle_range: 5.0
+ * /move_base/local_costmap/lidar/scan/raytrace_range: 6.0
+ * /move_base/local_costmap/lidar/scan/topic: /phase6/obstacle_...
+ * /move_base/local_costmap/lidar/track_unknown_space: True
+ * /move_base/local_costmap/plugins: [{'type': 'costma...
+ * /move_base/local_costmap/publish_frequency: 5.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/static/map_topic: /phase6/planning_map
+ * /move_base/local_costmap/static/track_unknown_space: True
+ * /move_base/local_costmap/track_unknown_space: True
+ * /move_base/local_costmap/transform_tolerance: 0.35
+ * /move_base/local_costmap/update_frequency: 8.0
+ * /move_base/local_costmap/width: 3.0
+ * /move_base/make_plan_add_unreachable_goal: False
+ * /move_base/make_plan_clear_costmap: False
+ * /move_base/oscillation_timeout: 0.0
+ * /move_base/planner_frequency: 2.0
+ * /move_base/planner_patience: 3.0
+ * /move_base/recovery_behavior_enabled: False
+ * /move_base/recovery_behaviors: []
+ * /navigation_reference/package_root: /home/hiwonder/je...
+ * /navigation_reference/start: [-0.75, 0.3, 0.0]
+ * /phase6/crawl: True
+ * /phase6/mode: virtual
+ * /phase6/visual: True
+ * /phase6/world: simple
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+
+NODES
+  /
+    map_server (map_server/map_server)
+    move_base (move_base/move_base)
+    navigation_map (toddler_sim/navigation_map.py)
+    navigation_reference (toddler_sim/navigation_reference.py)
+    phase6_reference_rviz (rviz/rviz)
+
+auto-starting new master
+[1mprocess[master]: started with pid [1640][0m
+[1mROS_MASTER_URI=http://127.0.0.1:15455[0m
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/navigation_reference.launch http://127.0.0.1:15455
+[1msetting /run_id to f5990332-f1ce-11f1-b9c8-000c2990786b[0m
+[1mprocess[rosout-1]: started with pid [1652][0m
+started core service [/rosout]
+[1mprocess[map_server-2]: started with pid [1659][0m
+[1mprocess[navigation_reference-3]: started with pid [1669][0m
+[1mprocess[navigation_map-4]: started with pid [1672][0m
+[1mprocess[move_base-5]: started with pid [1673][0m
+[1mprocess[phase6_reference_rviz-6]: started with pid [1675][0m
+[phase6_reference_rviz-6] killing on exit
+[move_base-5] killing on exit
+[navigation_map-4] killing on exit
+[navigation_reference-3] killing on exit
+[map_server-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

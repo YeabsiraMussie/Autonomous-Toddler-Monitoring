@@ -317,3 +317,74 @@ The AMCL package was built in a user-owned catkin overlay against the
 VM's installed Melodic dependencies. The source revision for the
 omnidirectional model and no-motion service is recorded with the
 [AMCL source](https://github.com/ros-navigation/navigation/tree/c81a8b1da643a58fe31957b6da2aa02f1ddc3fc7/amcl).
+
+## Phase 6 isolated navigation
+
+`navigation.launch` composes the Phase 5 AMCL and map_server launch with
+ROS Melodic Navigation 1.16.7. NavFn plans in `map`. DWA consumes the
+original raw odometry, with the rolling costmap in `odom`. AMCL owns
+`map -> odom`. The launch remaps every move_base velocity output to
+`/phase6/diagnostic/cmd_vel`. The stationary harness checks that its own
+recorder is the sole subscriber, checks that the supervisor denies
+navigation authorization, and observes idle posture. The robot body
+reference stays in the capture to measure any standing drift. Recovery
+behavior lists and the default clearing rotation are disabled. The command
+ceilings are 0.025 m/s planar and 0.12 rad/s yaw for the diagnostic planner.
+These parameters describe hypothetical trajectories. The upstream
+DWA source stores its stop-time-buffer parameter. It supplies no measured
+JetHexa braking bound. Phase 3 retains
+the movement safety decision and the 0.500/0.750 s thresholds.
+
+The source map remains the saved 0.05 m Phase 4 occupancy grid. A separate
+planning-map relay encodes saved unknown cells as lethal so obstacle
+raytracing cannot open unknown areas. Static and laser obstacle layers
+feed both global and local costmaps before inflation. AMCL still receives
+the original map. NavFn uses zero goal tolerance and unknown traversal
+disabled. The diagnostic laser relay rejects messages older than 0.45 s
+or more than 0.05 s in the future. Obstacle observations are expected
+within 0.45 simulation seconds. Receipt, map marking, path recalculation
+and motion output suppression have separate measurements. The configured
+4 Hz global and 8 Hz local update loops publish at up to 4 and 5 Hz.
+Gazebo pause and host-clock faults remain under the prior safety scope.
+
+### Footprint and sensing limits
+
+Parsing the vendor collision STL gives a central body span of about
+218 × 167 mm. Historical 20 and 30 mm/s contact captures paired Gazebo
+tibia-link poses with the base pose and transformed the collision
+vertices into the base footprint plane. Sampled radii reached about
+262 mm while idle and 269 mm in gait drain. The earlier design sampling
+measured foot centers up to 240 mm over a wider command grid. The
+navigation footprint is a 12-sided polygon with 0.280 m circumradius
+and 0.010 m padding. The survey uses a 0.295 m circumscribed disk for
+rotation-independent clearance. The additional 0.080 m reporting target
+allows for roughly 0.048 m Phase 5 motion-localization P95 and the
+0.030 m prior stopping-distance target at this engineering scale.
+The 0.48 m soft inflation is a path preference. Neither quantity
+establishes physical clearance under an unreliable stop.
+
+The survey projects Gazebo box collisions and conservative rectangular
+bounds for cylinders and spheres from the supplied room assets. It
+checks obstacles intersecting 15–300 mm above the floor. This captures
+supports below the scan layer, while allowing thin floor coverings.
+The settled LiDAR plane is approximately 0.16 m above the floor, based on
+the recorded Gazebo base height and the 0.25 m URDF offset. It cannot
+directly observe a 45 mm floor box, thin cables, low cabinet feet, or any
+other geometry entirely below its plane. Higher surfaces and occlusion
+also limit observability. A return from one furniture part cannot
+establish clearance around every part of that furniture.
+
+### Reference isolation
+
+`navigation_reference.launch` uses a fresh loopback master. Its own
+planar process owns TF, pose and odometry and raycasts against known
+simulation geometry. It integrates bounded diagnostic commands with
+a wall-time watchdog and disables reference integration during simulated
+localization or scan loss. It uses the same NavFn, DWA and costmap
+interfaces, with its odometry on `/phase6/reference/odom`. Tests on this
+fixture represent idealized navigation logic.
+
+Implementation details for move_base, NavFn, DWA and the costmap
+plugins are pinned to the upstream [Melodic Navigation revision](https://github.com/ros-navigation/navigation/tree/c81a8b1da643a58fe31957b6da2aa02f1ddc3fc7).
+The [Phase 6 evidence](evidence/phase-6/RESULTS.md) contains scenario results,
+planner output and runtime captures.

@@ -83,3 +83,12 @@
   timestamp-aligned evaluation against independently registered truth.
 - Preserve raw odometry as the default and retain the Phase 3 motion
   qualification limits and Phase 4 mapping evidence.
+
+## Phase 6
+
+- Add Melodic NavFn, DWA and costmap integration with diagnostic-only
+  velocity output and a separate-master kinematic reference.
+- Audit a leg-aware footprint and preserve unknown occupancy in both
+  diagnostic costmaps.
+- Record static planning, stationary obstacle response, timing, isolation
+  and reference experiments. Actual JetHexa navigation remains deferred.

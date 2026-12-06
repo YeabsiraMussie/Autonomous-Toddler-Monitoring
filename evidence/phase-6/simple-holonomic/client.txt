@@ -1,0 +1,1 @@
+[ERROR] [1796600032.788105, 24.840000]: Received comm state PREEMPTING when in simple state DONE with SimpleActionClient in NS /move_base

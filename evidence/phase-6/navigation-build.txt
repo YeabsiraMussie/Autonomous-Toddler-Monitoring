@@ -1,0 +1,8 @@
+Finished <<< move_base                             [ 41.9 seconds ]
+[build] Summary: All 7 packages succeeded!
+[build] Ignored: None.
+[build] Warnings: None.
+[build] Abandoned: No packages were abandoned.
+[build] Failed: No packages failed.
+[build] Runtime: 1 minute and 52.8 seconds total.
+[build] Note: Workspace packages have changed, please re-source setup files to use them.

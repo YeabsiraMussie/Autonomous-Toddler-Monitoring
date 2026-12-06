@@ -1,0 +1,1 @@
+simple-stale,simple,false,false,false,0,stale

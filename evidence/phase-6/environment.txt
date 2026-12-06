@@ -1,0 +1,14 @@
+NAME="Ubuntu"
+VERSION="18.04.6 LTS (Bionic Beaver)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 18.04.6 LTS"
+VERSION_ID="18.04"
+ROS Melodic
+ros-melodic-costmap-2d	1.16.7-1bionic.20220517.180429
+ros-melodic-move-base-msgs	1.14.1-1bionic.20210505.012455
+ros-melodic-voxel-grid	1.16.7-1bionic.20220127.145317
+Navigation source c81a8b1da643a58fe31957b6da2aa02f1ddc3fc7
+Gazebo multi-robot simulator, version 9.0.0
+Disabled
+active

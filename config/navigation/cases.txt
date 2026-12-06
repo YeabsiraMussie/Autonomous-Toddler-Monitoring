@@ -4,3 +4,5 @@ simple-holonomic,simple,true,false,false
 realistic-holonomic,realistic,true,false,false
 realistic-masked,realistic,false,false,true,45,live
 simple-stale,simple,false,false,false,0,stale
+simple-crawl-verified,simple,false,true,true,0,live,true
+realistic-crawl-verified,realistic,true,false,false,0,live,true

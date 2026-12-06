@@ -565,3 +565,11 @@ failure record. The Phase 4 result remains eight completed mapping
 attempts of twelve, with all 32 completed pulses reaching verified
 standing and three exceeding the earlier stopping targets. Neither Phase 4
 mapping nor Phase 5 localization closes the Phase 3 motion qualification.
+
+## Phase 6 navigation
+
+See the [Phase 6 results](evidence/phase-6/RESULTS.md) for planning
+latency, clearance, velocity traces, costmap response, reference outcome
+and unresolved cases. Every JetHexa-side experiment in Phase 6 was
+stationary. The Phase 3 locomotion, stopping, fault recovery and odometry
+qualification remains open.

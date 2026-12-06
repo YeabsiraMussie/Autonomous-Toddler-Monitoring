@@ -1,0 +1,976 @@
+... logging to /tmp/p6runtime/log/ff511230-f1cd-11f1-b9c8-000c2990786b/roslaunch-ubuntu-3718.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/navigation.launch
+[1mstarted roslaunch server http://127.0.0.1:42887/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /amcl/base_frame_id: base_link
+ * /amcl/global_frame_id: map
+ * /amcl/gui_publish_rate: 10.0
+ * /amcl/kld_err: 0.03
+ * /amcl/kld_z: 0.99
+ * /amcl/laser_likelihood_max_dist: 0.5
+ * /amcl/laser_max_beams: 60
+ * /amcl/laser_model_type: likelihood_field
+ * /amcl/laser_sigma_hit: 0.15
+ * /amcl/laser_z_hit: 0.9
+ * /amcl/laser_z_rand: 0.1
+ * /amcl/max_particles: 3000
+ * /amcl/min_particles: 500
+ * /amcl/odom_alpha1: 0.2
+ * /amcl/odom_alpha2: 0.2
+ * /amcl/odom_alpha3: 0.2
+ * /amcl/odom_alpha4: 0.2
+ * /amcl/odom_alpha5: 0.2
+ * /amcl/odom_frame_id: odom
+ * /amcl/odom_model_type: omni-corrected
+ * /amcl/resample_interval: 1
+ * /amcl/save_pose_rate: -1.0
+ * /amcl/tf_broadcast: True
+ * /amcl/transform_tolerance: 0.2
+ * /amcl/update_min_a: 0.035
+ * /amcl/update_min_d: 0.02
+ * /gazebo/enable_ros_network: True
+ * /jethexa/coxa_joint_LF_position_controller/joint: coxa_joint_LF
+ * /jethexa/coxa_joint_LF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LM_position_controller/joint: coxa_joint_LM
+ * /jethexa/coxa_joint_LM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LR_position_controller/joint: coxa_joint_LR
+ * /jethexa/coxa_joint_LR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RF_position_controller/joint: coxa_joint_RF
+ * /jethexa/coxa_joint_RF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RM_position_controller/joint: coxa_joint_RM
+ * /jethexa/coxa_joint_RM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RR_position_controller/joint: coxa_joint_RR
+ * /jethexa/coxa_joint_RR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LF_position_controller/joint: femur_joint_LF
+ * /jethexa/femur_joint_LF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LM_position_controller/joint: femur_joint_LM
+ * /jethexa/femur_joint_LM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LR_position_controller/joint: femur_joint_LR
+ * /jethexa/femur_joint_LR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RF_position_controller/joint: femur_joint_RF
+ * /jethexa/femur_joint_RF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RM_position_controller/joint: femur_joint_RM
+ * /jethexa/femur_joint_RM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RR_position_controller/joint: femur_joint_RR
+ * /jethexa/femur_joint_RR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/joint_state_controller/publish_rate: 100
+ * /jethexa/joint_state_controller/type: joint_state_contr...
+ * /jethexa/tibia_joint_LF_position_controller/joint: tibia_joint_LF
+ * /jethexa/tibia_joint_LF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LM_position_controller/joint: tibia_joint_LM
+ * /jethexa/tibia_joint_LM_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LR_position_controller/joint: tibia_joint_LR
+ * /jethexa/tibia_joint_LR_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RF_position_controller/joint: tibia_joint_RF
+ * /jethexa/tibia_joint_RF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RM_position_controller/joint: tibia_joint_RM
+ * /jethexa/tibia_joint_RM_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RM_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RR_position_controller/joint: tibia_joint_RR
+ * /jethexa/tibia_joint_RR_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RR_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RR_position_controller/type: effort_controller...
+ * /jethexa_controller/command_timeout: 0.5
+ * /jethexa_controller/controller_timeout_wall: 1.5
+ * /jethexa_controller/enabled_sources: ['manual']
+ * /jethexa_controller/feedback_timeout_wall: 0.75
+ * /jethexa_controller/gait_height_mm: 40
+ * /jethexa_controller/gait_period: 0.8
+ * /jethexa_controller/max_angular: 0.18
+ * /jethexa_controller/max_linear: 0.04
+ * /jethexa_controller/recovery_restart: False
+ * /jethexa_controller/settle_sim: 0.5
+ * /jethexa_controller/stop_timeout_sim: 4.0
+ * /map_server/frame_id: map
+ * /move_base/DWAPlannerROS/acc_lim_theta: 0.28
+ * /move_base/DWAPlannerROS/acc_lim_trans: 0.045
+ * /move_base/DWAPlannerROS/acc_lim_x: 0.045
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.035
+ * /move_base/DWAPlannerROS/forward_point_distance: 0.16
+ * /move_base/DWAPlannerROS/goal_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 0.12
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.025
+ * /move_base/DWAPlannerROS/max_vel_x: 0.025
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.0
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.0
+ * /move_base/DWAPlannerROS/min_vel_x: 0.0
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.1
+ * /move_base/DWAPlannerROS/odom_topic: /odom/raw
+ * /move_base/DWAPlannerROS/path_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/publish_cost_grid_pc: False
+ * /move_base/DWAPlannerROS/publish_traj_pc: True
+ * /move_base/DWAPlannerROS/sim_time: 2.0
+ * /move_base/DWAPlannerROS/stop_time_buffer: 0.6
+ * /move_base/DWAPlannerROS/vth_samples: 11
+ * /move_base/DWAPlannerROS/vx_samples: 5
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.07
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.12
+ * /move_base/NavfnROS/allow_unknown: False
+ * /move_base/NavfnROS/default_tolerance: 0.0
+ * /move_base/base_global_planner: navfn/NavfnROS
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/clearing_rotation_allowed: False
+ * /move_base/controller_frequency: 8.0
+ * /move_base/controller_patience: 2.0
+ * /move_base/global_costmap/always_send_full_costmap: True
+ * /move_base/global_costmap/footprint: [[0.28, 0], [0.24...
+ * /move_base/global_costmap/footprint_padding: 0.01
+ * /move_base/global_costmap/global_frame: map
+ * /move_base/global_costmap/inflation/cost_scaling_factor: 5.0
+ * /move_base/global_costmap/inflation/inflation_radius: 0.48
+ * /move_base/global_costmap/lidar/observation_sources: scan
+ * /move_base/global_costmap/lidar/scan/clearing: True
+ * /move_base/global_costmap/lidar/scan/data_type: LaserScan
+ * /move_base/global_costmap/lidar/scan/expected_update_rate: 0.45
+ * /move_base/global_costmap/lidar/scan/inf_is_valid: True
+ * /move_base/global_costmap/lidar/scan/marking: True
+ * /move_base/global_costmap/lidar/scan/max_obstacle_height: 1.0
+ * /move_base/global_costmap/lidar/scan/min_obstacle_height: -0.15
+ * /move_base/global_costmap/lidar/scan/observation_persistence: 0.0
+ * /move_base/global_costmap/lidar/scan/obstacle_range: 5.0
+ * /move_base/global_costmap/lidar/scan/raytrace_range: 6.0
+ * /move_base/global_costmap/lidar/scan/topic: /phase6/obstacle_...
+ * /move_base/global_costmap/lidar/track_unknown_space: True
+ * /move_base/global_costmap/plugins: [{'type': 'costma...
+ * /move_base/global_costmap/publish_frequency: 4.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: False
+ * /move_base/global_costmap/static/map_topic: /phase6/planning_map
+ * /move_base/global_costmap/static/track_unknown_space: True
+ * /move_base/global_costmap/track_unknown_space: True
+ * /move_base/global_costmap/transform_tolerance: 0.35
+ * /move_base/global_costmap/update_frequency: 4.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[0.28, 0], [0.24...
+ * /move_base/local_costmap/footprint_padding: 0.01
+ * /move_base/local_costmap/global_frame: odom
+ * /move_base/local_costmap/height: 3.0
+ * /move_base/local_costmap/inflation/cost_scaling_factor: 5.0
+ * /move_base/local_costmap/inflation/inflation_radius: 0.48
+ * /move_base/local_costmap/lidar/observation_sources: scan
+ * /move_base/local_costmap/lidar/scan/clearing: True
+ * /move_base/local_costmap/lidar/scan/data_type: LaserScan
+ * /move_base/local_costmap/lidar/scan/expected_update_rate: 0.45
+ * /move_base/local_costmap/lidar/scan/inf_is_valid: True
+ * /move_base/local_costmap/lidar/scan/marking: True
+ * /move_base/local_costmap/lidar/scan/max_obstacle_height: 1.0
+ * /move_base/local_costmap/lidar/scan/min_obstacle_height: -0.15
+ * /move_base/local_costmap/lidar/scan/observation_persistence: 0.0
+ * /move_base/local_costmap/lidar/scan/obstacle_range: 5.0
+ * /move_base/local_costmap/lidar/scan/raytrace_range: 6.0
+ * /move_base/local_costmap/lidar/scan/topic: /phase6/obstacle_...
+ * /move_base/local_costmap/lidar/track_unknown_space: True
+ * /move_base/local_costmap/plugins: [{'type': 'costma...
+ * /move_base/local_costmap/publish_frequency: 5.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/static/map_topic: /phase6/planning_map
+ * /move_base/local_costmap/static/track_unknown_space: True
+ * /move_base/local_costmap/track_unknown_space: True
+ * /move_base/local_costmap/transform_tolerance: 0.35
+ * /move_base/local_costmap/update_frequency: 8.0
+ * /move_base/local_costmap/width: 3.0
+ * /move_base/make_plan_add_unreachable_goal: False
+ * /move_base/make_plan_clear_costmap: False
+ * /move_base/oscillation_timeout: 0.0
+ * /move_base/planner_frequency: 2.0
+ * /move_base/planner_patience: 3.0
+ * /move_base/recovery_behavior_enabled: False
+ * /move_base/recovery_behaviors: []
+ * /navigation_scan/mode: stale
+ * /navigation_scan/source: /scan
+ * /phase5/changed_obstacles: False
+ * /phase5/map_file: /home/hiwonder/je...
+ * /phase5/mask_half_angle_deg: 0
+ * /phase5/odometry: raw
+ * /phase5/ready: True
+ * /phase5/registration: /home/hiwonder/je...
+ * /phase5/spawn: [-0.75, 0.3, 0.0]
+ * /phase5/world: simple
+ * /phase6/mode: stationary_jethexa
+ * /phase6/visual: False
+ * /robot_description: <?xml version="1....
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+ * /use_sim_time: True
+
+NODES
+  /
+    amcl (amcl/amcl)
+    gazebo (gazebo_ros/gzserver)
+    gazebo_reference_odom (toddler_sim/reference_odom.py)
+    jethexa_controller (toddler_sim/motion_supervisor.py)
+    map_server (map_server/map_server)
+    move_base (move_base/move_base)
+    navigation_map (toddler_sim/[ WARN] [1796600252.041336746]: Request for map failed; trying again...
+Error opening log file: "/home/hiwonder/.gazebo/server-15466/gzserver.log"
+Error opening log file: "/home/hiwonder/.gazebo/server-15466/default.log"
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+Simulation gait: skipping privileged renice
+[INFO] [1796600254.505201, 0.000000]: Loading model XML from ros parameter robot_description
+[INFO] [1796600254.615625, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1796600255.234444, 0.190000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1796600256.088985, 0.410000]: Spawn status: SpawnModel: Successfully spawned entity
+[ WARN] [1796600259.190822003, 2.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600259.481411756, 2.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 0.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600259.577759401, 2.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600259.609293189, 2.720000000]: The /phase6/obstacle_scan observation buffer has not been updated for 0.97 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600259.734560949, 2.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600259.866844279, 2.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600259.892917396, 2.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.045529182, 3.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.158651173, 3.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.172565681, 3.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.345285695, 3.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.472679580, 3.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.489752890, 3.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.685754778, 3.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.819695616, 3.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.827920717, 3.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 1.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600260.982865818, 3.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.092521903, 3.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.100456159, 3.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.280255664, 4.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.413566329, 4.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.427679500, 4.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.600224440, 4.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.700695666, 4.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.713666136, 4.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.849408175, 4.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.973963274, 4.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600261.983281505, 4.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 2.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.147689065, 4.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.294055758, 4.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.306044962, 4.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.491661470, 5.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.632299226, 5.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.639074503, 5.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.775248349, 5.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.889794716, 5.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600262.895384673, 5.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.084171734, 5.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.236407607, 5.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.254547163, 5.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 3.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.415923149, 5.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.521910526, 5.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.532862105, 5.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.678285065, 6.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.789955991, 6.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.805196416, 6.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600263.946492158, 6.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.074139254, 6.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.080582060, 6.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.208677937, 6.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.338459615, 6.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.341335386, 6.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 4.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.505243005, 6.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.609875944, 6.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.619366603, 6.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.761759327, 7.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.886434866, 7.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600264.917385142, 7.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.062511882, 7.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.221730033, 7.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.234212178, 7.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.422469258, 7.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.550253124, 7.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.559101463, 7.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 5.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.732524401, 7.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.893701099, 7.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600265.898181031, 7.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.068212490, 8.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.091517539, 8.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600266.202601512, 8.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.211731801, 8.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.229830834, 8.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600266.352157417, 8.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.363391522, 8.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600266.462840421, 8.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.477868589, 8.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.508990494, 8.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600266.645389929, 8.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.657753653, 8.600000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600266.835203823, 8.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.854988175, 8.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 6.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600266.891384442, 8.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600267.032251623, 8.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.051448956, 8.850000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600267.169555552, 8.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.61 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.170186581, 8.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.180654987, 8.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600267.280321682, 9.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.293734706, 9.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600267.387844534, 9.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.397725998, 9.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.414164797, 9.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600267.534863535, 9.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.586008454, 9.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600267.746471443, 9.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.760683666, 9.480000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.73 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.762097282, 9.490000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600267.869444765, 9.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600267.876475478, 9.600000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600268.009314764, 9.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.014841384, 9.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 7.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.030977798, 9.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600268.151681264, 9.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.171074351, 9.850000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600268.290517530, 9.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.318703943, 9.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.337525927, 9.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600268.460237060, 10.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.471338121, 10.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600268.576643600, 10.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.589272450, 10.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.756401144, 10.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.906856304, 10.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600268.918448649, 10.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.108230033, 10.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.226363530, 10.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.232621174, 10.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 8.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.394318518, 10.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.508480832, 10.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.519634657, 10.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.680566606, 11.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.797252864, 11.180000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600269.814161432, 11.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.825120997, 11.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600269.930948276, 11.310000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600269.958050342, 11.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.069439379, 11.430000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600270.103914423, 11.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.127996155, 11.470000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.72 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.227064814, 11.560000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600270.259430102, 11.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.359949780, 11.680000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600270.386265225, 11.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.397215561, 11.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 9.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.521841447, 11.810000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600270.558860426, 11.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.666633504, 11.930000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600270.695642642, 11.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.713918776, 11.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.822645809, 12.060000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600270.858965510, 12.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600270.969170615, 12.180000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600270.989148877, 12.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.005192435, 12.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.124951723, 12.310000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600271.157633288, 12.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.238752349, 12.430000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600271.263234645, 12.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.275335198, 12.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.384468572, 12.560000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600271.424376416, 12.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.521545653, 12.680000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600271.539270012, 12.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.549042605, 12.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 10.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.666745737, 12.810000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600271.695684534, 12.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.825400288, 12.930000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600271.843265218, 12.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.855358393, 12.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600271.981843654, 13.060000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600272.030812226, 13.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.154244486, 13.180000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600272.183251047, 13.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.192069132, 13.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.358394957, 13.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.487997974, 13.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.507263769, 13.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.671118325, 13.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.850480167, 13.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600272.876663394, 13.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 11.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.007245686, 13.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.151021349, 13.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.164669169, 13.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.328091478, 14.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.474055931, 14.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.486229803, 14.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.509046645, 14.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600273.628778578, 14.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.693814380, 14.360000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600273.778059405, 14.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.788325113, 14.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.807910276, 14.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600273.916743502, 14.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600273.936226220, 14.610000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600274.026937994, 14.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.031958242, 14.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 12.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.052877978, 14.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600274.179373692, 14.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.197867372, 14.860000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600274.282804275, 14.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.294724463, 14.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.312758541, 14.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600274.453282052, 15.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.472843641, 15.110000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600274.560049894, 15.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.571440430, 15.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.603288249, 15.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600274.746928940, 15.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.769371288, 15.360000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600274.871984967, 15.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.883266314, 15.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600274.899462391, 15.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600275.017379668, 15.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.036340506, 15.610000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600275.144387192, 15.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.156258520, 15.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 13.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.177075716, 15.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600275.297507393, 15.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.315695347, 15.860000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600275.432224768, 15.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.444615949, 15.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.459372282, 15.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600275.611345962, 16.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.633431721, 16.110000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600275.761205631, 16.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.772710136, 16.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600275.806771603, 16.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600275.943142050, 16.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.068616954, 16.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.078735667, 16.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.243816108, 16.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.367423877, 16.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.380191665, 16.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 14.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.567478542, 16.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.730463132, 16.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.738755338, 16.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600276.877334855, 17.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.007319404, 17.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.026031752, 17.230000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.48 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.115302412, 17.300000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600277.167611212, 17.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.276133969, 17.430000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600277.320190730, 17.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.333455052, 17.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.422868649, 17.550000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600277.465265618, 17.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.586091650, 17.680000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600277.618604259, 17.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.628093219, 17.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 15.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.715324465, 17.800000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600277.767226347, 17.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.880586498, 17.930000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600277.915537618, 17.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600277.929573630, 17.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.031422030, 18.050000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600278.070516710, 18.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.191294186, 18.180000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600278.203919540, 18.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.220421885, 18.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.307587446, 18.300000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600278.381370843, 18.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.491013860, 18.430000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600278.518273916, 18.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.526734094, 18.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.638107586, 18.550000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600278.694585002, 18.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.789260155, 18.680000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600278.808744425, 18.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.821824855, 18.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 16.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600278.938992429, 18.800000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600278.981531278, 18.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.082000602, 18.930000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600279.113478740, 18.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.125441752, 18.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.244399642, 19.050000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600279.304803542, 19.100000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.385097643, 19.180000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600279.404932071, 19.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.420148764, 19.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.524775910, 19.300000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600279.567426375, 19.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.698178517, 19.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.710632434, 19.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600279.853701561, 19.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.042888001, 19.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.051143758, 19.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 17.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.208791529, 19.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.345934808, 19.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.363033090, 19.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.531961400, 20.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.666929995, 20.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.680230309, 20.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.844007731, 20.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.859471117, 20.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600280.969593780, 20.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600280.989284392, 20.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.002829484, 20.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600281.116245082, 20.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.130443942, 20.600000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600281.222873405, 20.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.253728195, 20.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 18.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.275072243, 20.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600281.426418993, 20.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.432466194, 20.850000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600281.517094337, 20.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.526746340, 20.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.545602789, 20.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600281.663211149, 21.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.674081893, 21.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600281.778154979, 21.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.779747736, 21.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.817506833, 21.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600281.945545345, 21.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600281.962938399, 21.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600282.076218077, 21.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.094909136, 21.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.115122414, 21.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600282.243549938, 21.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.256260402, 21.600000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600282.377948607, 21.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.393138270, 21.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 19.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.421913396, 21.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600282.539980454, 21.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.548109957, 21.850000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600282.697882882, 21.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.704964974, 21.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.723019092, 21.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600282.825920726, 22.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.842627379, 22.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600282.954398585, 22.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600282.963346691, 22.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.004696683, 22.240000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600283.105711290, 22.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.119277531, 22.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600283.295981527, 22.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.310411935, 22.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.330997343, 22.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600283.463975099, 22.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.488287202, 22.600000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600283.622687773, 22.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.631547842, 22.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 20.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.651223901, 22.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600283.775672937, 22.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.788929492, 22.850000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600283.907778948, 22.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.927755834, 22.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600283.946448297, 22.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600284.062895843, 23.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.071799628, 23.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600284.204922476, 23.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.225473536, 23.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.240282256, 23.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600284.354100819, 23.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.390099142, 23.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600284.493744580, 23.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.503435580, 23.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.531543151, 23.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600284.643163582, 23.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.660948305, 23.600000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600284.793835539, 23.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.812916537, 23.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 21.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.828368274, 23.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600284.938995741, 23.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600284.949500903, 23.850000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600285.094145690, 23.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.102326083, 23.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.122752469, 23.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600285.260319113, 24.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.269062034, 24.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600285.382377332, 24.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.389827818, 24.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.428407570, 24.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600285.569584881, 24.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.577799247, 24.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600285.684546062, 24.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.700100877, 24.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.711286351, 24.480000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600285.817836439, 24.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.828086266, 24.600000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600285.919112135, 24.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.929414747, 24.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 22.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600285.950950591, 24.730000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600286.053574575, 24.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.063513364, 24.850000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600286.181255394, 24.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.189618159, 24.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.219329363, 24.980000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600286.365776205, 25.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.376565021, 25.100000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600286.482114403, 25.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.500401720, 25.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.521845653, 25.230000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600286.666856653, 25.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.673314761, 25.350000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600286.791794031, 25.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.816294759, 25.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600286.959442689, 25.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.074351366, 25.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.081267666, 25.720000000]: The /phase6/obstacle_scan observation buffer has not been updated for 23.97 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.220464479, 25.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.419352389, 25.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.419437926, 25.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.61 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.614659102, 26.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.744687342, 26.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.750851890, 26.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600287.932919953, 26.350000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.035997521, 26.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.041945914, 26.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.045804619, 26.460000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600288.176838090, 26.590000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600288.177097764, 26.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.291921013, 26.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.301271587, 26.710000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600288.301377289, 26.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 24.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.453410240, 26.840000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600288.453495195, 26.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.585106983, 26.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.599287263, 26.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.601572975, 26.960000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600288.760578755, 27.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.761435421, 27.090000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600288.870124087, 27.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.878279280, 27.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600288.879590274, 27.210000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.012392532, 27.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.012722768, 27.340000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.109704508, 27.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.142026092, 27.470000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.72 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.142979433, 27.470000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.250323516, 27.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.250810772, 27.590000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.375194346, 27.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.388813620, 27.710000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.389019700, 27.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 25.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.525491319, 27.840000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.525703304, 27.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.644248405, 27.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.660027573, 27.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.661164627, 27.960000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.797811158, 28.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.799144336, 28.090000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.916792356, 28.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600289.922425803, 28.210000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600289.923176750, 28.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.060370289, 28.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.060898737, 28.340000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600290.219643558, 28.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.230384327, 28.460000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600290.230958549, 28.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.407014347, 28.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.408056839, 28.590000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600290.519495894, 28.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.530809269, 28.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 26.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.531784836, 28.710000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600290.735207997, 28.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.842058761, 28.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.854795733, 28.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600290.984397127, 29.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.146917006, 29.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.158181482, 29.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.316333478, 29.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.431535250, 29.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.447123003, 29.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.579901876, 29.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.718905770, 29.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.734500691, 29.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 27.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.878757017, 29.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600291.937790538, 29.880000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600291.999756254, 29.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.004250693, 29.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.063175951, 30.010000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600292.138432742, 30.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.185684514, 30.130000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600292.322846389, 30.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.333215155, 30.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.376109484, 30.260000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600292.456218932, 30.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.499461886, 30.380000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600292.561646993, 30.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.572159607, 30.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.619321414, 30.510000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600292.702466886, 30.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.758439384, 30.630000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600292.826807021, 30.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.856244660, 30.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 28.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600292.911342626, 30.760000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600292.992534564, 30.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.030150319, 30.880000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600293.094453493, 30.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.100921896, 30.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.150938864, 31.010000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600293.229894661, 31.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.286009086, 31.130000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600293.374983595, 31.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.384415726, 31.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.432373157, 31.260000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600293.526212590, 31.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.575569382, 31.380000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600293.641294211, 31.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.650222531, 31.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.703141176, 31.510000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600293.789549975, 31.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.836741545, 31.630000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600293.905444793, 31.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.914688045, 31.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 29.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600293.974788413, 31.760000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600294.088108923, 31.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.139157030, 31.880000000]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796600294.209282885, 31.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.223487145, 31.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.360360661, 32.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.516654904, 32.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.526370797, 32.230000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.48 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.666576953, 32.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.824099482, 32.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.845565995, 32.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600294.971851892, 32.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.100326449, 32.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.109899409, 32.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 30.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.271559151, 32.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.09 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.370933105, 32.950000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.60 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.380294018, 32.960000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.21 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.511943310, 33.090000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.34 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.621699183, 33.200000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.85 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.630127712, 33.210000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.46 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.770385117, 33.340000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.59 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.932678730, 33.450000000]: The /phase6/obstacle_scan observation buffer has not been updated for 32.10 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600295.958324081, 33.460000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.71 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600296.100746577, 33.590000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.84 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600296.229776315, 33.700000000]: The /phase6/obstacle_scan observation buffer has not been updated for 32.35 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600296.239615991, 33.710000000]: The /phase6/obstacle_scan observation buffer has not been updated for 31.96 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796600296.392717139, 33.840000000]: The /phase6/obstacle_scan observation buffer has not been updated for 32.09 seconds, and it should be updated every 0.45 seconds.
+[INFO] [1796600252.503924, 0.000000]: Controller Spawner: Waiting for service controller_manager/load_controller
+[INFO] [1796600256.765491, 0.520000]: Controller Spawner: Waiting for service controller_manager/switch_controller
+[INFO] [1796600256.770644, 0.520000]: Controller Spawner: Waiting for service controller_manager/unload_controller
+[INFO] [1796600256.774896, 0.520000]: Loading controller: joint_state_controller
+[INFO] [1796600256.808902, 0.560000]: Loading controller: coxa_joint_LR_position_controller
+[INFO] [1796600256.949849, 0.670000]: Loading controller: coxa_joint_RR_position_controller
+[INFO] [1796600257.115559, 0.810000]: Loading controller: coxa_joint_LM_position_controller
+[INFO] [1796600257.309153, 1.000000]: Loading controller: coxa_joint_RM_position_controller
+[INFO] [1796600257.438809, 1.110000]: Loading controller: coxa_joint_LF_position_controller
+[INFO] [1796600257.544605, 1.200000]: Loading controller: coxa_joint_RF_position_controller
+[INFO] [1796600257.661505, 1.320000]: Loading controller: femur_joint_LR_position_controller
+[INFO] [1796600257.782673, 1.430000]: Loading controller: femur_joint_RR_position_controller
+[INFO] [1796600257.964544, 1.580000]: Loading controller: femur_joint_LM_position_controller
+[INFO] [1796600258.264572, 1.760000]: Loading controller: femur_joint_RM_position_controller
+[INFO] [1796600258.450902, 1.900000]: Loading controller: femur_joint_LF_position_controller
+[INFO] [1796600258.726657, 2.100000]: Loading controller: femur_joint_RF_position_controller
+[INFO] [1796600258.956361, 2.290000]: Loading controller: tibia_joint_LR_position_controller
+[INFO] [1796600259.077738, 2.360000]: Loading controller: tibia_joint_RR_position_controller
+[INFO] [1796600259.158868, 2.410000]: Loading controller: tibia_joint_LM_position_controller
+[INFO] [1796600259.405959, 2.560000]: Loading controller: tibia_joint_RM_position_controller
+[INFO] [1796600259.641884, 2.760000]: Loading controller: tibia_joint_LF_position_controller
+[INFO] [1796600259.867612, 2.940000]: Loading controller: tibia_joint_RF_position_controller
+[INFO] [1796600260.110689, 3.150000]: Controller Spawner: Loaded controllers: joint_state_controller, coxa_joint_LR_position_controller, coxa_joint_RR_position_controller, coxa_joint_LM_position_controller, coxa_joint_RM_position_controller, coxa_joint_LF_position_controller, coxa_joint_RF_position_controller, femur_joint_LR_position_controller, femur_joint_RR_position_controller, femur_joint_LM_position_controller, femur_joint_RM_position_controller, femur_joint_LF_position_controller, femur_joint_RF_position_controller, tibia_joint_LR_position_controller, tibia_joint_RR_position_controller, tibia_joint_LM_position_controller, tibia_joint_RM_position_controller, tibia_joint_LF_position_controller, tibia_joint_RF_position_controller
+[INFO] [1796600260.125326, 3.160000]: Started controllers: joint_state_controller, coxa_joint_LR_position_controller, coxa_joint_RR_position_controller, coxa_joint_LM_position_controller, coxa_joint_RM_position_controller, coxa_joint_LF_position_controller, coxa_joint_RF_position_controller, femur_joint_LR_position_controller, femur_joint_RR_position_controller, femur_joint_LM_position_controller, femur_joint_RM_position_controller, femur_joint_LF_position_controller, femur_joint_RF_position_controller, tibia_joint_LR_position_controller, tibia_joint_RR_position_controller, tibia_joint_LM_position_controller, tibia_joint_RM_position_controller, tibia_joint_LF_position_controller, tibia_joint_RF_position_controller
+[INFO] [1796600296.432261, 33.870000]: Shutting down spawner. Stopping and unloading controllers...
+[INFO] [1796600296.437747, 33.870000]: Stopping all controllers...
+[INFO] [1796600296.464377, 33.890000]: Unloading all loaded controllers...
+[INFO] [1796600296.476074, 33.890000]: Trying to unload tibia_joint_RF_position_controller
+[INFO] [1796600296.644149, 33.940000]: Succeeded in unloading tibia_joint_RF_position_controller
+[INFO] [1796600296.666512, 33.970000]: Trying to unload tibia_joint_LF_position_controller
+[INFO] [17966002[ INFO] [1796600252.038450356]: Requesting the map...
+[ INFO] [1796600256.907262792, 0.630000000]: Received a 224 X 192 map @ 0.050 m/pix
+
+[ INFO] [1796600256.931522121, 0.660000000]: Initializing likelihood field model; this can take some time on large maps...
+[ INFO] [1796600256.942574503, 0.670000000]: Done initializing likelihood field model.
+[ INFO] [1796600261.936465261, 4.660000000]: Setting pose (4.660000): -0.750 0.300 0.000
+Exception in thread Thread-9:
+Traceback (most recent call last):
+  File "/usr/lib/python3.6/threading.py", line 916, in _bootstrap_inner
+    self.run()
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/timer.py", line 237, in run
+    self._callback(TimerEvent(last_expected, last_real, current_expected, current_real, last_duration))
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/motion_supervisor.py", line 108, in <lambda>
+    self.timer = rospy.Timer(rospy.Duration(0.02), lambda event: self.publish_odom(self, event),
+  File "/home/hiwonder/jethexa_vm/src/jethexa_controller/jethexa_controller/scripts/jethexa_controller_main.py", line 186, in odometry_publish
+    self.odom_trans_pub.publish(odom_trans)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/topics.py", line 882, in publish
+    self.impl.publish(data)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/topics.py", line 1041, in publish
+    raise ROSException("publish() to a closed topic")
+rospy.exceptions.ROSException: publish() to a closed topic
+
+Exception in thread Thread-5:
+Traceback (most recent call last):
+  File "/usr/lib/python3.6/threading.py", line 916, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.6/threading.py", line 864, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/hiwonder/jethexa_vm/src/jethexa_controller/jethexa_controller/src/jethexa_controller/jethexa.py", line 211, in loop
+    rospy.sleep(0.02)
+  File "/home/hiwonder/jethexa_vm/src/toddler_sim/scripts/motion_supervisor.py", line 48, in sleep
+    rospy.sleep(duration)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/timer.py", line 165, in sleep
+    raise rospy.exceptions.ROSInterruptException("ROS shutdown request")
+rospy.exceptions.ROSInterruptException: ROS shutdown request
+
+[ INFO] [1796600257.254758693, 0.950000000]: global_costmap: Using plugin "static"
+[ INFO] [1796600257.284254957, 0.970000000]: Requesting the map...
+[ INFO] [1796600257.518648836, 1.180000000]: Resizing costmap to 224 X 192 at 0.050000 m/pix
+[ INFO] [1796600257.636537580, 1.290000000]: Received a 224 X 192 map at 0.050000 m/pix
+[ INFO] [1796600257.648874292, 1.300000000]: global_costmap: Using plugin "lidar"
+[ INFO] [1796600257.662608883, 1.320000000]:     Subscribed to Topics: scan
+[ INFO] [1796600257.723410553, 1.380000000]: global_costmap: Using plugin "inflation"
+[ INFO] [1796600257.938201639, 1.550000000]: local_costmap: Using plugin "static"
+[ INFO] [1796600258.001149701, 1.600000000]: Requesting the map...
+[ INFO] [1796600258.012224733, 1.600000000]: Resizing static layer to 224 X 192 at 0.050000 m/pix
+[ INFO] [1796600258.187357114, 1.700000000]: Received a 224 X 192 map at 0.050000 m/pix
+[ INFO] [1796600258.198195577, 1.700000000]: local_costmap: Using plugin "lidar"
+[ INFO] [1796600258.225096871, 1.730000000]:     Subscribed to Topics: scan
+[ INFO] [1796600258.344061873, 1.810000000]: local_costmap: Using plugin "inflation"
+[ INFO] [1796600258.600107672, 2.010000000]: Created local_planner dwa_local_planner/DWAPlannerROS
+[ INFO] [1796600258.607012179, 2.010000000]: Sim period is set to 0.12
+[ INFO] [1796600259.695496028, 2.810000000]: odom received!
+[31m[jethexa/controller_spawner-4] escalating to SIGTERM[0m
+[WARN] [1796600311.445063, 34.120000]: Controller Spawner error while taking down controllers: transport error completing service call: unable to receive data from sender, check sender's logs for details
+[31m[gazebo-2] escalating to SIGTERM[0m
+96.701356, 34.000000]: Succeeded in unloading tibia_joint_LF_position_controller
+[INFO] [1796600296.703800, 34.010000]: Trying to unload tibia_joint_RM_position_controller
+[INFO] [1796600296.754901, 34.060000]: Succeeded in unloading tibia_joint_RM_position_controller
+[INFO] [1796600296.756824, 34.060000]: Trying to unload tibia_joint_LM_position_controller
+[INFO] [1796600296.798637, 34.090000]: Succeeded in unloading tibia_joint_LM_position_controller
+[INFO] [1796600296.801689, 34.100000]: Trying to unload tibia_joint_RR_position_controller
+[INFO] [1796600296.845387, 34.120000]: Succeeded in unloading tibia_joint_RR_position_controller
+[INFO] [1796600296.848437, 34.120000]: Trying to unload tibia_joint_LR_position_controller
+navigation_map.py)
+    navigation_scan (toddler_sim/navigation_scan.py)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    urdf_spawner (gazebo_ros/spawn_model)
+  /jethexa/
+    controller_spawner (controller_manager/spawner)
+  /jethexa_controller/
+    jethexa_tf (jethexa_controller/tf_broadcaster.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [3735][0m
+[1mROS_MASTER_URI=http://127.0.0.1:15465[0m
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/navigation.launch http://127.0.0.1:15465
+[1msetting /run_id to ff511230-f1cd-11f1-b9c8-000c2990786b[0m
+[1mprocess[rosout-1]: started with pid [3747][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [3754][0m
+[1mprocess[urdf_spawner-3]: started with pid [3759][0m
+[1mprocess[jethexa/controller_spawner-4]: started with pid [3760][0m
+[1mprocess[robot_state_publisher-5]: started with pid [3761][0m
+[1mprocess[jethexa_controller-6]: started with pid [3770][0m
+[1mprocess[jethexa_controller/jethexa_tf-7]: started with pid [3772][0m
+[1mprocess[gazebo_reference_odom-8]: started with pid [3780][0m
+[1mprocess[map_server-9]: started with pid [3784][0m
+[1mprocess[amcl-10]: started with pid [3786][0m
+[1mprocess[navigation_scan-11]: started with pid [3796][0m
+[1mprocess[navigation_map-12]: started with pid [3823][0m
+[1mprocess[move_base-13]: started with pid [3835][0m
+[1m[urdf_spawner-3] process has finished cleanly
+log file: /tmp/p6runtime/log/ff511230-f1cd-11f1-b9c8-000c2990786b/urdf_spawner-3*.log[0m
+[move_base-13] killing on exit
+[navigation_map-12] killing on exit
+[navigation_scan-11] killing on exit
+[amcl-10] killing on exit
+[map_server-9] killing on exit
+[gazebo_reference_odom-8] killing on exit
+[jethexa_controller/jethexa_tf-7] killing on exit
+[jethexa_controller-6] killing on exit
+[robot_state_publisher-5] killing on exit
+[jethexa/controller_spawner-4] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

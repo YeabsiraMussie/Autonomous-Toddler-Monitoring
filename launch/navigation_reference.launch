@@ -1,6 +1,6 @@
 <launch>
   <arg name="world" default="simple"/>
-  <arg name="crawl" default="false"/>
+  <arg name="crawl" default="true"/>
   <param name="/phase6/crawl" value="$(arg crawl)"/>
   <arg name="holonomic" default="true"/>
   <arg name="rviz" default="false"/>

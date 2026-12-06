@@ -1,0 +1,10 @@
+{
+  "source": "simple-crawl-verified",
+  "short_clearance_m": 0.5776208580756559,
+  "short_raster_overlap_samples": 0,
+  "invalid_plans_returned": 0,
+  "forward_setpoint_m_s": 0.005625000223517418,
+  "verified_graph": [
+    "/navigation_trial"
+  ]
+}

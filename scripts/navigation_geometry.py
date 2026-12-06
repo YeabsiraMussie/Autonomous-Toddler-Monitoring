@@ -62,5 +62,3 @@ def clearance(points, boxes, world_to_map):
 
 def entries(mask):
     return int(np.sum(mask & ~np.r_[False,mask[:-1]])) if len(mask) else 0
-
-
