@@ -1,0 +1,19 @@
+<launch>
+  <arg name="crawl" default="false"/>
+  <arg name="holonomic" default="false"/>
+  <arg name="virtual" default="false"/>
+  <node pkg="toddler_sim" type="navigation_map.py" name="navigation_map" required="true"/>
+  <node pkg="move_base" type="move_base" name="move_base" output="screen" required="true">
+    <remap from="cmd_vel" to="/phase6/diagnostic/cmd_vel"/>
+    <rosparam command="load" file="$(find toddler_sim)/config/navigation/planners.yaml"/>
+    <rosparam if="$(arg crawl)" command="load" file="$(find toddler_sim)/config/navigation/crawl.yaml"/>
+    <rosparam command="load" file="$(find toddler_sim)/config/navigation/costmap.yaml" ns="global_costmap"/>
+    <rosparam command="load" file="$(find toddler_sim)/config/navigation/costmap.yaml" ns="local_costmap"/>
+    <rosparam command="load" file="$(find toddler_sim)/config/navigation/global.yaml" ns="global_costmap"/>
+    <rosparam command="load" file="$(find toddler_sim)/config/navigation/local.yaml" ns="local_costmap"/>
+    <param if="$(arg virtual)" name="DWAPlannerROS/odom_topic" value="/phase6/reference/odom"/>
+    <param name="DWAPlannerROS/min_vel_y" value="$(eval -0.015 if arg('holonomic') else 0.0)"/>
+    <param name="DWAPlannerROS/max_vel_y" value="$(eval 0.015 if arg('holonomic') else 0.0)"/>
+    <param name="DWAPlannerROS/vy_samples" value="$(eval 5 if arg('holonomic') else 1)"/>
+  </node>
+</launch>

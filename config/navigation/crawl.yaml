@@ -1,0 +1,8 @@
+# Keep the velocity/acceleration ceilings. Increase the sampled displacement
+# relative to a 50 mm map cell and reject sub-threshold spin-only path samples.
+controller_frequency: 4.0
+DWAPlannerROS:
+  sim_time: 4.0
+  min_vel_trans: 0.005
+  min_vel_theta: 0.09
+  twirling_scale: 0.35

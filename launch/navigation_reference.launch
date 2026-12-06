@@ -1,0 +1,23 @@
+<launch>
+  <arg name="world" default="simple"/>
+  <arg name="crawl" default="false"/>
+  <arg name="holonomic" default="true"/>
+  <arg name="rviz" default="false"/>
+  <param name="/phase6/visual" value="$(arg rviz)"/>
+  <arg name="start" default="$(eval '[-0.75, 0.30, 0.0]' if arg('world') == 'simple' else '[0.0, 0.0, 0.0]')"/>
+  <arg name="map_file" default="$(eval find('toddler_sim') + '/evidence/phase-4/' + {'simple': 'simple-raw-2', 'realistic': 'realistic-raw-1'}[arg('world')] + '/final.yaml')"/>
+  <param name="/phase6/mode" value="virtual"/>
+  <param name="/phase6/world" value="$(arg world)"/>
+  <node pkg="map_server" type="map_server" name="map_server" args="'$(arg map_file)'" required="true"/>
+  <node pkg="toddler_sim" type="navigation_reference.py" name="navigation_reference" required="true">
+    <param name="package_root" value="$(find toddler_sim)"/>
+    <rosparam param="start" subst_value="true">$(arg start)</rosparam>
+  </node>
+  <include file="$(find toddler_sim)/launch/navigation_core.launch">
+    <arg name="crawl" default="false"/>
+  <arg name="holonomic" value="$(arg holonomic)"/>
+    <arg name="virtual" value="true"/>
+  </include>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="phase6_reference_rviz"
+        args="-d $(find toddler_sim)/rviz/navigation_reference.rviz"/>
+</launch>

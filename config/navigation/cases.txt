@@ -1,0 +1,6 @@
+simple-restricted,simple,false,true,true
+realistic-restricted,realistic,false,true,true
+simple-holonomic,simple,true,false,false
+realistic-holonomic,realistic,true,false,false
+realistic-masked,realistic,false,false,true,45,live
+simple-stale,simple,false,false,false,0,stale
