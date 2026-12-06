@@ -56,6 +56,7 @@ def evaluate(path, out):
         ('joints', ['stamp', 'names', 'position', 'velocity']),
         ('tibia_links', ['poses']),
         ('contacts', ['leg', 'stamp', 'frame', 'collisions', 'positions']),
+        ('imu', ['stamp', 'frame', 'wx', 'wy', 'wz']),
         ('candidate_quality', ['stamp', 'valid', 'support', 'cpu_s', 'reason'])
     ):
         selected = [dict(sim=r['sim'], wall=r['wall'], **(
@@ -66,7 +67,7 @@ def evaluate(path, out):
     if len(events) != 3:
         return result, []
     begin, cancel, end = (events[k] for k in ('trial_start', 'stop_request', 'observation_end'))
-    if end['sim'] < begin['sim']:
+    if result.get('mode') == 'clock_reset' or end['sim'] < begin['sim']:
         return result, []
     body = [r for r in rows if r['kind']=='body' and begin['wall'] <= r['wall'] <= end['wall']]
     if not body:
@@ -108,6 +109,28 @@ def evaluate(path, out):
     keys = list(dict.fromkeys(k for r in data for k in r))
     write_csv(base.with_suffix('.trajectory.csv'), keys, data)
     final = data[-1]
+    direction = {'backward':math.pi, 'lateral':math.pi/2,
+                 'combined':math.pi/4}.get(result.get('mode'),0.)
+    if result.get('mode') != 'rotate':
+        result['peak_direction_cross_track_m'] = max(abs(local_xy(r['x'],r['y'],direction)[1])
+                                                     for r in data)
+    targets = {}
+    tracking = []
+    for r in rows:
+        if r['kind']=='target':
+            targets[r['values']['name']] = r['values']['position'],r['wall']
+        elif r['kind']=='joints' and begin['wall']<=r['wall']<=cancel['wall']:
+            for name, position in zip(r['values']['names'],r['values']['position']):
+                if name in targets and 0 <= r['wall']-targets[name][1] <= .05:
+                    tracking.append(abs(position-targets[name][0]))
+    if tracking:
+        result['joint_tracking_samples'] = len(tracking)
+        result['joint_tracking_median_rad'] = statistics.median(tracking)
+        result['joint_tracking_p95_rad'] = sorted(tracking)[math.ceil(.95*len(tracking))-1]
+    for phase in ('startup','movement','stop'):
+        speeds = [r['speed'] for r in data if r['phase']==phase]
+        if speeds:
+            result[phase+'_median_planar_speed_m_s'] = statistics.median(speeds)
     result.update(forward_m=final['x'], lateral_m=final['y'],
                   net_m=math.hypot(final['x'], final['y']), yaw_rad=final['yaw'],
                   path_m=passed, peak_cross_track_m=max(abs(r['y']) for r in data),
@@ -169,7 +192,9 @@ def main():
     args.output.mkdir(exist_ok=True)
     reports=[]
     for directory in args.directories:
+        captured = set()
         for path in sorted(directory.glob('*.jsonl.gz')):
+            captured.add(path.name.split('.')[0])
             try:
                 report,data=evaluate(path,args.output)
             except (EOFError, OSError, ValueError) as error:
@@ -181,6 +206,11 @@ def main():
                       [(label,color,[(r['t'],r[key]) for r in data if key in r])
                        for label,color,key in [('Raw','#b33','odom_error'),('Offline gain','#458','gain_error'),
                                                ('Stance candidate','#284','candidate_error')]])
+        for path in sorted(directory.glob('*.preflight.txt')):
+            case = path.name.split('.')[0]
+            if case not in captured:
+                reports.append(dict(trial=directory.name+'/'+case, completed=False,
+                                    error='No raw capture. See preflight or launch/client logs.'))
     (args.output/'metrics.json').write_text(json.dumps(reports,indent=2,sort_keys=True)+'\n')
 
 

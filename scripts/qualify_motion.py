@@ -15,7 +15,7 @@ import rospy
 from gazebo_msgs.msg import ContactsState, LinkStates, ModelStates
 from geometry_msgs.msg import Twist, TwistStamped
 from nav_msgs.msg import Odometry
-from sensor_msgs.msg import JointState
+from sensor_msgs.msg import Imu, JointState
 from std_msgs.msg import Float64, String
 from jethexa_controller import config
 from std_srvs.srv import Empty, Trigger
@@ -74,6 +74,7 @@ class Capture:
             self.subscribers.extend([
                 rospy.Subscriber('/odom/stance_candidate', Odometry, self.candidate, queue_size=20),
                 rospy.Subscriber('/odom/stance_quality', String, self.quality, queue_size=20),
+                rospy.Subscriber('/phase3/imu', Imu, self.imu, queue_size=20),
             ])
             for leg in ('LF', 'LM', 'LR', 'RF', 'RM', 'RR'):
                 self.subscribers.append(rospy.Subscriber('/phase3/contact/' + leg,
@@ -131,6 +132,11 @@ class Capture:
 
     def candidate(self, msg):
         self.record('candidate', dict(stamp=msg.header.stamp.to_sec(), pose=pose(msg.pose.pose)))
+
+    def imu(self, msg):
+        self.record('imu', dict(stamp=msg.header.stamp.to_sec(), frame=msg.header.frame_id,
+                                wx=msg.angular_velocity.x, wy=msg.angular_velocity.y,
+                                wz=msg.angular_velocity.z))
 
     def quality(self, msg):
         self.record('candidate_quality', json.loads(msg.data))
@@ -362,7 +368,7 @@ def trial(args, capture, result):
         call('cancel', capture)
 
     elapsed_from = rospy.get_time()
-    wait_for(lambda: rospy.get_time() - elapsed_from >= 3.7, 15, 'stop observation')
+    wait_for(lambda: rospy.get_time() - elapsed_from >= 3.7, 25, 'stop observation')
     end = capture.record('observation_end', mode)
     if mode == 'clock_reset':
         # A world reset discontinuity makes a cross-epoch path or time meaningless.
@@ -469,6 +475,8 @@ def main():
         finally:
             try:
                 call('cancel', capture)
+            except rospy.ServiceException as error:
+                result['cleanup_error'] = repr(error)
             finally:
                 capture.close()
                 json.dump(result, report, indent=2, sort_keys=True)
