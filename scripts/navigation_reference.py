@@ -14,7 +14,8 @@ from sensor_msgs.msg import LaserScan
 from std_srvs.srv import SetBool, SetBoolResponse
 from tf2_msgs.msg import TFMessage
 
-from evaluate_mapping import cast, geometry, turn
+from evaluate_mapping import cast, turn
+from navigation_geometry import survey
 from qualification_metrics import compose_pose, wrap
 
 
@@ -23,7 +24,7 @@ class Reference:
         registration = yaml.safe_load((root/'config/localization_maps.yaml').read_text())[world]
         tx,ty,yaw = registration['world_to_map']
         self.world_from_map=compose_pose([0,0,-yaw],[-tx,-ty,0])
-        self.boxes=geometry(root,world)
+        self.boxes=survey(root,world)
         self.x,self.y,self.yaw=[float(v) for v in rospy.get_param('~start')]
         self.latest=(0.,0.,0.,0.)
         self.localized=True

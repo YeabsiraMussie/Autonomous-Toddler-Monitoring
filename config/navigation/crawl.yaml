@@ -3,6 +3,8 @@
 controller_frequency: 4.0
 DWAPlannerROS:
   sim_time: 4.0
+  sim_granularity: 0.01
+  angular_sim_granularity: 0.04
   min_vel_trans: 0.005
   min_vel_theta: 0.09
   twirling_scale: 0.35

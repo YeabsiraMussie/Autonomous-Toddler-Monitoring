@@ -1,6 +1,7 @@
 <launch>
   <arg name="world" default="simple"/>
   <arg name="crawl" default="false"/>
+  <param name="/phase6/crawl" value="$(arg crawl)"/>
   <arg name="holonomic" default="true"/>
   <arg name="rviz" default="false"/>
   <param name="/phase6/visual" value="$(arg rviz)"/>
@@ -14,8 +15,8 @@
     <rosparam param="start" subst_value="true">$(arg start)</rosparam>
   </node>
   <include file="$(find toddler_sim)/launch/navigation_core.launch">
-    <arg name="crawl" default="false"/>
-  <arg name="holonomic" value="$(arg holonomic)"/>
+    <arg name="crawl" value="$(arg crawl)"/>
+    <arg name="holonomic" value="$(arg holonomic)"/>
     <arg name="virtual" value="true"/>
   </include>
   <node if="$(arg rviz)" pkg="rviz" type="rviz" name="phase6_reference_rviz"

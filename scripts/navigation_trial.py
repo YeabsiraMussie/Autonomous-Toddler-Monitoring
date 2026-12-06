@@ -27,14 +27,14 @@ from std_msgs.msg import String
 from std_srvs.srv import Empty, SetBool, Trigger
 from tf2_msgs.msg import TFMessage
 
-from evaluate_mapping import geometry, turn
+from evaluate_mapping import turn
+from navigation_geometry import RADIUS, clearance, clearance_profile, dense, entries, survey
 from mapping_trial import node_cpu
 from measure_motion import wait_for
 from qualification_metrics import compose_pose
 
 
 DIAGNOSTIC = '/phase6/diagnostic/cmd_vel'
-RADIUS = .295
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -72,39 +72,10 @@ def map_value(grid, point):
     return -2
 
 
-def dense(points):
-    samples = []
-    for a, b in zip(points, points[1:]):
-        steps = max(1, math.ceil(np.linalg.norm(b-a)/.02))
-        samples.extend(np.linspace(a,b,steps,endpoint=False))
-    return np.array(samples+[points[-1]])
-
-
-def clearance_profile(points, boxes, world_to_map):
-    """Signed clearance for a disk containing the padded footprint."""
-    least = np.full(len(points),np.inf)
-    for _, _, box, half in boxes:
-        if box[2]+half[2]<=.015 or box[2]-half[2]>.30:
-            continue
-        cx, cy, yaw = compose_pose(world_to_map, (box[0],box[1],box[3]))
-        d = np.abs(turn(points-np.array([cx,cy]),-yaw))-half[:2]
-        signed = np.linalg.norm(np.maximum(d,0),axis=1)+np.minimum(np.max(d,axis=1),0)
-        least = np.minimum(least,signed-RADIUS)
-    return least
-
-
-def clearance(points, boxes, world_to_map):
-    return float(np.min(clearance_profile(points,boxes,world_to_map))) if len(points) else None
-
-
-def entries(mask):
-    return int(np.sum(mask & ~np.r_[False,mask[:-1]])) if len(mask) else 0
-
-
 class Trial:
     def __init__(self, output, world, virtual):
         self.output, self.world, self.virtual = output,world,virtual
-        self.map = self.global_grid = self.local_grid = self.pose = self.status = None
+        self.map = self.planning_map = self.global_grid = self.local_grid = self.pose = self.status = None
         self.progress = []
         self.commands = []
         self.paths = []
@@ -113,15 +84,17 @@ class Trial:
         self.points = []
         self.cases = []
         self.scans = []
+        self.costmap_ticks = []
         self.body = []
         self.tf_authorities = {}
-        self.boxes = geometry(ROOT, world)
+        self.boxes = survey(ROOT, world)
         registration = yaml.safe_load((ROOT/'config/localization_maps.yaml').read_text())[world]
         self.alignment = registration['world_to_map']
         self.nominal = registration['nominal_world_to_map']
         pose_topic = '/phase6/reference/pose' if virtual else '/amcl_pose'
         self.subs = [
             rospy.Subscriber('/map', OccupancyGrid, self.store, 'map'),
+            rospy.Subscriber('/phase6/planning_map', OccupancyGrid, self.store, 'planning_map'),
             rospy.Subscriber('/move_base/global_costmap/costmap', OccupancyGrid, self.store, 'global_grid'),
             rospy.Subscriber('/move_base/local_costmap/costmap', OccupancyGrid, self.store, 'local_grid'),
             rospy.Subscriber(pose_topic, PoseWithCovarianceStamped, self.store, 'pose'),
@@ -140,6 +113,9 @@ class Trial:
 
     def store(self, msg, name):
         setattr(self,name,msg)
+        if name in ('global_grid','local_grid'):
+            self.costmap_ticks.append(dict(layer=name,sim=rospy.get_time(),stamp=msg.header.stamp.to_sec(),
+                wall=time.monotonic(),width=msg.info.width,height=msg.info.height,resolution=msg.info.resolution))
         if name=='pose':
             x,y=xy(msg.pose.pose)
             q=msg.pose.pose.orientation
@@ -230,11 +206,16 @@ class Trial:
                 update()
                 self.observe(.25)
             pub.unregister()
-        wait_for(lambda:self.pose and self.global_grid and self.local_grid,40,'pose and both costmaps')
+        wait_for(lambda:self.pose and self.planning_map and self.global_grid and self.local_grid,
+                 40,'pose, planning map and both costmaps')
+        if tuple(100 if v<0 else v for v in self.map.data)!=tuple(self.planning_map.data):
+            raise RuntimeError('Planning map differs from the registered occupancy mask')
+        self.event('unknown_mask_verified',sum(v<0 for v in self.map.data))
         rospy.wait_for_service('/move_base/make_plan', timeout=10)
         self.graph()
 
     def plan(self,name,start,goal):
+        self.check()
         a=PoseStamped() if start is None else stamped(*start)
         b=stamped(*goal)
         begin=time.monotonic()
@@ -261,7 +242,7 @@ class Trial:
         for name,goal in [('short',(x+.45,y,0)),('short-repeat',(x+.45,y,0)),
                           ('long',(1.16,.28,0)),('around-furniture',(-1.14,.77,1.2)),
                           ('near-obstacle',(1.95,0,0)),('southeast',(1.25,-.95,-1.6)),
-                          ('narrow-or-occluded',(.0,-1.6,-1.57)),('outside',(4.,4.,0))]:
+                          ('narrow-or-occluded',(.0,-1.6,-1.57)),('outside',(4.,4.,0)),('outside-grid',(20.,20.,0))]:
             self.plan(name,None,goal)
         for name, value in [('occupied',100),('unknown',-1)]:
             grid=self.map
@@ -317,7 +298,8 @@ class Trial:
             self.event('cancel_goal',name)
             after=len(self.commands)
         finally:
-            self.client.cancel_goal()
+            if self.client.get_state() in (GoalStatus.PENDING,GoalStatus.ACTIVE):
+                self.client.cancel_goal()
         self.observe(1.05)
         rows=self.commands[i:after]
         zero=next((r['sim'] for r in self.commands[after:] if not any(r[k] for k in ('x','y','yaw'))),None)
@@ -412,6 +394,12 @@ class Trial:
 
     def execute(self, obstacles):
         self.initialize()
+        crawl=rospy.get_param('/phase6/crawl',False)
+        control_rate=rospy.get_param('/move_base/controller_frequency')
+        horizon=rospy.get_param('/move_base/DWAPlannerROS/sim_time')
+        self.event('planner_profile',dict(crawl=crawl,controller_hz=control_rate,rollout_s=horizon))
+        if crawl and (control_rate!=4. or horizon!=4.):
+            raise RuntimeError('Crawl profile did not reach move_base and DWA')
         body_start=len(self.body)
         wall, sim, cpu = time.monotonic(),rospy.get_time(),node_cpu('/move_base')
         self.plans_from_map()
@@ -458,7 +446,7 @@ class Trial:
                  if line.startswith('VmRSS:'))
         received=self.body[body_start:]
         drift=max((math.hypot(r['x']-received[0]['x'],r['y']-received[0]['y']) for r in received),default=None)
-        return dict(body_excursion_m=drift,wall_s=elapsed,sim_s=rospy.get_time()-sim,rtf=(rospy.get_time()-sim)/elapsed,
+        return dict(crawl=crawl,controller_hz=control_rate,rollout_s=horizon,body_excursion_m=drift,wall_s=elapsed,sim_s=rospy.get_time()-sim,rtf=(rospy.get_time()-sim)/elapsed,
                     cpu_pct=100*(node_cpu('/move_base')-cpu)/elapsed,rss=rss)
 
     def save(self):
@@ -469,6 +457,7 @@ class Trial:
         write_csv(self.output/'pose.csv',self.progress)
         write_csv(self.output/'gazebo_body.csv',self.body)
         write_csv(self.output/'scan_timing.csv',self.scans)
+        write_csv(self.output/'costmap_timing.csv',self.costmap_ticks)
         for name, data in [('events',self.events),('paths',self.paths)]:
             (self.output/(name+'.json')).write_text(json.dumps(data)+'\n')
 

@@ -18,7 +18,7 @@ cleanup() {
 }
 trap 'cleanup; exit 130' INT TERM
 for spec in "$@"; do
-  IFS=, read -r name world holo visual obstacle mask scan <<< "$spec"
+  IFS=, read -r name world holo visual obstacle mask scan crawl <<< "$spec"
   folder="$output/$name"
   mkdir "$folder" || exit 1
   print -r -- "$spec" > "$folder/plan.txt"
@@ -30,10 +30,10 @@ for spec in "$@"; do
   if [[ "$obstacle" == virtual ]]; then
     launch=navigation_reference.launch
     opts+=(--virtual)
-    extra=()
+    extra=("crawl:=${crawl:-true}")
   else
     launch=navigation.launch
-    extra=("mask_half_angle_deg:=${mask:-0}" "scan_mode:=${scan:-live}")
+    extra=("crawl:=${crawl:-false}" "mask_half_angle_deg:=${mask:-0}" "scan_mode:=${scan:-live}")
     [[ "$obstacle" == true ]] && opts+=(--obstacles)
   fi
   setsid roslaunch toddler_sim "$launch" "world:=$world" "holonomic:=$holo" "rviz:=$visual" "${extra[@]}" > "$folder/launch.txt" 2>&1 &
