@@ -359,8 +359,11 @@ def trial(args, capture, result):
             result['cancel_accepted'] = call('cancel', capture)
 
     if mode == 'out_back':
-        wait_for(lambda: capture.statuses[-1]['values']['phase'] == 'idle'
-                 and not capture.statuses[-1]['values']['latch'], 12, 'standing at turnaround')
+        wait_for(lambda: capture.statuses[-1]['wall'] >= request['wall']
+                 and capture.statuses[-1]['values']['phase'] == 'idle'
+                 and capture.statuses[-1]['values']['reason'] == 'cancel'
+                 and not capture.statuses[-1]['values']['source']
+                 and not capture.statuses[-1]['values']['latch'], 15, 'standing at turnaround')
         capture.record('turnaround', mode)
         if not call('authorize_manual', capture):
             raise RuntimeError('Return leg authorization failed')
