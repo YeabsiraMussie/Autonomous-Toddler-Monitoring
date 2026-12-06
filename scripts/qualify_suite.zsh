@@ -19,7 +19,7 @@ trial() {
   local name=$1 mode=$2 duration=$3 world=$4
   local prefix="$output/$name"
   shift 4
-  print -r -- "$name $mode $duration $world linear=${TODDLER_LINEAR_SPEED:-.04} angular=${TODDLER_ANGULAR_SPEED:-.18} $*" >> "$output/planned.txt"
+  print -r -- "$name $mode $duration $world linear=${TODDLER_LINEAR_SPEED:-.04} angular=${TODDLER_ANGULAR_SPEED:-.18} ticks=${TODDLER_TARGET_GAIT_TICKS:-0} $*" >> "$output/planned.txt"
   if ! python3 scripts/check_ports.py > "$prefix.preflight.txt" 2>&1; then
     print -r -- "$name preflight" | tee -a "$output/attempts.txt"
     return 1
@@ -36,7 +36,7 @@ trial() {
   if [[ ${TODDLER_CAPTURE_SCANS:-false} == true ]]; then
     capture_flags+=(--scans)
   fi
-  timeout 55 python3 scripts/qualify_motion.py "$mode" "$prefix" --duration "$duration" "$capture_flags[@]" --linear-speed "${TODDLER_LINEAR_SPEED:-.04}" --angular-speed "${TODDLER_ANGULAR_SPEED:-.18}" --spawn-xy "$spawn[@]" \
+  timeout 55 python3 scripts/qualify_motion.py "$mode" "$prefix" --duration "$duration" --target-gait-ticks "${TODDLER_TARGET_GAIT_TICKS:-0}" "$capture_flags[@]" --linear-speed "${TODDLER_LINEAR_SPEED:-.04}" --angular-speed "${TODDLER_ANGULAR_SPEED:-.18}" --spawn-xy "$spawn[@]" \
     > "$prefix.client.txt" 2>&1
   local rc=$?
   cleanup

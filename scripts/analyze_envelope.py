@@ -45,6 +45,23 @@ def summarize(path):
                           (math.hypot(*relative(body_pose(r),initial)[:2])>=.005 or
                            abs(relative(body_pose(r),initial)[2])>=.02)), None)
             row['response_sim_s'] = onset
+    standing = next((r for r in source if r['kind']=='status' and r['wall']>=stop['wall']
+                     and r['values']['phase']=='standing'),None)
+    if end and epoch_ok:
+        last_body = max((r['wall'] for r in body
+                         if stop['wall']<=r['wall']<=end['wall'] and
+                         (r['values'][6]>=.02 or r['values'][7]>=.10)), default=stop['wall'])
+        last_leg = max((r['wall'] for r in source if r['kind']=='joints'
+                        and stop['wall']<=r['wall']<=end['wall']
+                        and any(abs(v)>=.10 for v in r['values']['velocity'])),
+                       default=stop['wall'])
+        row['last_speed_violation'] = ('leg' if last_leg>last_body else
+                                       'body' if last_body>last_leg else 'neither')
+    if standing and epoch_ok:
+        row['cancel_to_standing_target_sim_s'] = standing['sim']-stop['sim']
+        if row['stop_sim_s'] is not None:
+            row['post_standing_target_settle_sim_s'] = (
+                row['stop_sim_s']-row['cancel_to_standing_target_sim_s'])
     row['command_rtf'] = (stop['sim']-start['sim'])/max(.001,stop['wall']-start['wall'])
     odom = [r for r in source if r['kind']=='odom' and start['wall']<=r['wall']<=stop['wall']]
     moving = [r for r in odom if any(r['values']['twist'])]

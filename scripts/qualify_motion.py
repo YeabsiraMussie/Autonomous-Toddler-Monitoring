@@ -174,15 +174,28 @@ def stamped(pub, vector, stamp=None):
     pub.publish(msg)
 
 
-def stream(pub, vector, seconds, extra=lambda: None):
+def stream(pub, vector, seconds, extra=lambda: None, stop_when=None):
     start = rospy.get_time()
     deadline = time.monotonic() + 8
     while not rospy.is_shutdown() and rospy.get_time() - start < seconds:
         if time.monotonic() > deadline:
             raise RuntimeError('Simulation clock did not advance during command stream')
+        if stop_when is not None and stop_when():
+            return True
         stamped(pub, vector)
         extra()
         time.sleep(0.04)
+    return False
+
+
+def gait_progress(capture, origin, vector):
+    current = capture.odom[-1]['values']['pose']
+    x, y, yaw = displacement(origin, current)
+    if vector[2]:
+        elapsed = yaw / vector[2]
+    else:
+        elapsed = math.hypot(x, y) / math.hypot(*vector[:2])
+    return round(elapsed / .02)
 
 
 def publisher_child():
@@ -360,8 +373,15 @@ def trial(args, capture, result):
             scales = args.linear_speed / .04, args.angular_speed / .18
             vector = (vector[0]*scales[0], vector[1]*scales[0], vector[2]*scales[1])
         result['requested_twist'] = vector
-        stream(pub, vector, args.duration,
-               conflicting_input if mode == 'conflict' else lambda: None)
+        goal = args.target_gait_ticks
+        origin = capture.odom[-1]['values']['pose'] if goal else None
+        reached = stream(pub, vector, args.duration,
+                         conflicting_input if mode == 'conflict' else lambda: None,
+                         (lambda: gait_progress(capture, origin, vector) >= goal) if goal else None)
+        if goal:
+            result['target_gait_ticks'] = goal
+            result['target_gait_ticks_reached'] = reached
+            result['ticks_at_cancel_proxy'] = gait_progress(capture, origin, vector)
         request = capture.record('stop_request', mode)
         if mode == 'estop':
             result['estop_accepted'] = call('estop', capture)
@@ -484,6 +504,7 @@ def main():
     parser.add_argument('--spawn-xy', nargs=2, type=float, default=(0., 0.))
     parser.add_argument('--instrument', action='store_true')
     parser.add_argument('--scans', action='store_true')
+    parser.add_argument('--target-gait-ticks', type=int, default=0)
     parser.add_argument('--linear-speed', type=float, default=.04)
     parser.add_argument('--angular-speed', type=float, default=.18)
     parser.add_argument('--duration', type=float, default=0.7)
@@ -492,6 +513,8 @@ def main():
         parser.error('Trial duration must be between 0.1 and 2.0 simulation seconds')
     if not 0 < args.linear_speed <= .04 or not 0 < args.angular_speed <= .18:
         parser.error('Speeds must be positive and within the existing caps')
+    if not 0 <= args.target_gait_ticks <= 70 or (args.target_gait_ticks and args.mode not in VECTORS):
+        parser.error('Tick targets (up to 70) are supported only for directional motion trials')
     port = os.environ.get('TODDLER_SIM_ROS_PORT', '11425')
     if (port == '11311' or os.environ.get('ROS_MASTER_URI') != 'http://127.0.0.1:' + port
             or os.environ.get('ROS_IP') != '127.0.0.1'):
