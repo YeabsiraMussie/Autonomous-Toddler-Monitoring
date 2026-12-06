@@ -1,0 +1,9 @@
+[WARN] [1796550191.370347, 0.000000]: wait_for_service(/motion/cancel): failed to contact, will keep trying
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 556, in <module>
+    main()
+  File "scripts/qualify_motion.py", line 531, in main
+    rospy.wait_for_service('/motion/cancel', timeout=18)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/impl/tcpros_service.py", line 148, in wait_for_service
+    raise ROSException("timeout exceeded while waiting for service %s"%resolved_name)
+rospy.exceptions.ROSException: timeout exceeded while waiting for service /motion/cancel

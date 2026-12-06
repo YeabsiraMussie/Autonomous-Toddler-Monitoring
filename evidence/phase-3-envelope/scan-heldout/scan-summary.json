@@ -1,0 +1,448 @@
+[
+  {
+    "trial": "evidence/phase-3-envelope/heldout/back.jsonl.gz",
+    "error": "No complete motion observation in one simulation epoch"
+  },
+  {
+    "trial": "heldout-fwdA",
+    "methods": {
+      "raw": {
+        "endpoint_m": 0.010198472824479507,
+        "endpoint_yaw_rad": 0.00781917834388457,
+        "max_m": 0.010206033702972432,
+        "integral_m_s": 0.03671468452107375,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "gain": {
+        "endpoint_m": 0.008822147154138331,
+        "endpoint_yaw_rad": 0.00781917834388457,
+        "max_m": 0.011051778437791388,
+        "integral_m_s": 0.03264312546621428,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "stance": {
+        "endpoint_m": 0.008655925869929198,
+        "endpoint_yaw_rad": 0.039569834029771,
+        "max_m": 0.01200077306913978,
+        "integral_m_s": 0.03405528126646417,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "raw_gyro": {
+        "endpoint_m": 0.01017228844066445,
+        "endpoint_yaw_rad": 0.0005540597124746244,
+        "max_m": 0.010179908450977687,
+        "integral_m_s": 0.03662091805262356,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": null
+      },
+      "scan": {
+        "endpoint_m": 0.008539526546147902,
+        "endpoint_yaw_rad": 0.003554350636438933,
+        "max_m": 0.008921061010896564,
+        "integral_m_s": 0.030454275068152757,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 2.0451849999999494
+      },
+      "scan_gyro": {
+        "endpoint_m": 0.006588719734965641,
+        "endpoint_yaw_rad": 0.0005540597124746244,
+        "max_m": 0.007844974408287625,
+        "integral_m_s": 0.026003809246313733,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.4662049999998317
+      },
+      "guarded": {
+        "endpoint_m": 0.0086559258699292,
+        "endpoint_yaw_rad": 0.0005540597124746244,
+        "max_m": 0.01200077306913978,
+        "integral_m_s": 0.03405528126646417,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      }
+    },
+    "scan_samples": 46,
+    "support_cross_check": {
+      "compared": 45,
+      "flagged": 0
+    }
+  },
+  {
+    "trial": "evidence/phase-3-envelope/heldout/fwdB.jsonl.gz",
+    "error": "No complete motion observation in one simulation epoch"
+  },
+  {
+    "trial": "heldout-mix",
+    "methods": {
+      "raw": {
+        "endpoint_m": 0.007364908880447349,
+        "endpoint_yaw_rad": 0.017619290844821278,
+        "max_m": 0.00823102882721692,
+        "integral_m_s": 0.03176808146906388,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "gain": {
+        "endpoint_m": 0.0026387095927822564,
+        "endpoint_yaw_rad": 0.04016967412959541,
+        "max_m": 0.008882159811330536,
+        "integral_m_s": 0.014419084289096388,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "stance": {
+        "endpoint_m": 0.00643527104167111,
+        "endpoint_yaw_rad": 0.006582260469140497,
+        "max_m": 0.008121375903911866,
+        "integral_m_s": 0.027884607810669697,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "raw_gyro": {
+        "endpoint_m": 0.007541500623077207,
+        "endpoint_yaw_rad": 0.0014935633454361758,
+        "max_m": 0.008424894461862498,
+        "integral_m_s": 0.03257414563264675,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": null
+      },
+      "scan": {
+        "endpoint_m": 0.009331536097775171,
+        "endpoint_yaw_rad": 0.001033098326178497,
+        "max_m": 0.010239299379950226,
+        "integral_m_s": 0.03233022260170212,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 2.562101999999733
+      },
+      "scan_gyro": {
+        "endpoint_m": 0.00962704108967603,
+        "endpoint_yaw_rad": 0.0014935633454361758,
+        "max_m": 0.01092507910074971,
+        "integral_m_s": 0.033314767967406976,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.785750999999891
+      },
+      "guarded": {
+        "endpoint_m": 0.0064352710416711095,
+        "endpoint_yaw_rad": 0.0014935633454361758,
+        "max_m": 0.008121375903911866,
+        "integral_m_s": 0.027884607810669697,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      }
+    },
+    "scan_samples": 50,
+    "support_cross_check": {
+      "compared": 49,
+      "flagged": 0
+    }
+  },
+  {
+    "trial": "heldout-side",
+    "methods": {
+      "raw": {
+        "endpoint_m": 0.00964722397772253,
+        "endpoint_yaw_rad": 0.004325144447716367,
+        "max_m": 0.010401908502275804,
+        "integral_m_s": 0.03801707225913255,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "gain": {
+        "endpoint_m": 0.007831436120525562,
+        "endpoint_yaw_rad": 0.004325144447716367,
+        "max_m": 0.00869943916248222,
+        "integral_m_s": 0.03237506774556067,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "stance": {
+        "endpoint_m": 0.0028807070478025637,
+        "endpoint_yaw_rad": 0.013558266117087577,
+        "max_m": 0.006385807903071411,
+        "integral_m_s": 0.014812528955264009,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "raw_gyro": {
+        "endpoint_m": 0.00964757801471242,
+        "endpoint_yaw_rad": 0.0005798750196323471,
+        "max_m": 0.010402274200523014,
+        "integral_m_s": 0.03802119223905071,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": null
+      },
+      "scan": {
+        "endpoint_m": 0.011572497499831044,
+        "endpoint_yaw_rad": 0.0021675436998659114,
+        "max_m": 0.011930899848376027,
+        "integral_m_s": 0.035343285102842896,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.7741154999999509
+      },
+      "scan_gyro": {
+        "endpoint_m": 0.010458339762894137,
+        "endpoint_yaw_rad": 0.0005798750196323471,
+        "max_m": 0.010919405768569703,
+        "integral_m_s": 0.03372327949554383,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.436591500000084
+      },
+      "guarded": {
+        "endpoint_m": 0.0028807070478025637,
+        "endpoint_yaw_rad": 0.0005798750196323471,
+        "max_m": 0.006385807903071411,
+        "integral_m_s": 0.014812528955264009,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      }
+    },
+    "scan_samples": 49,
+    "support_cross_check": {
+      "compared": 48,
+      "flagged": 0
+    }
+  },
+  {
+    "trial": "heldout-turnA",
+    "methods": {
+      "raw": {
+        "endpoint_m": 0.005266496039159129,
+        "endpoint_yaw_rad": 0.05727384834989509,
+        "max_m": 0.008016678251609557,
+        "integral_m_s": 0.021968439998148116,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "gain": {
+        "endpoint_m": 0.005266496039159129,
+        "endpoint_yaw_rad": 0.0027666347404079732,
+        "max_m": 0.008016678251609557,
+        "integral_m_s": 0.021968439998148116,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "stance": {
+        "endpoint_m": 0.010366597592952768,
+        "endpoint_yaw_rad": 0.01928501782195348,
+        "max_m": 0.012025589617280116,
+        "integral_m_s": 0.04071079187898965,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "raw_gyro": {
+        "endpoint_m": 0.005266496039159129,
+        "endpoint_yaw_rad": 0.0012789139603911464,
+        "max_m": 0.008016678251609557,
+        "integral_m_s": 0.021968439998148116,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": null
+      },
+      "scan": {
+        "endpoint_m": 0.01461084371195718,
+        "endpoint_yaw_rad": 0.0037426398743116047,
+        "max_m": 0.01461084371195718,
+        "integral_m_s": 0.03491310471428287,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.8338810000000372
+      },
+      "scan_gyro": {
+        "endpoint_m": 0.01318559633792275,
+        "endpoint_yaw_rad": 0.0012789139603911464,
+        "max_m": 0.01318559633792275,
+        "integral_m_s": 0.034107130343280466,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.5505889999998246
+      },
+      "guarded": {
+        "endpoint_m": 0.010366597592952768,
+        "endpoint_yaw_rad": 0.0012789139603911464,
+        "max_m": 0.012025589617280116,
+        "integral_m_s": 0.04071079187898965,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      }
+    },
+    "scan_samples": 48,
+    "support_cross_check": {
+      "compared": 47,
+      "flagged": 0
+    }
+  },
+  {
+    "trial": "heldout-turnB",
+    "methods": {
+      "raw": {
+        "endpoint_m": 0.00823833436803602,
+        "endpoint_yaw_rad": 0.044616938873124526,
+        "max_m": 0.009785576808521086,
+        "integral_m_s": 0.031837494135601475,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "gain": {
+        "endpoint_m": 0.00823833436803602,
+        "endpoint_yaw_rad": 0.015423544217178535,
+        "max_m": 0.009785576808521086,
+        "integral_m_s": 0.031837494135601475,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "stance": {
+        "endpoint_m": 0.008542803016978299,
+        "endpoint_yaw_rad": 0.028215034927689234,
+        "max_m": 0.009845922445606243,
+        "integral_m_s": 0.034964943142704374,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "raw_gyro": {
+        "endpoint_m": 0.00823833436803602,
+        "endpoint_yaw_rad": 0.0002603649885888244,
+        "max_m": 0.009785576808521086,
+        "integral_m_s": 0.031837494135601475,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": null
+      },
+      "scan": {
+        "endpoint_m": 0.012691996277923848,
+        "endpoint_yaw_rad": 0.00179130167794226,
+        "max_m": 0.012771340905959997,
+        "integral_m_s": 0.0360861011979897,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.951444999999996
+      },
+      "scan_gyro": {
+        "endpoint_m": 0.011670929063406502,
+        "endpoint_yaw_rad": 0.0002603649885888244,
+        "max_m": 0.011766067596315516,
+        "integral_m_s": 0.03367889828210251,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.6082280000002669
+      },
+      "guarded": {
+        "endpoint_m": 0.008542803016978299,
+        "endpoint_yaw_rad": 0.0002603649885888244,
+        "max_m": 0.009845922445606243,
+        "integral_m_s": 0.034964943142704374,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      }
+    },
+    "scan_samples": 50,
+    "support_cross_check": {
+      "compared": 49,
+      "flagged": 0
+    }
+  },
+  {
+    "trial": "heading-reference-backwardRef",
+    "methods": {
+      "raw": {
+        "endpoint_m": 0.0009017952936174546,
+        "endpoint_yaw_rad": 0.01438867723337256,
+        "max_m": 0.008079594400803043,
+        "integral_m_s": 0.010335526188238095,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "gain": {
+        "endpoint_m": 0.006331668664571737,
+        "endpoint_yaw_rad": 0.01438867723337256,
+        "max_m": 0.0114622967148789,
+        "integral_m_s": 0.030007039665815492,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "stance": {
+        "endpoint_m": 0.008495500672939981,
+        "endpoint_yaw_rad": 0.01838587440325705,
+        "max_m": 0.00911018334520089,
+        "integral_m_s": 0.03642882581872956,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      },
+      "raw_gyro": {
+        "endpoint_m": 0.000890362342992062,
+        "endpoint_yaw_rad": 0.0022564242737705756,
+        "max_m": 0.008090247840507958,
+        "integral_m_s": 0.010455369697641749,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": null
+      },
+      "scan": {
+        "endpoint_m": 0.010141959504952077,
+        "endpoint_yaw_rad": 0.0023640775611644856,
+        "max_m": 0.011342421623272984,
+        "integral_m_s": 0.03817460760362309,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 2.340078999999884
+      },
+      "scan_gyro": {
+        "endpoint_m": 0.010250472304361356,
+        "endpoint_yaw_rad": 0.0022564242737705756,
+        "max_m": 0.011918658680407802,
+        "integral_m_s": 0.038755268415711835,
+        "sample_coverage": 1.0,
+        "valid_updates": 1.0,
+        "median_cpu_ms": 1.7174729999998029
+      },
+      "guarded": {
+        "endpoint_m": 0.008495500672939981,
+        "endpoint_yaw_rad": 0.0022564242737705756,
+        "max_m": 0.00911018334520089,
+        "integral_m_s": 0.03642882581872956,
+        "sample_coverage": 1.0,
+        "valid_updates": null,
+        "median_cpu_ms": null
+      }
+    },
+    "scan_samples": 51,
+    "support_cross_check": {
+      "compared": 50,
+      "flagged": 0
+    }
+  }
+]

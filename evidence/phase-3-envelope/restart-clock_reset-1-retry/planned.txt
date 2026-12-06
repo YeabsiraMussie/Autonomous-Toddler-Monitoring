@@ -1,0 +1,1 @@
+verified recovery_check .7 realistic_playroom linear=.02 angular=.18 recovery_restart:=true

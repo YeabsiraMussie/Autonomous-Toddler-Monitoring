@@ -1,0 +1,6 @@
+{
+  "completed": false,
+  "duration": 0.7,
+  "error": "RuntimeError('Timed out waiting for standing and feedback',)",
+  "mode": "rotate"
+}

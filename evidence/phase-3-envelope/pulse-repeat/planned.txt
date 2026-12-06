@@ -1,0 +1,6 @@
+f20a forward 1.4 realistic_playroom linear=.02 angular=.09 ticks=32 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false
+f20b forward 1.4 realistic_playroom linear=.02 angular=.09 ticks=32 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false
+f30a forward 1.4 realistic_playroom linear=.03 angular=.09 ticks=32 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false
+f30b forward 1.4 realistic_playroom linear=.03 angular=.09 ticks=32 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false
+r09a rotate 1.4 realistic_playroom linear=.02 angular=.09 ticks=32 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false
+r09b rotate 1.4 realistic_playroom linear=.02 angular=.09 ticks=32 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false

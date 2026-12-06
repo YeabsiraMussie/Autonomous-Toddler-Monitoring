@@ -1,0 +1,7 @@
+fwdA 0
+fwdB 1
+back 1
+side 0
+turnA 0
+turnB 0
+mix 0

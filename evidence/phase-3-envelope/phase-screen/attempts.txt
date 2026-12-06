@@ -1,0 +1,6 @@
+f20early 0
+f20edge 0
+f20late 0
+f30early 1
+f30edge 0
+f30late 0

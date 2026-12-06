@@ -1,0 +1,3 @@
+r04retry rotate .7 realistic_playroom linear=.04 angular=.045 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false
+r09repeat rotate .7 realistic_playroom linear=.04 angular=.09 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=false
+r09heading rotate .7 realistic_playroom linear=.04 angular=.09 spawn_yaw:=2.07 stance_candidate:=true contact_capture:=false

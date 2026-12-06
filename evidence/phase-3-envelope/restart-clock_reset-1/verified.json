@@ -1,0 +1,9 @@
+{
+  "authorization_blocked_before_reset": true,
+  "completed": false,
+  "duration": 0.7,
+  "error": "TypeError(\"record() missing 1 required positional argument: 'values'\",)",
+  "guest_load_start": 37.15,
+  "initial_heading_rad": 1.565242857958508,
+  "mode": "recovery_check"
+}

@@ -309,3 +309,34 @@ those ports. The optional candidate has no TF publisher and appears on
 `/odom/stance_candidate`. Preserve the default 40 mm gait lift for normal
 demos. See the [resumed Phase 3 evidence](evidence/phase-3-resumed/README.md)
 for the controlled comparison and fault results.
+
+## Phase 3 operating-envelope refinement
+
+The speed/phase commands below are bounded development demonstrations.
+The production gait, limits and odometry authority retain their original
+settings. For supervised visual testing, start the realistic playroom
+with `gui:=true rviz:=true`, then run the monitor in the separately sourced
+Zsh terminal after the supervisor has confirmed idle.
+
+```zsh
+rosrun toddler_sim monitor_experiment.py forward --speed .02 --duration .79 --output ~/jethexa_experiments
+```
+
+For an independent headless pulse and LiDAR capture, shut down that
+interactive launch on the isolated ports first. Use a unique output
+directory. The pulse tool cancels at a bounded gait-tick target and
+still relies on the normal motion supervisor.
+
+```zsh
+cd ~/jethexa_vm/src/toddler_sim
+export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
+source scripts/session.zsh
+mkdir -p evidence/runtime
+TODDLER_TARGET_GAIT_TICKS=32 TODDLER_CAPTURE_SCANS=true TODDLER_STANCE_CANDIDATE=true scripts/qualify_suite.zsh evidence/runtime/envelope-demo envelope demo,forward,.02,.09,1.4,1.57
+python3 scripts/replay_scan_odometry.py evidence/runtime/envelope-replay evidence/runtime/envelope-demo/demo.jsonl.gz
+```
+
+For a clock or controller fault, use the explicit guarded restart
+procedure. It keeps a recovery latch on the fresh launch until healthy
+standing is verified and an operator resets it. Reset leaves motion
+disarmed. [Recovery procedure and commands](evidence/phase-3-envelope/RECOVERY.md)

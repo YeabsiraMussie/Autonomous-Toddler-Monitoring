@@ -1,0 +1,19 @@
+{
+  "authorization_latched": true,
+  "clock_reset_latched": true,
+  "completed": true,
+  "confirmed": false,
+  "duration": 0.7,
+  "fresh_joint_samples_after_reset": 0,
+  "guest_load_start": 26.52,
+  "initial_heading_rad": 1.5654690495583161,
+  "mode": "clock_reset",
+  "motion_applied": true,
+  "requested_twist": [
+    0.02,
+    0.0,
+    0.0
+  ],
+  "reset_rejected": true,
+  "stop_request_latency_wall_s": 0.12665688499691896
+}

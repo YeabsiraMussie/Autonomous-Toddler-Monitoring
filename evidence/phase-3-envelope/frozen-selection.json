@@ -1,0 +1,25 @@
+{
+  "criteria": "Most repeated passes, then lower worst stop time, then higher speed. A pass requires target reached, confirmed stop within both gates and at least 5 mm forward progress.",
+  "candidates": [
+    {
+      "speed": 0.02,
+      "passes": 2,
+      "attempts": 2,
+      "worst_sim_s": 1.0600000000000005
+    },
+    {
+      "speed": 0.03,
+      "passes": 1,
+      "attempts": 2,
+      "worst_sim_s": 1.3500000000000005
+    }
+  ],
+  "selected": {
+    "speed": 0.02,
+    "passes": 2,
+    "attempts": 2,
+    "worst_sim_s": 1.0600000000000005
+  },
+  "angular": 0.09,
+  "ticks": 32
+}

@@ -507,3 +507,32 @@ started and no motion commands were issued during this follow-up.
 | Phase 2C odometry | Capture raw estimate and Gazebo reference, then quantify displacement and yaw error | Blocked |
 
 No numerical runtime measurements are available for this follow-up.
+
+## Phase 3 operating-envelope refinement
+
+The original thresholds remain in use. At a fixed 0.70 s command,
+none of four forward speeds from 0.01 to 0.04 m/s met both proposed
+stop limits. The prior 25 starts showed leg speed as the last stop
+condition violated in every measured trial. A bounded 32-tick pulse
+was more promising than speed reduction alone, but did not qualify
+across directions and headings. At the frozen 0.02 m/s and 0.09 rad/s,
+three of seven held-out starts met the stop limits and two met both the
+stop and minimum-progress checks. Two starts were safely denied.
+[Operating envelope](evidence/phase-3-envelope/OPERATING_ENVELOPE.md)
+
+The new guarded-restart procedure repeated clock and controller fault
+recovery successfully twice each after valid fault injection. Faults
+did not permit an in-place reset. Failed startup holds remain latched.
+[Recovery evidence](evidence/phase-3-envelope/RECOVERY.md)
+
+Six independent scan replays included five usable original held-out
+starts and one separately reported backward reference run. Gyro-assisted
+raw improved yaw while preserving raw translation. Scan plus gyro
+showed independent yaw and translation observability in the static room,
+but increased median planar endpoint error from 8.2 to 10.5 mm over
+the original five usable starts. No production TF or odometry authority
+changed. [Odometry results](evidence/phase-3-envelope/ODOMETRY.md)
+
+**Phase 3 remains open.** The test data support continued stationary
+monitoring and bounded supervised motion development. They do not
+qualify reliable navigation or readiness for SLAM qualification.

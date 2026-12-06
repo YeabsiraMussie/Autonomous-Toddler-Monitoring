@@ -125,8 +125,10 @@ def evaluate(path, dest):
     rows = read_rows(path)
     scans = {r['values']['stamp']:r['values'] for r in rows if r['kind']=='scan'
              and r['values']['frame']=='lidar_visual_link'}
-    start = next(r['sim'] for r in rows if r['kind']=='trial_start')
-    end = next(r['sim'] for r in reversed(rows) if r['kind']=='observation_end')
+    start = next((r['sim'] for r in rows if r['kind']=='trial_start'),None)
+    end = next((r['sim'] for r in reversed(rows) if r['kind']=='observation_end'),None)
+    if start is None or end is None or end <= start:
+        raise ValueError('No complete motion observation in one simulation epoch')
     scans = [scans[t] for t in sorted(scans) if start <= t <= end]
     if len(scans)<3:
         raise ValueError('insufficient scans')

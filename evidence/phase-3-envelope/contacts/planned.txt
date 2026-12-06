@@ -1,0 +1,2 @@
+contact20 forward .79 realistic_playroom linear=.02 angular=.09 ticks=0 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=true
+contact30 forward .79 realistic_playroom linear=.03 angular=.09 ticks=0 spawn_yaw:=1.57 stance_candidate:=true contact_capture:=true

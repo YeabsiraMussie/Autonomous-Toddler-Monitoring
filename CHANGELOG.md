@@ -62,3 +62,9 @@
 - Added instrumented gait, contact, joint tracking and fault qualification captures.
 - Added an opt-in stance-leg and gyro odometry candidate with its own output and quality topics.
 - Added comparative CSV and SVG exports, preserving the recorded Phase 2R and original Phase 3 results.
+
+## Phase 3 envelope refinement
+
+- Screened velocity and cancellation phase within the existing supervisor limits.
+- Added bounded gait-tick probes, an explicit recovery-latched simulator start, and replayable LiDAR and gyro evidence.
+- Evaluated local scan registration, gyro assistance and a stance cross-check without changing production odometry or TF authority.
