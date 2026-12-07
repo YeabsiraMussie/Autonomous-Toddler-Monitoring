@@ -1,0 +1,1 @@
+realistic-restricted,realistic,0.38,0.16,-0.35,false,false,false,false

@@ -1,0 +1,5 @@
+{
+  "complete": false,
+  "world": "simple",
+  "error": "ValueError('operands could not be broadcast together with shapes (73,2) (3,) ',)"
+}

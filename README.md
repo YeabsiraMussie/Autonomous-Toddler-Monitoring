@@ -363,3 +363,11 @@ Phase 4 maps, with raw odometry as its default. See the
 the Phase 5 maps and AMCL. The stationary and idealized reference demos
 are described in the [Phase 6 walkthrough](PHASE6_DEMO.md). See the
 [qualification evidence](evidence/phase-6/RESULTS.md).
+
+### Phase 6 refinement
+
+The isolated navigation guard checks the swept leg envelope and validates
+diagnostic velocity against current planning, scan and pose inputs. See the
+[refinement evidence](evidence/phase-6-refinement/RESULTS.md),
+[personal demonstration](PHASE6_REFINEMENT_DEMO.md), and
+[proposed Phase 7 contracts](PHASE7_INTERFACES.md).

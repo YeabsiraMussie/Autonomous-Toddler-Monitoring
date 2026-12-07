@@ -1,0 +1,255 @@
+... logging to /tmp/p6rf/log/d52fa66e-f1d8-11f1-b9c8-000c2990786b/roslaunch-ubuntu-129.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/navigation_reference.launch
+[1mstarted roslaunch server http://127.0.0.1:42715/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /move_base/DWAPlannerROS/acc_lim_theta: 0.28
+ * /move_base/DWAPlannerROS/acc_lim_trans: 0.045
+ * /move_base/DWAPlannerROS/acc_lim_x: 0.045
+ * /move_base/DWAPlannerROS/acc_lim_y: 0.035
+ * /move_base/DWAPlannerROS/angular_sim_granularity: 0.04
+ * /move_base/DWAPlannerROS/forward_point_distance: 0.16
+ * /move_base/DWAPlannerROS/goal_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/latch_xy_goal_tolerance: True
+ * /move_base/DWAPlannerROS/max_vel_theta: 0.12
+ * /move_base/DWAPlannerROS/max_vel_trans: 0.025
+ * /move_base/DWAPlannerROS/max_vel_x: 0.025
+ * /move_base/DWAPlannerROS/max_vel_y: 0.0
+ * /move_base/DWAPlannerROS/min_vel_theta: 0.09
+ * /move_base/DWAPlannerROS/min_vel_trans: 0.005
+ * /move_base/DWAPlannerROS/min_vel_x: 0.0
+ * /move_base/DWAPlannerROS/min_vel_y: 0.0
+ * /move_base/DWAPlannerROS/occdist_scale: 0.1
+ * /move_base/DWAPlannerROS/odom_topic: /phase6/reference...
+ * /move_base/DWAPlannerROS/path_distance_bias: 20.0
+ * /move_base/DWAPlannerROS/publish_cost_grid_pc: False
+ * /move_base/DWAPlannerROS/publish_traj_pc: True
+ * /move_base/DWAPlannerROS/sim_granularity: 0.01
+ * /move_base/DWAPlannerROS/sim_time: 4.0
+ * /move_base/DWAPlannerROS/stop_time_buffer: 0.6
+ * /move_base/DWAPlannerROS/twirling_scale: 0.35
+ * /move_base/DWAPlannerROS/vth_samples: 11
+ * /move_base/DWAPlannerROS/vx_samples: 5
+ * /move_base/DWAPlannerROS/vy_samples: 1
+ * /move_base/DWAPlannerROS/xy_goal_tolerance: 0.07
+ * /move_base/DWAPlannerROS/yaw_goal_tolerance: 0.12
+ * /move_base/NavfnROS/allow_unknown: False
+ * /move_base/NavfnROS/default_tolerance: 0.0
+ * /move_base/base_global_planner: navfn/NavfnROS
+ * /move_base/base_local_planner: dwa_local_planner...
+ * /move_base/clearing_rotation_allowed: False
+ * /move_base/controller_frequency: 4.0
+ * /move_base/controller_patience: 2.0
+ * /move_base/global_costmap/always_send_full_costmap: True
+ * /move_base/global_costmap/footprint: [[0.28, 0], [0.24...
+ * /move_base/global_costmap/footprint_padding: 0.01
+ * /move_base/global_costmap/global_frame: map
+ * /move_base/global_costmap/inflation/cost_scaling_factor: 5.0
+ * /move_base/global_costmap/inflation/inflation_radius: 0.48
+ * /move_base/global_costmap/lidar/observation_sources: scan
+ * /move_base/global_costmap/lidar/scan/clearing: True
+ * /move_base/global_costmap/lidar/scan/data_type: LaserScan
+ * /move_base/global_costmap/lidar/scan/expected_update_rate: 0.45
+ * /move_base/global_costmap/lidar/scan/inf_is_valid: True
+ * /move_base/global_costmap/lidar/scan/marking: True
+ * /move_base/global_costmap/lidar/scan/max_obstacle_height: 1.0
+ * /move_base/global_costmap/lidar/scan/min_obstacle_height: -0.15
+ * /move_base/global_costmap/lidar/scan/observation_persistence: 0.0
+ * /move_base/global_costmap/lidar/scan/obstacle_range: 5.0
+ * /move_base/global_costmap/lidar/scan/raytrace_range: 6.0
+ * /move_base/global_costmap/lidar/scan/topic: /phase6/obstacle_...
+ * /move_base/global_costmap/lidar/track_unknown_space: True
+ * /move_base/global_costmap/plugins: [{'type': 'costma...
+ * /move_base/global_costmap/publish_frequency: 4.0
+ * /move_base/global_costmap/resolution: 0.05
+ * /move_base/global_costmap/robot_base_frame: base_link
+ * /move_base/global_costmap/rolling_window: False
+ * /move_base/global_costmap/static/map_topic: /phase6/planning_map
+ * /move_base/global_costmap/static/track_unknown_space: True
+ * /move_base/global_costmap/track_unknown_space: True
+ * /move_base/global_costmap/transform_tolerance: 0.35
+ * /move_base/global_costmap/update_frequency: 4.0
+ * /move_base/local_costmap/always_send_full_costmap: True
+ * /move_base/local_costmap/footprint: [[0.28, 0], [0.24...
+ * /move_base/local_costmap/footprint_padding: 0.01
+ * /move_base/local_cost[ WARN] [1796604906.729394746]: The /phase6/obstacle_scan observation buffer has not been updated for 0.87 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604906.827144738]: The /phase6/obstacle_scan observation buffer has not been updated for 0.63 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604911.308766235]: The goal sent to the navfn planner is off the global costmap. Planning will always fail to this goal.
+[ERROR] [1796604920.896231013]: Aborting because a valid plan could not be found. Even after executing all recovery behaviors
+[ WARN] [1796604933.728928427]: The /phase6/obstacle_scan observation buffer has not been updated for 0.47 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604933.827158306]: The /phase6/obstacle_scan observation buffer has not been updated for 0.56 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604933.841619342]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796604933.952085790]: The /phase6/obstacle_scan observation buffer has not been updated for 0.69 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604933.979051832]: The /phase6/obstacle_scan observation buffer has not been updated for 0.72 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.077704944]: The /phase6/obstacle_scan observation buffer has not been updated for 0.81 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.091920820]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796604934.202264185]: The /phase6/obstacle_scan observation buffer has not been updated for 0.94 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.230375703]: The /phase6/obstacle_scan observation buffer has not been updated for 0.97 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.327393164]: The /phase6/obstacle_scan observation buffer has not been updated for 1.06 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.341944080]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796604934.453107658]: The /phase6/obstacle_scan observation buffer has not been updated for 1.19 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.478799943]: The /phase6/obstacle_scan observation buffer has not been updated for 1.22 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.578225973]: The /phase6/obstacle_scan observation buffer has not been updated for 1.32 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.592025699]: [/move_base]:Sensor data is out of date, we're not going to allow commanding of the base for safety
+[ WARN] [1796604934.702307345]: The /phase6/obstacle_scan observation buffer has not been updated for 1.44 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.729415458]: The /phase6/obstacle_scan observation buffer has not been updated for 1.47 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.827012897]: The /phase6/obstacle_scan observation buffer has not been updated for 1.56 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.952093039]: The /phase6/obstacle_scan observation buffer has not been updated for 1.69 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604934.978985169]: The /phase6/obstacle_scan observation buffer has not been updated for 1.72 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.077150331]: The /phase6/obstacle_scan observation buffer has not been updated for 1.81 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.202464779]: The /phase6/obstacle_scan observation buffer has not been updated for 1.94 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.230930108]: The /phase6/obstacle_scan observation buffer has not been updated for 1.97 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.330293862]: The /phase6/obstacle_scan observation buffer has not been updated for 2.07 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.452341816]: The /phase6/obstacle_scan observation buffer has not been updated for 2.19 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.479657292]: The /phase6/obstacle_scan observation buffer has not been updated for 2.22 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.577925663]: The /phase6/obstacle_scan observation buffer has not been updated for 2.32 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.702773798]: The /phase6/obstacle_scan observation buffer has not been updated for 2.44 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.729539156]: The /phase6/obstacle_scan observation buffer has not been updated for 2.47 seconds, and it should be updated every 0.45 seconds.
+[ WARN] [1796604935.827088158]: The /phase6/obstacle_scan observation buffer has not been updated for 2.56 seconds, and it should be updated every 0.45 seconds.
+[ INFO] [1796604905.477776575]: global_costmap: Using plugin "static"
+[ INFO] [1796604905.499134778]: Requesting the map...
+[ INFO] [1796604905.722115416]: Resizing costmap to 224 X 192 at 0.050000 m/pix
+[ INFO] [1796604905.821642911]: Received a 224 X 192 map at 0.050000 m/pix
+[ INFO] [1796604905.829522232]: global_costmap: Using plugin "lidar"
+[ INFO] [1796604905.837573580]:     Subscribed to Topics: scan
+[ INFO] [1796604905.896659953]: global_costmap: Using plugin "inflation"
+[ INFO] [1796604906.028197061]: local_costmap: Using plugin "static"
+[ INFO] [1796604906.036483292]: Requesting the map...
+[ INFO] [1796604906.043671524]: Resizing static layer to 224 X 192 at 0.050000 m/pix
+[ INFO] [1796604906.142711542]: Received a 224 X 192 map at 0.050000 m/pix
+[ INFO] [1796604906.154792371]: local_costmap: Using plugin "lidar"
+[ INFO] [1796604906.170319242]:     Subscribed to Topics: scan
+[ INFO] [1796604906.224481192]: local_costmap: Using plugin "inflation"
+[ INFO] [1796604906.354814362]: Created local_planner dwa_local_planner/DWAPlannerROS
+[ INFO] [1796604906.363111796]: Sim period is set to 0.25
+[ INFO] [1796604906.929775776]: odom received!
+[ INFO] [1796604907.408325023]: Got new plan
+[ INFO] [1796604907.908107495]: Got new plan
+[ INFO] [1796604908.408804942]: Got new plan
+[ INFO] [1796604908.908412553]: Got new plan
+[ INFO] [1796604909.408248521]: Got new plan
+[ INFO] [1796604909.911904796]: Got new plan
+[ INFO] [1796604911.559676416]: Got new plan
+[ INFO] [1796604911.810553378]: Got new plan
+[ INFO] [1796604912.310196917]: Got new plan
+[ INFO] [1796604912.810119320]: Got new plan
+[ INFO] [1796604913.310137865]: Got new plan
+[ INFO] [1796604913.810175183]: Got new plan
+[ INFO] [1796604914.310105755]: Got new plan
+[ INFO] [1796604914.810151276]: Got new plan
+[ INFO] [1796604915.310184865]: Got new plan
+[ INFO] [1796604915.810333513]: Got new plan
+[ INFO] [1796604916.310525130]: Got new plan
+[ INFO] [1796604916.560811921]: Goal reached
+[ INFO] [1796604922.258546353]: Got new plan
+[ INFO] [1796604922.758605611]: Got new plan
+[ INFO] [1796604923.258651730]: Got new plan
+[ INFO] [1796604923.758537325]: Got new plan
+[ INFO] [1796604924.258431247]: Got new plan
+[ INFO] [1796604925.699841340]: Got new plan
+[ INFO] [1796604926.199139650]: Got new plan
+[ INFO] [1796604926.698775070]: Got new plan
+[ INFO] [1796604927.199136721]: Got new plan
+[ INFO] [1796604927.698771063]: Got new plan
+[ INFO] [1796604929.141242425]: Got new plan
+[ INFO] [1796604929.640650110]: Got new plan
+[ INFO] [1796604930.140978991]: Got new plan
+[ INFO] [1796604930.640790419]: Got new plan
+[ INFO] [1796604931.140841466]: Got new plan
+[ INFO] [1796604932.591712468]: Got new plan
+[ INFO] [1796604933.091934836]: Got new plan
+[ INFO] [1796604933.591682248]: Got new plan
+[ INFO] [1796604936.722644768]: Got new plan
+[ INFO] [1796604936.973095719]: Got new plan
+[ INFO] [1796604937.472808727]: Got new plan
+[ INFO] [1796604937.973716666]: Got new plan
+[ INFO] [1796604941.164518847]: Got new plan
+[ INFO] [1796604941.414983241]: Got new plan
+[ INFO] [1796604941.914599405]: Got new plan
+[ INFO] [1796604942.414783026]: Got new plan
+[ INFO] [1796604945.581495549]: Got new plan
+[ INFO] [1796604950.246725263]: Got new plan
+[ INFO] [1796604950.746836975]: Got new plan
+[ INFO] [1796604951.246731771]: Got new plan
+map/global_frame: odom
+ * /move_base/local_costmap/height: 3.0
+ * /move_base/local_costmap/inflation/cost_scaling_factor: 5.0
+ * /move_base/local_costmap/inflation/inflation_radius: 0.48
+ * /move_base/local_costmap/lidar/observation_sources: scan
+ * /move_base/local_costmap/lidar/scan/clearing: True
+ * /move_base/local_costmap/lidar/scan/data_type: LaserScan
+ * /move_base/local_costmap/lidar/scan/expected_update_rate: 0.45
+ * /move_base/local_costmap/lidar/scan/inf_is_valid: True
+ * /move_base/local_costmap/lidar/scan/marking: True
+ * /move_base/local_costmap/lidar/scan/max_obstacle_height: 1.0
+ * /move_base/local_costmap/lidar/scan/min_obstacle_height: -0.15
+ * /move_base/local_costmap/lidar/scan/observation_persistence: 0.0
+ * /move_base/local_costmap/lidar/scan/obstacle_range: 5.0
+ * /move_base/local_costmap/lidar/scan/raytrace_range: 6.0
+ * /move_base/local_costmap/lidar/scan/topic: /phase6/obstacle_...
+ * /move_base/local_costmap/lidar/track_unknown_space: True
+ * /move_base/local_costmap/plugins: [{'type': 'costma...
+ * /move_base/local_costmap/publish_frequency: 5.0
+ * /move_base/local_costmap/resolution: 0.05
+ * /move_base/local_costmap/robot_base_frame: base_link
+ * /move_base/local_costmap/rolling_window: True
+ * /move_base/local_costmap/static/map_topic: /phase6/planning_map
+ * /move_base/local_costmap/static/track_unknown_space: True
+ * /move_base/local_costmap/track_unknown_space: True
+ * /move_base/local_costmap/transform_tolerance: 0.35
+ * /move_base/local_costmap/update_frequency: 8.0
+ * /move_base/local_costmap/width: 3.0
+ * /move_base/make_plan_add_unreachable_goal: False
+ * /move_base/make_plan_clear_costmap: False
+ * /move_base/oscillation_timeout: 0.0
+ * /move_base/planner_frequency: 2.0
+ * /move_base/planner_patience: 3.0
+ * /move_base/recovery_behavior_enabled: False
+ * /move_base/recovery_behaviors: []
+ * /navigation_guard/forward_cone: False
+ * /navigation_reference/hold: False
+ * /navigation_reference/package_root: /home/hiwonder/je...
+ * /navigation_reference/start: [-0.8, 0.37, 0]
+ * /phase6/crawl: True
+ * /phase6/mode: virtual
+ * /phase6/visual: False
+ * /phase6/world: simple
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+
+NODES
+  /
+    map_server (map_server/map_server)
+    move_base (move_base/move_base)
+    navigation_guard (toddler_sim/navigation_guard.py)
+    navigation_map (toddler_sim/navigation_map.py)
+    navigation_reference (toddler_sim/navigation_reference.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [143][0m
+[1mROS_MASTER_URI=http://127.0.0.1:15455[0m
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/navigation_reference.launch http://127.0.0.1:15455
+[1msetting /run_id to d52fa66e-f1d8-11f1-b9c8-000c2990786b[0m
+[1mprocess[rosout-1]: started with pid [155][0m
+started core service [/rosout]
+[1mprocess[navigation_guard-2]: started with pid [162][0m
+[1mprocess[map_server-3]: started with pid [165][0m
+[1mprocess[navigation_reference-4]: started with pid [172][0m
+[1mprocess[navigation_map-5]: started with pid [176][0m
+[1mprocess[move_base-6]: started with pid [177][0m
+[move_base-6] killing on exit
+[navigation_map-5] killing on exit
+[navigation_reference-4] killing on exit
+[map_server-3] killing on exit
+[navigation_guard-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

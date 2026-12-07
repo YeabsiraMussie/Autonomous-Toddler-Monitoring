@@ -573,3 +573,9 @@ latency, clearance, velocity traces, costmap response, reference outcome
 and unresolved cases. Every JetHexa-side experiment in Phase 6 was
 stationary. The Phase 3 locomotion, stopping, fault recovery and odometry
 qualification remains open.
+
+### Phase 6 reliability refinement
+
+The [refinement report](evidence/phase-6-refinement/RESULTS.md) records
+replayed paths, matched directional probes, synthetic diagnostics,
+the isolated closed loop and the standing Gazebo isolation check.

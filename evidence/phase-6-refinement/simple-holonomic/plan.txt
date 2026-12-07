@@ -1,0 +1,1 @@
+simple-holonomic,simple,-0.75,0.30,0.25,true,false,false,false

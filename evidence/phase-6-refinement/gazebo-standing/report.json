@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "world": "simple",
+  "mode": "stationary_jethexa",
+  "crawl": true,
+  "controller_hz": 4.0,
+  "rollout_s": 4.0,
+  "body_excursion_m": 0.0003059934565320332,
+  "wall_s": 28.292438949996722,
+  "sim_s": 23.73,
+  "rtf": 0.8387399913432614,
+  "cpu_pct": 8.906973359397465,
+  "rss": "VmRSS:\t   32328 kB"
+}

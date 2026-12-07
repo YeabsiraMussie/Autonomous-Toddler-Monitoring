@@ -1,0 +1,1 @@
+realistic-directional,realistic,0.38,0.16,-0.35,true,true,false,false

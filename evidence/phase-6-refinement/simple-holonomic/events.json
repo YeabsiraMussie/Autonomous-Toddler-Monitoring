@@ -1,0 +1,1 @@
+[{"event": "unknown_mask_verified", "sim": 1796604640.5697947, "wall": 92888.872610296, "data": 36945}, {"event": "send_goal", "sim": 1796604641.3353431, "wall": 92889.638119732, "data": {"case": "forward", "goal": [-0.43994802505259367, 0.3791692669614473, 0.25]}}, {"event": "cancel_goal", "sim": 1796604644.3540184, "wall": 92892.656800051, "data": "forward"}]

@@ -1,0 +1,1 @@
+simple-restricted,simple,-0.75,0.30,0.25,false,false,false,false

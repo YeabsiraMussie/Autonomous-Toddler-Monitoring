@@ -1,0 +1,6 @@
+synthetic_case,target_rays,occluder_rays,masked_rays
+tall,57,0,0
+low-toy,0,0,0
+close-inside-minimum,0,0,0
+occluded,0,153,0
+partially-obstructed,0,0,181

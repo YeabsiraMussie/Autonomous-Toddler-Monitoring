@@ -388,3 +388,23 @@ Implementation details for move_base, NavFn, DWA and the costmap
 plugins are pinned to the upstream [Melodic Navigation revision](https://github.com/ros-navigation/navigation/tree/c81a8b1da643a58fe31957b6da2aa02f1ddc3fc7).
 The [Phase 6 evidence](evidence/phase-6/RESULTS.md) contains scenario results,
 planner output and runtime captures.
+
+### Phase 6 reliability refinement
+
+The new guard observes the native move_base action, NavFn route, raw
+diagnostic Twist, saved map, live global costmap, scan and pose. It computes
+an occupancy-only conservative swept bound using a disk that contains the
+entire padded leg envelope at every heading. It rechecks the current pose
+and a short command rollout. Gazebo survey geometry is confined to
+evaluation and the separately labelled reference scan fixture. A
+rejected path inhibits diagnostic output while the planner is free to
+try a fresh route.
+
+The reference subscribes exclusively to the guard's validated topic.
+The stationary JetHexa launch has no movement consumer on that topic.
+Raw planner samples remain available for analysis. The restricted
+crawl sampler uses longitudinal translation and turning. The optional
+holonomic sampler adds lateral motion and the diagnostic directional
+policy can reject lateral-dominant samples. The
+[refinement report](evidence/phase-6-refinement/RESULTS.md) describes
+the observed path availability and blind-zone trade-offs.

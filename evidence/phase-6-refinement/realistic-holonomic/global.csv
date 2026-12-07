@@ -1,0 +1,2 @@
+case,start_x,start_y,goal_x,goal_y,goal_cell,goal_cost,navfn_returned,wall_s,points,error,path_m,endpoint_error_m,clearance_m,touches_unknown_or_occupied
+forward,0.38,0.16,0.6805992681111612,0.050272701614255566,0,0,True,0.010617152001941577,13,,0.35760064122703156,0.0,0.5467615605768952,0

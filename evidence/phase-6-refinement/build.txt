@@ -1,0 +1,52 @@
+NOTICE: Could not determine the width of the terminal. A default width of 80 will be used. This warning will only be printed once.
+--------------------------------------------------------------
+Profile:                     default
+Extending:          [cached] /opt/ros/melodic
+Workspace:                   /home/hiwonder/jethexa_vm
+--------------------------------------------------------------
+Build Space:        [exists] /home/hiwonder/jethexa_vm/build
+Devel Space:        [exists] /home/hiwonder/jethexa_vm/devel
+Install Space:      [unused] /home/hiwonder/jethexa_vm/install
+Log Space:          [exists] /home/hiwonder/jethexa_vm/logs
+Source Space:       [exists] /home/hiwonder/jethexa_vm/src
+DESTDIR:            [unused] None
+--------------------------------------------------------------
+Devel Space Layout:          linked
+Install Space Layout:        None
+--------------------------------------------------------------
+Additional CMake Args:       None
+Additional Make Args:        -j1
+Additional catkin Make Args: None
+Internal Make Job Server:    True
+Cache Job Environments:      False
+--------------------------------------------------------------
+Whitelisted Packages:        None
+Blacklisted Packages:        None
+--------------------------------------------------------------
+
+
+--------------------------------------------------------------
+WARNING: Your current environment's CMAKE_PREFIX_PATH is
+different from the cached CMAKE_PREFIX_PATH used the last
+time this workspace was built.
+
+If you want to use a different CMAKE_PREFIX_PATH you should
+call `catkin clean` to remove all references to the previous
+CMAKE_PREFIX_PATH.
+
+Cached CMAKE_PREFIX_PATH:
+	/opt/ros/melodic
+Current CMAKE_PREFIX_PATH:
+	/tmp/jethexa-phase6-ros/devel:/tmp/jethexa-phase5-ros/devel:/opt/ros/melodic
+--------------------------------------------------------------
+
+[build] Found '9' packages in 0.0 seconds.                                     
+[build] Package table is up to date.                                           
+Starting >>> toddler_sim               
+Finished <<< toddler_sim                [ 2.0 seconds ]
+[build] Summary: All 1 packages succeeded!
+[build] Ignored: 8 packages were skipped or are blacklisted.
+[build] Warnings: None.
+[build] Abandoned: No packages were abandoned.
+[build] Failed: No packages failed.
+[build] Runtime: 2.2 seconds total.

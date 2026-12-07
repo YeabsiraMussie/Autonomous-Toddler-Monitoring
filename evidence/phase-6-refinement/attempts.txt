@@ -1,0 +1,12 @@
+pilot 0
+pilot-action 0
+simple-restricted 0
+simple-holonomic 0
+simple-directional 0
+realistic-restricted 0
+realistic-holonomic 0
+realistic-directional 0
+simple-heldout 1
+realistic-route-replay 0
+gazebo-standing 0
+simple-heldout-retry 0

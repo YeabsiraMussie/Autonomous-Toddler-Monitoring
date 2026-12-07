@@ -1,0 +1,8 @@
+case,state,elapsed_sim_s,commands,nonzero_after_intervention_plus_1s,distinct_global_paths,nonzero,max_translation,min_x,max_y,max_yaw,global_paths,local_paths,cancel_zero_sim_s,trajectory_clearance_m,cross_track_peak_m,collision_entries,near_collision_entries,displacement_m
+forward,1,2.0,8,,2,7,0.005625000223517418,0.0,0.0,0.014000000432133673,10,8,0.25,,,,,
+turn,1,2.01,9,,2,8,0.0,0.0,0.0,0.09,10,0,0.22999999999999865,,,,,
+lateral,1,2.0199999999999996,1,,0,0,0.0,0.0,0.0,0.0,0,0,0.23000000000000043,,,,,
+combined,1,2.030000000000001,9,,2,8,0.005625000223517418,0.0,0.0,0.0,10,9,0.21999999999999886,,,,,
+invalid-goal,4,3.5,3,,0,0,0.0,0.0,0.0,0.0,0,0,,,,,,
+scan-loss-active,1,2.370000000000001,10,0,2,5,0.005625000223517418,0.0,0.0,0.014000000432133673,10,5,0.129999999999999,,,,,
+missing-scan,1,2.009999999999998,10,,2,0,0.0,0.0,0.0,0.0,10,0,0.240000000000002,,,,,

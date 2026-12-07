@@ -92,3 +92,10 @@
   diagnostic costmaps.
 - Record static planning, stationary obstacle response, timing, isolation
   and reference experiments. Actual JetHexa navigation remains deferred.
+
+### Phase 6 refinement
+
+- Validate diagnostic commands against a swept footprint, map, scan,
+  localization and goal state while retaining raw DWA output for audit.
+- Add isolated reference tests for command rejection and synthetic hazard
+  inhibition and document the proposed Phase 7 interfaces.

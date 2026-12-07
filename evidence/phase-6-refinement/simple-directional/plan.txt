@@ -1,0 +1,1 @@
+simple-directional,simple,-0.75,0.30,0.25,true,true,false,false
