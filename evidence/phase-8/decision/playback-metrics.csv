@@ -1,0 +1,10 @@
+id,event_id,response_key,wav,generation_s,duration_s,request_to_start_s,event_to_start_s,terminal
+d10b19e6db904b4f9977f4f9976808ef,greeting,initial,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/c899bf8770514c37a5d8b1456c6ff7e3.wav,0.07575085300777573,2.169342403628118,0.08313226699829102,0.08382606506347656,completed
+d4f37fdf56994978854f9d7b27e97751,,song,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/8d9f3092a3514282a4b5dc251eb85d60.wav,0.08170035999501124,9.761995464852607,0.09372758865356445,,interrupted
+718bce0e23d140e3b71eb7fe5adff203,critical,hazard,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/afb5556fc3234b0d9b863ef0a85a2c66.wav,0.07340846199076623,3.1955102040816326,0.080108642578125,0.0825967788696289,completed
+7456bbadffbd4c7dafe763621ccef0d3,caregiver,caregiver,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/6295a9f41fcb4e32ade1f80d4fb7cbc4.wav,0.07175744100823067,2.3177777777777777,3.35441517829895,3.35966420173645,completed
+13505839ca894a65bcf0553132f4d965,,hello,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/8d6e6d24478b4974b5ba82fdba34f6e8.wav,0.056279240001458675,2.44562358276644,0.05885195732116699,,completed
+68a738b2d0b04ec6a03150a24416d182,,hello,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/394aca6bc8e04b1a9d40bd33baef21bb.wav,0.07762195699615404,2.44562358276644,0.09389615058898926,,completed
+5e01a56404c24c278da648fca7404372,,song,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/8158ef2322f84f608233be77ea591990.wav,0.09081919799791649,9.761995464852607,0.10652351379394531,,cancelled
+c37bfa6181f44197a40720cec177c13d,,stop,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/fc92cc64d5eb40ec95d448d58230c8d1.wav,0.07175119100429583,2.233877551020408,0.09605550765991211,,completed
+2c74611b0adc45d6b41ccd0c81f388b6,,quiet,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/b7f3cbf24afc4745a4bac20c82f7cdb0.wav,0.059760700998594984,2.233877551020408,0.06563043594360352,,completed

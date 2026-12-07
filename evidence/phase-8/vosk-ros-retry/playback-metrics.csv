@@ -1,0 +1,10 @@
+id,event_id,response_key,wav,generation_s,duration_s,request_to_start_s,event_to_start_s,terminal
+a018f8890da2438aae47e292bc96ab92,greeting,initial,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/41dd312672514488b50f04785a57ad23.wav,0.03475857200101018,2.169342403628118,0.05558180809020996,0.05646252632141113,completed
+e950f5b324f3438e996aee726751fcb4,,song,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/7ae271dbc94744c7bbcd119b533108ee.wav,0.07059848199423868,9.761995464852607,0.08125662803649902,,interrupted
+9dec05cfc60a4ae5910976b45099fad1,critical,hazard,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/f6ace129bae54efcb7811cd509b9b139.wav,0.07545515699894167,3.1955102040816326,0.08579707145690918,0.08704495429992676,completed
+14a9a9ff23424b2d899a3dcbf1e68a1f,caregiver,caregiver,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/dd43102a99a74fd49e35284d4d66ff56.wav,0.040784027994959615,2.3177777777777777,3.324842929840088,3.3288462162017822,completed
+9ce505d426ad4fe681ae1f06edb626ed,,hello,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/e408a2a72eaa4948b7ce148d30d18e71.wav,0.039609279003343545,2.44562358276644,0.0563809871673584,,completed
+40faed8bf62f44bc82e165b0a0ea845f,,hello,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/a167c64a6e4440e1b840fc816b66488c.wav,0.07154561299830675,2.44562358276644,0.0813603401184082,,completed
+370ceaef7ff540d4b9a80985607d5ada,,song,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/957642692bc447febceeb51fe2a2c604.wav,0.07307797300745733,9.761995464852607,0.08093118667602539,,cancelled
+4c8ce3906def4ce4ae6e29f329093ffd,,stop,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/0627102c0bf94baab67699b7a8a2a510.wav,0.07301523299247492,2.233877551020408,0.08202338218688965,,completed
+413fd201ce0741ad9161bb7f22937ff7,,quiet,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/0b715b144d59421d91c63031a76db7c9.wav,0.0490340800024569,2.233877551020408,0.06313109397888184,,completed

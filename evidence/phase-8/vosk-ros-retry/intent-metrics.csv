@@ -1,0 +1,11 @@
+header,id,intent,confidence,disposition
+"{'seq': 1, 'stamp': 1796619360.6342053, 'frame_id': ''}",sing,song,0.98,handled
+"{'seq': 2, 'stamp': 1796619366.811605, 'frame_id': ''}",ros-audio-hello,hello,1.0,handled
+"{'seq': 3, 'stamp': 1796619371.40999, 'frame_id': ''}",repeat-command,repeat,0.98,handled
+"{'seq': 4, 'stamp': 1796619373.9591947, 'frame_id': ''}",unknown,unknown,0.98,unknown
+"{'seq': 5, 'stamp': 1796619373.9595034, 'frame_id': ''}",low-confidence,hello,0.01,invalid_or_stale
+"{'seq': 6, 'stamp': 1796619361.9596362, 'frame_id': ''}",stale-command,hello,0.98,invalid_or_stale
+"{'seq': 7, 'stamp': 1796619373.9597278, 'frame_id': ''}",sing-again,song,0.98,handled
+"{'seq': 8, 'stamp': 1796619374.0633895, 'frame_id': ''}",stop,stop,0.98,handled
+"{'seq': 9, 'stamp': 1796619376.4075239, 'frame_id': ''}",quiet,quiet,0.98,handled
+"{'seq': 10, 'stamp': 1796619376.4078646, 'frame_id': ''}",quiet-hello,hello,0.98,suppressed

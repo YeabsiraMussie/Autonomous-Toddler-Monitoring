@@ -1,0 +1,5 @@
+id,event_id,response_key,wav,generation_s,duration_s,request_to_start_s,event_to_start_s,terminal
+65d5b941803945febd6fc264fda71716,greeting,initial,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/08f9a813b4c240e695a9a97301a1bfd9.wav,0.046865766009432264,2.169342403628118,0.06094479560852051,0.06167864799499512,completed
+9d695fec4f9042318ae1dea7700da1fd,,song,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/30a405ce6de6443b93840aa1b8be4c84.wav,0.055075640993891284,9.761995464852607,0.06482434272766113,,interrupted
+9f11eb386f864c91a0f809f7055454c3,critical,hazard,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/6d9c8a2505df4a62925d46761cfbf623.wav,0.049831595009891316,3.1955102040816326,0.07926106452941895,0.08004426956176758,completed
+4ecd650d2a4148aeacf3f6a9d7a30187,caregiver,caregiver,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/dbffe9cf4d034d4db4a2b62f2625502a.wav,0.03928578400518745,2.3177777777777777,3.330298900604248,3.331491231918335,completed

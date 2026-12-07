@@ -1,0 +1,5 @@
+case,active_before,cancel_s,last_nonzero_s,after_650ms
+hazard,True,0.028476715087890625,,0
+lost,True,0.012651681900024414,,0
+localization,True,0.0207521915435791,,0
+sensor-loss,True,0.4934401512145996,0.46380138397216797,0

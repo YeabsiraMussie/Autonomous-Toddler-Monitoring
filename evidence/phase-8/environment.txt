@@ -1,0 +1,35 @@
+NAME="Ubuntu"
+VERSION="18.04.6 LTS (Bionic Beaver)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 18.04.6 LTS"
+VERSION_ID="18.04"
+x86_64
+Python 3.6.9
+espeak-ng-data:amd64	1.49.2+dfsg-1
+libespeak-ng1:amd64	1.49.2+dfsg-1
+libflite1:amd64	2.1-release-1
+Package: espeak-ng
+Version: 1.49.2+dfsg-1
+Architecture: amd64
+Package: flite
+Version: 2.1-release-1
+Architecture: amd64
+Package: libpocketsphinx3
+Version: 0.8.0+real5prealpha-1ubuntu2
+Architecture: amd64
+Package: libsphinxbase3
+Version: 0.8+5prealpha+1-1
+Architecture: amd64
+Package: pocketsphinx-en-us
+Version: 0.8.0+real5prealpha-1ubuntu2
+Architecture: all
+Package: pocketsphinx
+Version: 0.8.0+real5prealpha-1ubuntu2
+Architecture: amd64
+aplay: device_list:270: no soundcards found...
+arecord: device_list:270: no soundcards found...
+0	auto_null	module-null-sink.c	s16le 2ch 44100Hz	RUNNING
+0	auto_null.monitor	module-null-sink.c	s16le 2ch 44100Hz	IDLE
+30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498  /tmp/p8-vosk/model.zip
+/tmp/jethexa-phase8-vosk/libvosk.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=2deead3f50350768e28bb3ef53d61738857890e3, stripped

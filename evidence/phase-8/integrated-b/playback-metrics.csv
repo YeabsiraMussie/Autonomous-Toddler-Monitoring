@@ -1,0 +1,5 @@
+id,event_id,response_key,wav,generation_s,duration_s,request_to_start_s,event_to_start_s,terminal
+8ad85c0fcc614b4281fff12a398ed36b,8e45d04c8b1c4940a589082dd10b2a18,acquired,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/391beed36b6a40daab9b30cdfef01c7f.wav,0.04035708100127522,1.8304308390022677,0.05355978012084961,0.05379295349121094,completed
+0e5999ba73384c4b9217e41eebbca1e0,62c8613793ea4cc2a9e8dd2d8e276d00,hazard,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/887f19e7de48441fb4d9e84b5ba6125d.wav,0.12800915499974508,3.1955102040816326,0.14657211303710938,0.1477973461151123,completed
+52908efb3a70485d80aad817a6438c56,,song,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/c7cf227ad83443d2b6bad26d52f8a2d7.wav,0.13990415800071787,9.761995464852607,3.4994053840637207,,interrupted
+4dafe0663522464f862bafba41df8e3b,df2c3025090643cfb02a4da73b35da45,hazard,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/23ea1cd861a24469b2f31bdb8e5b74b7.wav,0.09523653000360355,3.1955102040816326,0.10155177116394043,0.10185551643371582,unconfirmed

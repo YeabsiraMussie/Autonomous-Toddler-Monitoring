@@ -1,0 +1,3 @@
+id,kind,event_stamp,latency_s
+fault-hazard,hazard,1796618940.885057,0.0011544227600097656
+technical,sensor_loss,1796618940.9063647,0.0006780624389648438

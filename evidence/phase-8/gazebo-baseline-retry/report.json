@@ -1,0 +1,51 @@
+{
+  "wall_s": 8.010681073996238,
+  "sim_s": 7.039999999999999,
+  "rtf": 0.8788266484422651,
+  "hri": false,
+  "status": [
+    {
+      "phase": "startup",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 0.0,
+      "wall": 107638.066471281
+    },
+    {
+      "phase": "draining",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 2.16,
+      "wall": 107642.092482366
+    },
+    {
+      "phase": "standing",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 2.17,
+      "wall": 107642.102954002
+    },
+    {
+      "phase": "idle",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 3.68,
+      "wall": 107643.858120848
+    }
+  ],
+  "measured_status": [
+    {
+      "phase": "idle",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 3.68,
+      "wall": 107643.858120848
+    }
+  ],
+  "complete": true
+}

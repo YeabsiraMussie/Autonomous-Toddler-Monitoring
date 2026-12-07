@@ -1,0 +1,1 @@
+integrated-vosk,integrated,false,vosk

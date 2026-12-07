@@ -1,0 +1,3 @@
+id,event_id,response_key,wav,generation_s,duration_s,request_to_start_s,event_to_start_s,terminal
+bdf0fae5efe54584985439a8f3be3236,gazebo-greeting,initial,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/gazebo-hri-retry/2fe52c3997cb475aa1e76bfa47925ebe.wav,0.09854422499483917,2.169342403628118,0.08000000000000007,0.08000000000000007,interrupted
+a00af342771e4c78ba6d791e592cd12e,gazebo-synthetic-hazard,hazard,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/gazebo-hri-retry/41dd3bec00de435ead3da22de69f9686.wav,0.09129384200787172,3.1955102040816326,0.07999999999999918,0.07999999999999918,completed

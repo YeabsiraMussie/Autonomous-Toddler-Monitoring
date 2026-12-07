@@ -1,0 +1,3 @@
+200 https://ports.ubuntu.com/ubuntu-ports/pool/universe/e/espeak-ng/espeak-ng_1.49.2+dfsg-1_arm64.deb
+200 https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pocketsphinx/pocketsphinx_0.8.0+real5prealpha-1ubuntu2_arm64.deb
+200 https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/flite/flite_2.1-release-1_arm64.deb

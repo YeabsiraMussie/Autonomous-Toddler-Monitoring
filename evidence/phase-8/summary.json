@@ -1,0 +1,2083 @@
+{
+  "recognition": {
+    "context-negatives": {
+      "pocketsphinx": {
+        "all": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 1.575161061497056,
+          "p95_s": 3.5499780750105856,
+          "unknown": 24,
+          "unknown_rejected": 24
+        },
+        "awb": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 2.7977714854932856,
+          "p95_s": 3.8662687280011596,
+          "unknown": 6,
+          "unknown_rejected": 6
+        },
+        "en-us+m2": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 1.575161061497056,
+          "p95_s": 3.5499780750105856,
+          "unknown": 6,
+          "unknown_rejected": 6
+        },
+        "rms": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 0.9808934625034453,
+          "p95_s": 2.0580722879967652,
+          "unknown": 6,
+          "unknown_rejected": 6
+        },
+        "slt": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 1.3569228579945047,
+          "p95_s": 3.494007771005272,
+          "unknown": 6,
+          "unknown_rejected": 6
+        }
+      },
+      "vosk": {
+        "all": {
+          "correct": 0,
+          "false_activations": 1,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 0.07607873450615443,
+          "p95_s": 0.1014854309905786,
+          "unknown": 24,
+          "unknown_rejected": 23
+        },
+        "awb": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 0.07106282449967694,
+          "p95_s": 0.08925412899407092,
+          "unknown": 6,
+          "unknown_rejected": 6
+        },
+        "en-us+m2": {
+          "correct": 0,
+          "false_activations": 1,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 0.07263169899670174,
+          "p95_s": 0.09635221499775071,
+          "unknown": 6,
+          "unknown_rejected": 5
+        },
+        "rms": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 0.08337208949524211,
+          "p95_s": 0.085586245986633,
+          "unknown": 6,
+          "unknown_rejected": 6
+        },
+        "slt": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 0,
+          "median_s": 0.08924299299542326,
+          "p95_s": 0.12394183799915481,
+          "unknown": 6,
+          "unknown_rejected": 6
+        }
+      }
+    },
+    "synthetic-corpus": {
+      "pocketsphinx": {
+        "all": {
+          "correct": 9,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 24,
+          "median_s": 0.8386902610000107,
+          "p95_s": 2.254762413998833,
+          "unknown": 16,
+          "unknown_rejected": 16
+        },
+        "awb": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 1.3111296425049659,
+          "p95_s": 3.167050992997247,
+          "unknown": 4,
+          "unknown_rejected": 4
+        },
+        "en-us+m2": {
+          "correct": 0,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 0.9417923369983328,
+          "p95_s": 1.771299348998582,
+          "unknown": 4,
+          "unknown_rejected": 4
+        },
+        "rms": {
+          "correct": 4,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 0.6663459984993096,
+          "p95_s": 1.0252276440005517,
+          "unknown": 4,
+          "unknown_rejected": 4
+        },
+        "slt": {
+          "correct": 5,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 0.7656510065062321,
+          "p95_s": 0.9256110779970186,
+          "unknown": 4,
+          "unknown_rejected": 4
+        }
+      },
+      "vosk": {
+        "all": {
+          "correct": 21,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 24,
+          "median_s": 0.0535248274973128,
+          "p95_s": 0.08380170399323106,
+          "unknown": 16,
+          "unknown_rejected": 16
+        },
+        "awb": {
+          "correct": 5,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 0.048012459999881685,
+          "p95_s": 0.056315200999961235,
+          "unknown": 4,
+          "unknown_rejected": 4
+        },
+        "en-us+m2": {
+          "correct": 4,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 0.04837093899550382,
+          "p95_s": 0.06857754298835061,
+          "unknown": 4,
+          "unknown_rejected": 4
+        },
+        "rms": {
+          "correct": 6,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 0.06952033649577061,
+          "p95_s": 0.10325588499836158,
+          "unknown": 4,
+          "unknown_rejected": 4
+        },
+        "slt": {
+          "correct": 6,
+          "false_activations": 0,
+          "false_stop_or_quiet": 0,
+          "known": 6,
+          "median_s": 0.05378207749890862,
+          "p95_s": 0.08783274599409197,
+          "unknown": 4,
+          "unknown_rejected": 4
+        }
+      }
+    }
+  },
+  "runs": {
+    "alsa-invalid-device": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619219.2973936,
+          "id": "fault-hazard",
+          "kind": "hazard",
+          "latency_s": 0.0009565353393554688
+        },
+        {
+          "event_stamp": 1796619219.4433928,
+          "id": "technical",
+          "kind": "sensor_loss",
+          "latency_s": 0.0006227493286132812
+        }
+      ],
+      "intents": {},
+      "interrupt_s": [],
+      "playback": {
+        "playback_failed": 1,
+        "queued": 1,
+        "started": 1
+      },
+      "runtime": {
+        "complete": true,
+        "mode": "playback_failed"
+      },
+      "starts": [
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "fault-hazard",
+          "event_to_start_s": 0.09697556495666504,
+          "generation_s": 0.07694774700212292,
+          "id": "df7aa7f64f774ddd9659a2613c2fda98",
+          "request_to_start_s": 0.09584426879882812,
+          "response_key": "hazard",
+          "terminal": "playback_failed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/alsa-invalid-device/84bafaee380042a38564cfcc5645fb49.wav"
+        }
+      ],
+      "states": {
+        "event_reported": 2,
+        "ready": 1
+      },
+      "suppressed_events": []
+    },
+    "alsa-no-device": {
+      "runtime": {
+        "complete": false
+      }
+    },
+    "alsa-verified": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619033.318564,
+          "id": "fault-hazard",
+          "kind": "hazard",
+          "latency_s": 0.0005753040313720703
+        }
+      ],
+      "intents": {},
+      "interrupt_s": [],
+      "playback": {
+        "completed": 1,
+        "queued": 1,
+        "started": 1
+      },
+      "runtime": {
+        "complete": false,
+        "error": "RuntimeError('Timed out waiting for playback playback_failed',)",
+        "mode": "playback_failed"
+      },
+      "starts": [
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "fault-hazard",
+          "event_to_start_s": 0.11453914642333984,
+          "generation_s": 0.0970826139964629,
+          "id": "4949bc3044f34f37acb3f699019b7c74",
+          "request_to_start_s": 0.11359381675720215,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/alsa-verified/e849071fd6b041dc98f6c35465b45aa1.wav"
+        }
+      ],
+      "states": {
+        "event_reported": 1,
+        "ready": 1
+      },
+      "suppressed_events": []
+    },
+    "baseline-a": {
+      "faults": [
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.028476715087890625,
+          "case": "hazard",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.012651681900024414,
+          "case": "lost",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.0207521915435791,
+          "case": "localization",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.4934401512145996,
+          "case": "sensor-loss",
+          "last_nonzero_s": 0.46380138397216797
+        }
+      ],
+      "runtime": {
+        "collision_entries": 0,
+        "complete": true,
+        "cpu_pct": {
+          "/following": 9.757220054333938,
+          "/move_base": 5.495445777728311,
+          "/navigation_guard": 9.252536258420115,
+          "/navigation_reference": 11.38342339672293
+        },
+        "mode": "baseline",
+        "near_entries": 0,
+        "pose_excursion_m": 0.07028853791395788,
+        "ros_elapsed_s": 17.851930618286133,
+        "rss_kib": {
+          "/following": 70388,
+          "/move_base": 31040,
+          "/navigation_guard": 69740,
+          "/navigation_reference": 61140
+        },
+        "survey_clearance_min_m": 0.5407223101239071,
+        "wall_s": 17.832948219991522
+      },
+      "state_samples": 337,
+      "status_p95_interarrival_s": 0.06673884391784668
+    },
+    "baseline-b": {
+      "faults": [
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.0010592937469482422,
+          "case": "hazard",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.10213208198547363,
+          "case": "lost",
+          "last_nonzero_s": 0.09206914901733398
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.014926671981811523,
+          "case": "localization",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.413663387298584,
+          "case": "sensor-loss",
+          "last_nonzero_s": 0.3701791763305664
+        }
+      ],
+      "runtime": {
+        "collision_entries": 0,
+        "complete": true,
+        "cpu_pct": {
+          "/following": 9.312003667092068,
+          "/move_base": 5.048676686977626,
+          "/navigation_guard": 9.199810851825898,
+          "/navigation_reference": 12.341209679278641
+        },
+        "mode": "baseline",
+        "near_entries": 0,
+        "pose_excursion_m": 0.07442196244019596,
+        "ros_elapsed_s": 17.84724497795105,
+        "rss_kib": {
+          "/following": 70340,
+          "/move_base": 31444,
+          "/navigation_guard": 70064,
+          "/navigation_reference": 61580
+        },
+        "survey_clearance_min_m": 0.5390240426253583,
+        "wall_s": 17.826453460991615
+      },
+      "state_samples": 337,
+      "status_p95_interarrival_s": 0.06470251083374023
+    },
+    "decision": {
+      "asr": [
+        {
+          "confidence": 0.0,
+          "decode_s": 0.0,
+          "id": "gated-file",
+          "outcome": "playback_gate",
+          "stamp": 1796618915.4268754,
+          "text": ""
+        },
+        {
+          "confidence": 0.23960450470361375,
+          "decode_s": 1.5114792339882115,
+          "id": "ros-audio-hello",
+          "outcome": "decoded",
+          "stamp": 1796618923.0404472,
+          "text": "hello"
+        }
+      ],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796618913.046062,
+          "id": "greeting",
+          "kind": "greeting",
+          "latency_s": 0.0005095005035400391
+        },
+        {
+          "event_stamp": 1796618915.426419,
+          "id": "critical",
+          "kind": "hazard",
+          "latency_s": 0.002210378646850586
+        },
+        {
+          "event_stamp": 1796618915.4265454,
+          "id": "caregiver",
+          "kind": "caregiver_attention",
+          "latency_s": 0.0031414031982421875
+        },
+        {
+          "event_stamp": 1796618915.528659,
+          "id": "critical-refresh",
+          "kind": "hazard",
+          "latency_s": 0.0007548332214355469
+        }
+      ],
+      "intents": {
+        "low-confidence": [
+          "hello",
+          "invalid_or_stale"
+        ],
+        "quiet": [
+          "quiet",
+          "handled"
+        ],
+        "quiet-hello": [
+          "hello",
+          "suppressed"
+        ],
+        "repeat-command": [
+          "repeat",
+          "handled"
+        ],
+        "ros-audio-hello": [
+          "hello",
+          "handled"
+        ],
+        "sing": [
+          "song",
+          "handled"
+        ],
+        "sing-again": [
+          "song",
+          "handled"
+        ],
+        "stale-command": [
+          "hello",
+          "invalid_or_stale"
+        ],
+        "stop": [
+          "stop",
+          "handled"
+        ],
+        "unknown": [
+          "unknown",
+          "unknown"
+        ]
+      },
+      "interrupt_s": [
+        0.008466720581054688
+      ],
+      "playback": {
+        "cancelled": 1,
+        "completed": 7,
+        "interrupted": 1,
+        "queued": 9,
+        "started": 9
+      },
+      "runtime": {
+        "complete": true,
+        "mode": "decision"
+      },
+      "starts": [
+        {
+          "duration_s": 2.169342403628118,
+          "event_id": "greeting",
+          "event_to_start_s": 0.08382606506347656,
+          "generation_s": 0.07575085300777573,
+          "id": "d10b19e6db904b4f9977f4f9976808ef",
+          "request_to_start_s": 0.08313226699829102,
+          "response_key": "initial",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/c899bf8770514c37a5d8b1456c6ff7e3.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.08170035999501124,
+          "id": "d4f37fdf56994978854f9d7b27e97751",
+          "request_to_start_s": 0.09372758865356445,
+          "response_key": "song",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/8d9f3092a3514282a4b5dc251eb85d60.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "critical",
+          "event_to_start_s": 0.0825967788696289,
+          "generation_s": 0.07340846199076623,
+          "id": "718bce0e23d140e3b71eb7fe5adff203",
+          "request_to_start_s": 0.080108642578125,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/afb5556fc3234b0d9b863ef0a85a2c66.wav"
+        },
+        {
+          "duration_s": 2.3177777777777777,
+          "event_id": "caregiver",
+          "event_to_start_s": 3.35966420173645,
+          "generation_s": 0.07175744100823067,
+          "id": "7456bbadffbd4c7dafe763621ccef0d3",
+          "request_to_start_s": 3.35441517829895,
+          "response_key": "caregiver",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/6295a9f41fcb4e32ade1f80d4fb7cbc4.wav"
+        },
+        {
+          "duration_s": 2.44562358276644,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.056279240001458675,
+          "id": "13505839ca894a65bcf0553132f4d965",
+          "request_to_start_s": 0.05885195732116699,
+          "response_key": "hello",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/8d6e6d24478b4974b5ba82fdba34f6e8.wav"
+        },
+        {
+          "duration_s": 2.44562358276644,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.07762195699615404,
+          "id": "68a738b2d0b04ec6a03150a24416d182",
+          "request_to_start_s": 0.09389615058898926,
+          "response_key": "hello",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/394aca6bc8e04b1a9d40bd33baef21bb.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.09081919799791649,
+          "id": "5e01a56404c24c278da648fca7404372",
+          "request_to_start_s": 0.10652351379394531,
+          "response_key": "song",
+          "terminal": "cancelled",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/8158ef2322f84f608233be77ea591990.wav"
+        },
+        {
+          "duration_s": 2.233877551020408,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.07175119100429583,
+          "id": "c37bfa6181f44197a40720cec177c13d",
+          "request_to_start_s": 0.09605550765991211,
+          "response_key": "stop",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/fc92cc64d5eb40ec95d448d58230c8d1.wav"
+        },
+        {
+          "duration_s": 2.233877551020408,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.059760700998594984,
+          "id": "2c74611b0adc45d6b41ccd0c81f388b6",
+          "request_to_start_s": 0.06563043594360352,
+          "response_key": "quiet",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/decision/b7f3cbf24afc4745a4bac20c82f7cdb0.wav"
+        }
+      ],
+      "states": {
+        "event_invalid_or_stale": 2,
+        "event_reported": 4,
+        "ready": 1,
+        "speech_handled": 6,
+        "speech_invalid_or_stale": 2,
+        "speech_suppressed": 1,
+        "speech_unknown": 1
+      },
+      "suppressed_events": [
+        "critical-refresh"
+      ]
+    },
+    "demonstration": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619175.7291245,
+          "id": "bf16f82d72f24e8a925857f74c6ec058",
+          "kind": "sensor_loss",
+          "latency_s": 5.245208740234375e-05
+        },
+        {
+          "event_stamp": 1796619176.2622287,
+          "id": "06bc4fbd409a4dcaad937827ec7de65d",
+          "kind": "target_lost",
+          "latency_s": 5.8650970458984375e-05
+        },
+        {
+          "event_stamp": 1796619177.038272,
+          "id": "cd3f8d7f37cf4196b99c9c3e17a5f591",
+          "kind": "target_acquired",
+          "latency_s": 7.152557373046875e-05
+        },
+        {
+          "event_stamp": 1796619182.7444007,
+          "id": "0a4fdd5d1a484267b4e21ac77fa41a34",
+          "kind": "hazard",
+          "latency_s": 0.00010657310485839844
+        },
+        {
+          "event_stamp": 1796619186.2594962,
+          "id": "824a72aec7384f4db7d7d1ba03e5cb2f",
+          "kind": "target_lost",
+          "latency_s": 6.628036499023438e-05
+        },
+        {
+          "event_stamp": 1796619187.4478858,
+          "id": "c7fa13910e284332a5e1edd43d275a48",
+          "kind": "target_reacquired",
+          "latency_s": 7.62939453125e-05
+        },
+        {
+          "event_stamp": 1796619189.0818393,
+          "id": "4ff5530e1dfd41c291e03bec0461bf90",
+          "kind": "localization_invalid",
+          "latency_s": 8.749961853027344e-05
+        },
+        {
+          "event_stamp": 1796619192.0505242,
+          "id": "f0aa9c1854ab4a9cbab44df6b9697e4b",
+          "kind": "sensor_loss",
+          "latency_s": 6.771087646484375e-05
+        },
+        {
+          "event_stamp": 1796619194.7042277,
+          "id": "f8c1cae78ee14c8e9a6990145d8e4caa",
+          "kind": "hazard",
+          "latency_s": 8.368492126464844e-05
+        }
+      ],
+      "faults": [
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.012317657470703125,
+          "case": "hazard",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.08478093147277832,
+          "case": "lost",
+          "last_nonzero_s": 0.07351350784301758
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.05182075500488281,
+          "case": "localization",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.481626033782959,
+          "case": "sensor-loss",
+          "last_nonzero_s": 0.3883988857269287
+        }
+      ],
+      "intents": {
+        "integration-song": [
+          "song",
+          "handled"
+        ]
+      },
+      "interrupt_s": [
+        0.0054399967193603516
+      ],
+      "playback": {
+        "completed": 2,
+        "expired": 1,
+        "interrupted": 1,
+        "queued": 5,
+        "started": 4
+      },
+      "runtime": {
+        "collision_entries": 0,
+        "complete": true,
+        "cpu_pct": {
+          "/following": 10.751317881143823,
+          "/hri_asr": 0.10859917051660437,
+          "/hri_manager": 0.5972954378413233,
+          "/hri_recorder": 0.21719834103320812,
+          "/hri_tts": 0.9773925346494385,
+          "/move_base": 5.429958525830213,
+          "/navigation_guard": 9.773925346494382,
+          "/navigation_reference": 12.380305438892885
+        },
+        "mode": "integrated",
+        "near_entries": 0,
+        "pose_excursion_m": 0.08325374450745052,
+        "ros_elapsed_s": 18.461081504821777,
+        "rss_kib": {
+          "/following": 70724,
+          "/hri_asr": 44860,
+          "/hri_manager": 45052,
+          "/hri_recorder": 44500,
+          "/hri_tts": 45868,
+          "/move_base": 31204,
+          "/navigation_guard": 70220,
+          "/navigation_reference": 61300
+        },
+        "survey_clearance_min_m": 0.5370291693095086,
+        "wall_s": 18.41634692499065
+      },
+      "starts": [
+        {
+          "duration_s": 1.8304308390022677,
+          "event_id": "cd3f8d7f37cf4196b99c9c3e17a5f591",
+          "event_to_start_s": 0.14667987823486328,
+          "generation_s": 0.13488448401039932,
+          "id": "b6b172bb61024feeb74e5a99c0bb0fab",
+          "request_to_start_s": 0.1464545726776123,
+          "response_key": "acquired",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/demonstration/4474ea81ea8b42a38d755556eea79090.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "0a4fdd5d1a484267b4e21ac77fa41a34",
+          "event_to_start_s": 0.04504847526550293,
+          "generation_s": 0.039239606994669884,
+          "id": "de5cd0e5a5a340358a26345e9edd422d",
+          "request_to_start_s": 0.04474830627441406,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/demonstration/b28b6049c28240819af6543aa3b031b8.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.15871330100344494,
+          "id": "93e0e7a30ffb4f32954151f840e39f80",
+          "request_to_start_s": 3.408568859100342,
+          "response_key": "song",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/demonstration/eb8e4f4577ff4363a35e8bd1982e7590.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "f8c1cae78ee14c8e9a6990145d8e4caa",
+          "event_to_start_s": 0.07611250877380371,
+          "generation_s": 0.06988408499455545,
+          "id": "5c6ccb7c88ce43eb845f5436fbf2b20d",
+          "request_to_start_s": 0.07573533058166504,
+          "response_key": "hazard",
+          "terminal": "unconfirmed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/demonstration/b605f9cd6e7d4810bf141e226f76b72d.wav"
+        }
+      ],
+      "state_samples": 335,
+      "states": {
+        "event_reported": 9,
+        "following_transition": 25,
+        "speech_handled": 1
+      },
+      "status_p95_interarrival_s": 0.07198095321655273,
+      "suppressed_events": []
+    },
+    "engine-outage": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796618940.885057,
+          "id": "fault-hazard",
+          "kind": "hazard",
+          "latency_s": 0.0011544227600097656
+        },
+        {
+          "event_stamp": 1796618940.9063647,
+          "id": "technical",
+          "kind": "sensor_loss",
+          "latency_s": 0.0006780624389648438
+        }
+      ],
+      "intents": {},
+      "interrupt_s": [],
+      "playback": {
+        "engine_failed": 1,
+        "queued": 1
+      },
+      "runtime": {
+        "complete": true,
+        "mode": "engine_failed"
+      },
+      "starts": [],
+      "states": {
+        "event_reported": 2,
+        "ready": 1
+      },
+      "suppressed_events": []
+    },
+    "gazebo-baseline": {
+      "runtime": {
+        "complete": false,
+        "hri": false,
+        "rtf": 0.9401202637081117,
+        "sim_s": 7.53,
+        "status": [
+          {
+            "latch": null,
+            "phase": "startup",
+            "reason": "startup",
+            "sim": 0.0,
+            "source": null,
+            "wall": 107503.199148669
+          },
+          {
+            "latch": null,
+            "phase": "draining",
+            "reason": "startup",
+            "sim": 2.22,
+            "source": null,
+            "wall": 107510.033208195
+          },
+          {
+            "latch": null,
+            "phase": "standing",
+            "reason": "startup",
+            "sim": 2.23,
+            "source": null,
+            "wall": 107510.044154203
+          },
+          {
+            "latch": null,
+            "phase": "idle",
+            "reason": "startup",
+            "sim": 3.69,
+            "source": null,
+            "wall": 107511.728591015
+          }
+        ],
+        "wall_s": 8.009613546993933
+      }
+    },
+    "gazebo-baseline-retry": {
+      "runtime": {
+        "complete": true,
+        "hri": false,
+        "measured_status": [
+          {
+            "latch": null,
+            "phase": "idle",
+            "reason": "startup",
+            "sim": 3.68,
+            "source": null,
+            "wall": 107643.858120848
+          }
+        ],
+        "rtf": 0.8788266484422651,
+        "sim_s": 7.039999999999999,
+        "status": [
+          {
+            "latch": null,
+            "phase": "startup",
+            "reason": "startup",
+            "sim": 0.0,
+            "source": null,
+            "wall": 107638.066471281
+          },
+          {
+            "latch": null,
+            "phase": "draining",
+            "reason": "startup",
+            "sim": 2.16,
+            "source": null,
+            "wall": 107642.092482366
+          },
+          {
+            "latch": null,
+            "phase": "standing",
+            "reason": "startup",
+            "sim": 2.17,
+            "source": null,
+            "wall": 107642.102954002
+          },
+          {
+            "latch": null,
+            "phase": "idle",
+            "reason": "startup",
+            "sim": 3.68,
+            "source": null,
+            "wall": 107643.858120848
+          }
+        ],
+        "wall_s": 8.010681073996238
+      }
+    },
+    "gazebo-hri": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 3.87,
+          "id": "gazebo-greeting",
+          "kind": "greeting",
+          "latency_s": 0.0
+        },
+        {
+          "event_stamp": 5.78,
+          "id": "gazebo-synthetic-hazard",
+          "kind": "hazard",
+          "latency_s": 0.0
+        }
+      ],
+      "intents": {},
+      "interrupt_s": [
+        0.0
+      ],
+      "playback": {
+        "completed": 1,
+        "interrupted": 1,
+        "queued": 2,
+        "started": 2
+      },
+      "runtime": {
+        "complete": false,
+        "hri": true,
+        "rtf": 0.8658786491084296,
+        "sim_s": 6.930000000000001,
+        "status": [
+          {
+            "latch": null,
+            "phase": "startup",
+            "reason": "startup",
+            "sim": 0.0,
+            "source": null,
+            "wall": 107545.952831124
+          },
+          {
+            "latch": null,
+            "phase": "draining",
+            "reason": "startup",
+            "sim": 2.48,
+            "source": null,
+            "wall": 107562.099474539
+          },
+          {
+            "latch": null,
+            "phase": "standing",
+            "reason": "startup",
+            "sim": 2.5,
+            "source": null,
+            "wall": 107562.120398279
+          },
+          {
+            "latch": null,
+            "phase": "idle",
+            "reason": "startup",
+            "sim": 3.85,
+            "source": null,
+            "wall": 107563.735238294
+          }
+        ],
+        "wall_s": 8.003430974000366
+      },
+      "starts": [
+        {
+          "duration_s": 2.169342403628118,
+          "event_id": "gazebo-greeting",
+          "event_to_start_s": 0.06000000000000005,
+          "generation_s": 0.06637090598815121,
+          "id": "97f2c50659de44a694962a6872c78be7",
+          "request_to_start_s": 0.06000000000000005,
+          "response_key": "initial",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/gazebo-hri/c088cd27f98845e89165243c9328e4d9.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "gazebo-synthetic-hazard",
+          "event_to_start_s": 0.1200000000000001,
+          "generation_s": 0.16639147700334433,
+          "id": "7ee7b163ae164acd80a9f98c57d87ad2",
+          "request_to_start_s": 0.1200000000000001,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/gazebo-hri/79dbd1bbcd09479ebbba7339a9dfe183.wav"
+        }
+      ],
+      "states": {
+        "event_reported": 2,
+        "ready": 1
+      },
+      "suppressed_events": []
+    },
+    "gazebo-hri-retry": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 4.1,
+          "id": "gazebo-greeting",
+          "kind": "greeting",
+          "latency_s": 0.0
+        },
+        {
+          "event_stamp": 5.98,
+          "id": "gazebo-synthetic-hazard",
+          "kind": "hazard",
+          "latency_s": 0.0
+        }
+      ],
+      "intents": {},
+      "interrupt_s": [
+        0.0
+      ],
+      "playback": {
+        "completed": 1,
+        "interrupted": 1,
+        "queued": 2,
+        "started": 2
+      },
+      "runtime": {
+        "complete": true,
+        "hri": true,
+        "measured_status": [
+          {
+            "latch": null,
+            "phase": "idle",
+            "reason": "startup",
+            "sim": 4.05,
+            "source": null,
+            "wall": 107684.092082116
+          }
+        ],
+        "rtf": 0.9325148296733762,
+        "sim_s": 7.470000000000001,
+        "status": [
+          {
+            "latch": null,
+            "phase": "startup",
+            "reason": "startup",
+            "sim": 0.01,
+            "source": null,
+            "wall": 107678.059552183
+          },
+          {
+            "latch": null,
+            "phase": "draining",
+            "reason": "startup",
+            "sim": 2.59,
+            "source": null,
+            "wall": 107682.508459651
+          },
+          {
+            "latch": null,
+            "phase": "standing",
+            "reason": "startup",
+            "sim": 2.6,
+            "source": null,
+            "wall": 107682.520381962
+          },
+          {
+            "latch": null,
+            "phase": "idle",
+            "reason": "startup",
+            "sim": 4.05,
+            "source": null,
+            "wall": 107684.092082116
+          }
+        ],
+        "wall_s": 8.010596466992865
+      },
+      "starts": [
+        {
+          "duration_s": 2.169342403628118,
+          "event_id": "gazebo-greeting",
+          "event_to_start_s": 0.08000000000000007,
+          "generation_s": 0.09854422499483917,
+          "id": "bdf0fae5efe54584985439a8f3be3236",
+          "request_to_start_s": 0.08000000000000007,
+          "response_key": "initial",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/gazebo-hri-retry/2fe52c3997cb475aa1e76bfa47925ebe.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "gazebo-synthetic-hazard",
+          "event_to_start_s": 0.07999999999999918,
+          "generation_s": 0.09129384200787172,
+          "id": "a00af342771e4c78ba6d791e592cd12e",
+          "request_to_start_s": 0.07999999999999918,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/gazebo-hri-retry/41dd3bec00de435ead3da22de69f9686.wav"
+        }
+      ],
+      "states": {
+        "event_reported": 2,
+        "ready": 1
+      },
+      "suppressed_events": []
+    },
+    "integrated-a": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619078.2770524,
+          "id": "b5d49ced0a8b4fc2bc03644e0437e99b",
+          "kind": "target_acquired",
+          "latency_s": 0.0001735687255859375
+        },
+        {
+          "event_stamp": 1796619083.1921604,
+          "id": "e10597067f404521b0a6d8c00410e4bb",
+          "kind": "hazard",
+          "latency_s": 0.00011372566223144531
+        },
+        {
+          "event_stamp": 1796619086.6949801,
+          "id": "ba89b02c8c1f481fba3c7149675254e3",
+          "kind": "target_lost",
+          "latency_s": 0.00018715858459472656
+        },
+        {
+          "event_stamp": 1796619087.8849845,
+          "id": "75e4327ac94a45a78c234c668396116a",
+          "kind": "target_reacquired",
+          "latency_s": 7.748603820800781e-05
+        },
+        {
+          "event_stamp": 1796619089.5281224,
+          "id": "e2e95bc3b59843329ff771ddf8a86f8d",
+          "kind": "localization_invalid",
+          "latency_s": 5.1975250244140625e-05
+        },
+        {
+          "event_stamp": 1796619092.4093544,
+          "id": "37f50766573d4122a288fb385de8b925",
+          "kind": "sensor_loss",
+          "latency_s": 8.535385131835938e-05
+        },
+        {
+          "event_stamp": 1796619095.1201656,
+          "id": "2f7dcb4e058945f2b695ef39231a7253",
+          "kind": "hazard",
+          "latency_s": 0.00010275840759277344
+        }
+      ],
+      "faults": [
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.0029702186584472656,
+          "case": "hazard",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.03571128845214844,
+          "case": "lost",
+          "last_nonzero_s": 0.012260675430297852
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.040737152099609375,
+          "case": "localization",
+          "last_nonzero_s": 0.03041529655456543
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.42678380012512207,
+          "case": "sensor-loss",
+          "last_nonzero_s": 0.35460400581359863
+        }
+      ],
+      "intents": {
+        "integration-song": [
+          "song",
+          "handled"
+        ]
+      },
+      "interrupt_s": [
+        0.0035393238067626953
+      ],
+      "playback": {
+        "completed": 2,
+        "expired": 1,
+        "interrupted": 1,
+        "queued": 5,
+        "started": 4
+      },
+      "runtime": {
+        "collision_entries": 0,
+        "complete": true,
+        "cpu_pct": {
+          "/following": 9.770820568154585,
+          "/hri_asr": 0.1136141926529604,
+          "/hri_manager": 0.6816851559177618,
+          "/hri_recorder": 0.1704212889794406,
+          "/hri_tts": 1.1929490228560828,
+          "/move_base": 4.8854102840772935,
+          "/navigation_guard": 9.032328315910343,
+          "/navigation_reference": 11.47503345794899
+        },
+        "mode": "integrated",
+        "near_entries": 0,
+        "pose_excursion_m": 0.0644040891963246,
+        "ros_elapsed_s": 17.648865222930908,
+        "rss_kib": {
+          "/following": 69416,
+          "/hri_asr": 44892,
+          "/hri_manager": 44824,
+          "/hri_recorder": 44388,
+          "/hri_tts": 44920,
+          "/move_base": 31364,
+          "/navigation_guard": 69576,
+          "/navigation_reference": 60968
+        },
+        "survey_clearance_min_m": 0.5427644759607397,
+        "wall_s": 17.603434511998785
+      },
+      "starts": [
+        {
+          "duration_s": 1.8304308390022677,
+          "event_id": "b5d49ced0a8b4fc2bc03644e0437e99b",
+          "event_to_start_s": 0.0638113021850586,
+          "generation_s": 0.04496138100512326,
+          "id": "83cd8fb619404c01b514fe558f9e4ea9",
+          "request_to_start_s": 0.06348252296447754,
+          "response_key": "acquired",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-a/bc6d8c691c0f4a47bb5b6a85b94a1a47.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "e10597067f404521b0a6d8c00410e4bb",
+          "event_to_start_s": 0.04446125030517578,
+          "generation_s": 0.039612082997336984,
+          "id": "f517f3f300f64ad4932a9259dca6a386",
+          "request_to_start_s": 0.044241905212402344,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-a/7a0a8c1348bb4bcf94cbc83b753c634e.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.14036335099081043,
+          "id": "61e8df0aa9fa4eb9a11b9f2ffab24fb2",
+          "request_to_start_s": 3.3929197788238525,
+          "response_key": "song",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-a/fa645552f11247089f1f2c5dde978aec.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "2f7dcb4e058945f2b695ef39231a7253",
+          "event_to_start_s": 0.03919196128845215,
+          "generation_s": 0.03346511899144389,
+          "id": "014896eed8484f9481b8abc411c04f7f",
+          "request_to_start_s": 0.03894948959350586,
+          "response_key": "hazard",
+          "terminal": "unconfirmed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-a/632a8c6b09f64b81b92f2e2339d48c18.wav"
+        }
+      ],
+      "state_samples": 333,
+      "states": {
+        "event_reported": 7,
+        "following_transition": 23,
+        "speech_handled": 1
+      },
+      "status_p95_interarrival_s": 0.0694725513458252,
+      "suppressed_events": []
+    },
+    "integrated-b": {
+      "asr": [],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619148.7892714,
+          "id": "834eab09c37d49bd8a8d896add541ca6",
+          "kind": "sensor_loss",
+          "latency_s": 0.00026416778564453125
+        },
+        {
+          "event_stamp": 1796619148.842343,
+          "id": "73cf9429d30b49ab89a0d66fe8f9dd35",
+          "kind": "target_lost",
+          "latency_s": 0.0002734661102294922
+        },
+        {
+          "event_stamp": 1796619149.5225258,
+          "id": "8e45d04c8b1c4940a589082dd10b2a18",
+          "kind": "target_acquired",
+          "latency_s": 9.846687316894531e-05
+        },
+        {
+          "event_stamp": 1796619154.5227804,
+          "id": "62c8613793ea4cc2a9e8dd2d8e276d00",
+          "kind": "hazard",
+          "latency_s": 0.0001227855682373047
+        },
+        {
+          "event_stamp": 1796619158.047531,
+          "id": "b1faa4ee24fc41ec8bd24e4c3e0213fa",
+          "kind": "target_lost",
+          "latency_s": 6.246566772460938e-05
+        },
+        {
+          "event_stamp": 1796619159.2432716,
+          "id": "6861e16e1c92480bb997db0012406dc4",
+          "kind": "target_reacquired",
+          "latency_s": 8.654594421386719e-05
+        },
+        {
+          "event_stamp": 1796619160.821324,
+          "id": "637d3b545e194196b957c72743fa41a1",
+          "kind": "localization_invalid",
+          "latency_s": 7.987022399902344e-05
+        },
+        {
+          "event_stamp": 1796619163.7348309,
+          "id": "f1c1bbad94ee44eb817dc89823463860",
+          "kind": "sensor_loss",
+          "latency_s": 7.319450378417969e-05
+        },
+        {
+          "event_stamp": 1796619166.4510062,
+          "id": "df2c3025090643cfb02a4da73b35da45",
+          "kind": "hazard",
+          "latency_s": 0.00010585784912109375
+        }
+      ],
+      "faults": [
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.03887200355529785,
+          "case": "hazard",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.09843158721923828,
+          "case": "lost",
+          "last_nonzero_s": 0.07235479354858398
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.030907154083251953,
+          "case": "localization",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.41599059104919434,
+          "case": "sensor-loss",
+          "last_nonzero_s": 0.33244848251342773
+        }
+      ],
+      "intents": {
+        "integration-song": [
+          "song",
+          "handled"
+        ]
+      },
+      "interrupt_s": [
+        0.005024433135986328
+      ],
+      "playback": {
+        "completed": 2,
+        "expired": 1,
+        "interrupted": 1,
+        "queued": 5,
+        "started": 4
+      },
+      "runtime": {
+        "collision_entries": 0,
+        "complete": true,
+        "cpu_pct": {
+          "/following": 10.790542553756781,
+          "/hri_asr": 0.11358465846059779,
+          "/hri_manager": 0.7383002799938856,
+          "/hri_recorder": 0.17037698769089607,
+          "/hri_tts": 0.9654695969150806,
+          "/move_base": 5.906402239951079,
+          "/navigation_guard": 10.279411590684091,
+          "/navigation_reference": 11.869596809132458
+        },
+        "mode": "integrated",
+        "near_entries": 0,
+        "pose_excursion_m": 0.07552898066139135,
+        "ros_elapsed_s": 17.657243013381958,
+        "rss_kib": {
+          "/following": 70772,
+          "/hri_asr": 44532,
+          "/hri_manager": 45124,
+          "/hri_recorder": 44580,
+          "/hri_tts": 45872,
+          "/move_base": 31148,
+          "/navigation_guard": 68432,
+          "/navigation_reference": 61248
+        },
+        "survey_clearance_min_m": 0.5387706961194128,
+        "wall_s": 17.608011743010138
+      },
+      "starts": [
+        {
+          "duration_s": 1.8304308390022677,
+          "event_id": "8e45d04c8b1c4940a589082dd10b2a18",
+          "event_to_start_s": 0.05379295349121094,
+          "generation_s": 0.04035708100127522,
+          "id": "8ad85c0fcc614b4281fff12a398ed36b",
+          "request_to_start_s": 0.05355978012084961,
+          "response_key": "acquired",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/391beed36b6a40daab9b30cdfef01c7f.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "62c8613793ea4cc2a9e8dd2d8e276d00",
+          "event_to_start_s": 0.1477973461151123,
+          "generation_s": 0.12800915499974508,
+          "id": "0e5999ba73384c4b9217e41eebbca1e0",
+          "request_to_start_s": 0.14657211303710938,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/887f19e7de48441fb4d9e84b5ba6125d.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.13990415800071787,
+          "id": "52908efb3a70485d80aad817a6438c56",
+          "request_to_start_s": 3.4994053840637207,
+          "response_key": "song",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/c7cf227ad83443d2b6bad26d52f8a2d7.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "df2c3025090643cfb02a4da73b35da45",
+          "event_to_start_s": 0.10185551643371582,
+          "generation_s": 0.09523653000360355,
+          "id": "4dafe0663522464f862bafba41df8e3b",
+          "request_to_start_s": 0.10155177116394043,
+          "response_key": "hazard",
+          "terminal": "unconfirmed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-b/23ea1cd861a24469b2f31bdb8e5b74b7.wav"
+        }
+      ],
+      "state_samples": 330,
+      "states": {
+        "event_reported": 9,
+        "following_transition": 25,
+        "speech_handled": 1
+      },
+      "status_p95_interarrival_s": 0.07420182228088379,
+      "suppressed_events": []
+    },
+    "integrated-vosk": {
+      "asr": [
+        {
+          "backend": "vosk",
+          "confidence": 1.0,
+          "decode_s": 1.2441980500007048,
+          "id": "integration-warm-hello",
+          "outcome": "decoded",
+          "stamp": 1796619470.480404,
+          "text": "hello"
+        }
+      ],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619469.1833336,
+          "id": "85fd4a288d084ad68037b311f2089951",
+          "kind": "target_lost",
+          "latency_s": 7.62939453125e-05
+        },
+        {
+          "event_stamp": 1796619473.633642,
+          "id": "15e29feb09ab466a8e2b72e71ebaffeb",
+          "kind": "target_acquired",
+          "latency_s": 7.510185241699219e-05
+        },
+        {
+          "event_stamp": 1796619478.715872,
+          "id": "6058cec851c945db9d730f059fb09361",
+          "kind": "hazard",
+          "latency_s": 0.00011181831359863281
+        },
+        {
+          "event_stamp": 1796619482.1925526,
+          "id": "d8caf2c70c074f0599222ee8ff309523",
+          "kind": "target_lost",
+          "latency_s": 6.842613220214844e-05
+        },
+        {
+          "event_stamp": 1796619483.3437989,
+          "id": "2e0eb9b2976d431292efa71e867ce8e1",
+          "kind": "target_reacquired",
+          "latency_s": 7.724761962890625e-05
+        },
+        {
+          "event_stamp": 1796619485.0072525,
+          "id": "d349ce20250a48ab823cbf2751bdc723",
+          "kind": "localization_invalid",
+          "latency_s": 6.842613220214844e-05
+        },
+        {
+          "event_stamp": 1796619487.9254825,
+          "id": "940c05bfa8e04609812c874b768cc65a",
+          "kind": "sensor_loss",
+          "latency_s": 0.0005280971527099609
+        },
+        {
+          "event_stamp": 1796619490.7047806,
+          "id": "a8d152928906441e86001da988798ece",
+          "kind": "hazard",
+          "latency_s": 0.00011086463928222656
+        }
+      ],
+      "faults": [
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.0061910152435302734,
+          "case": "hazard",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.021176815032958984,
+          "case": "lost",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.013117790222167969,
+          "case": "localization",
+          "last_nonzero_s": null
+        },
+        {
+          "active_before": true,
+          "after_650ms": 0,
+          "cancel_s": 0.41655731201171875,
+          "case": "sensor-loss",
+          "last_nonzero_s": 0.3643486499786377
+        }
+      ],
+      "intents": {
+        "integration-song": [
+          "song",
+          "handled"
+        ],
+        "integration-warm-hello": [
+          "hello",
+          "handled"
+        ]
+      },
+      "interrupt_s": [
+        0.0168607234954834
+      ],
+      "playback": {
+        "completed": 4,
+        "interrupted": 1,
+        "queued": 6,
+        "started": 6
+      },
+      "runtime": {
+        "collision_entries": 0,
+        "complete": true,
+        "cpu_pct": {
+          "/following": 11.180049283807417,
+          "/hri_asr": 0.11236230435987364,
+          "/hri_manager": 0.7865361305191149,
+          "/hri_recorder": 0.3370869130796209,
+          "/hri_tts": 1.011260739238862,
+          "/move_base": 5.6742963701736135,
+          "/navigation_guard": 9.60697702276919,
+          "/navigation_reference": 13.202570762285141
+        },
+        "mode": "integrated",
+        "near_entries": 0,
+        "pose_excursion_m": 0.06428594079597834,
+        "ros_elapsed_s": 17.836652040481567,
+        "rss_kib": {
+          "/following": 70772,
+          "/hri_asr": 180208,
+          "/hri_manager": 45296,
+          "/hri_recorder": 44584,
+          "/hri_tts": 45800,
+          "/move_base": 31268,
+          "/navigation_guard": 68904,
+          "/navigation_reference": 61560
+        },
+        "survey_clearance_min_m": 0.542807581224106,
+        "wall_s": 17.7995637540007
+      },
+      "starts": [
+        {
+          "duration_s": 2.44562358276644,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.07906146999448538,
+          "id": "d2a94486b1b7490f8a5176ec0574861c",
+          "request_to_start_s": 0.08131837844848633,
+          "response_key": "hello",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-vosk/8530fd2f8aee4c25a14ed9aac759ca2f.wav"
+        },
+        {
+          "duration_s": 1.8304308390022677,
+          "event_id": "15e29feb09ab466a8e2b72e71ebaffeb",
+          "event_to_start_s": 0.049750566482543945,
+          "generation_s": 0.04118051999830641,
+          "id": "5b981a78c10c44e8a1d75e8bb982d47c",
+          "request_to_start_s": 0.04935455322265625,
+          "response_key": "acquired",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-vosk/5e3a6d648c294922857a782bc5f412bf.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.09049923399288673,
+          "id": "8f3dc7399e28458c814093ab6acd40e7",
+          "request_to_start_s": 0.10259079933166504,
+          "response_key": "song",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-vosk/94b1f0bfee8d418588b5049bce2991ee.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "6058cec851c945db9d730f059fb09361",
+          "event_to_start_s": 0.14508461952209473,
+          "generation_s": 0.12727101201016922,
+          "id": "1ff4a5cad62344a6a5fe1ed479327c07",
+          "request_to_start_s": 0.1447460651397705,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-vosk/dad5d27b2891411abdecd02a4a2fd53d.wav"
+        },
+        {
+          "duration_s": 1.1657596371882086,
+          "event_id": "2e0eb9b2976d431292efa71e867ce8e1",
+          "event_to_start_s": 0.08266854286193848,
+          "generation_s": 0.06968974000483286,
+          "id": "f4fc18639d6c40c990070a0f536a5d09",
+          "request_to_start_s": 0.0823221206665039,
+          "response_key": "reacquired",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-vosk/86f1bd46859546d88b36331ac6ef79d2.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "a8d152928906441e86001da988798ece",
+          "event_to_start_s": 0.08718657493591309,
+          "generation_s": 0.07762961499975063,
+          "id": "dbf0cc45d320470abde597fea4471541",
+          "request_to_start_s": 0.08684563636779785,
+          "response_key": "hazard",
+          "terminal": "unconfirmed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/integrated-vosk/44e5246b2aba4cfe9a6779cc049bbd54.wav"
+        }
+      ],
+      "state_samples": 400,
+      "states": {
+        "event_reported": 8,
+        "following_transition": 24,
+        "speech_handled": 2
+      },
+      "status_p95_interarrival_s": 0.06891345977783203,
+      "suppressed_events": []
+    },
+    "vosk-ros": {
+      "asr": [
+        {
+          "backend": "vosk",
+          "confidence": 0.0,
+          "decode_s": 0.0,
+          "id": "gated-file",
+          "outcome": "playback_gate",
+          "stamp": 1796619227.8557816,
+          "text": ""
+        },
+        {
+          "backend": "vosk",
+          "confidence": 0.0,
+          "decode_s": 0.02824799199879635,
+          "id": "ros-audio-hello",
+          "outcome": "engine_or_input_error",
+          "stamp": 1796619233.9477227,
+          "text": ""
+        }
+      ],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619225.528408,
+          "id": "greeting",
+          "kind": "greeting",
+          "latency_s": 0.0005133152008056641
+        },
+        {
+          "event_stamp": 1796619227.855073,
+          "id": "critical",
+          "kind": "hazard",
+          "latency_s": 0.0006589889526367188
+        },
+        {
+          "event_stamp": 1796619227.8552794,
+          "id": "caregiver",
+          "kind": "caregiver_attention",
+          "latency_s": 0.0010957717895507812
+        },
+        {
+          "event_stamp": 1796619227.9421601,
+          "id": "critical-refresh",
+          "kind": "hazard",
+          "latency_s": 0.0009186267852783203
+        }
+      ],
+      "intents": {
+        "sing": [
+          "song",
+          "handled"
+        ]
+      },
+      "interrupt_s": [
+        0.026880741119384766
+      ],
+      "playback": {
+        "completed": 3,
+        "interrupted": 1,
+        "queued": 4,
+        "started": 4
+      },
+      "runtime": {
+        "complete": false,
+        "error": "RuntimeError('Timed out waiting for file intent',)",
+        "mode": "decision"
+      },
+      "starts": [
+        {
+          "duration_s": 2.169342403628118,
+          "event_id": "greeting",
+          "event_to_start_s": 0.06167864799499512,
+          "generation_s": 0.046865766009432264,
+          "id": "65d5b941803945febd6fc264fda71716",
+          "request_to_start_s": 0.06094479560852051,
+          "response_key": "initial",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/08f9a813b4c240e695a9a97301a1bfd9.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.055075640993891284,
+          "id": "9d695fec4f9042318ae1dea7700da1fd",
+          "request_to_start_s": 0.06482434272766113,
+          "response_key": "song",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/30a405ce6de6443b93840aa1b8be4c84.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "critical",
+          "event_to_start_s": 0.08004426956176758,
+          "generation_s": 0.049831595009891316,
+          "id": "9f11eb386f864c91a0f809f7055454c3",
+          "request_to_start_s": 0.07926106452941895,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/6d9c8a2505df4a62925d46761cfbf623.wav"
+        },
+        {
+          "duration_s": 2.3177777777777777,
+          "event_id": "caregiver",
+          "event_to_start_s": 3.331491231918335,
+          "generation_s": 0.03928578400518745,
+          "id": "4ecd650d2a4148aeacf3f6a9d7a30187",
+          "request_to_start_s": 3.330298900604248,
+          "response_key": "caregiver",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros/dbffe9cf4d034d4db4a2b62f2625502a.wav"
+        }
+      ],
+      "states": {
+        "event_invalid_or_stale": 2,
+        "event_reported": 4,
+        "ready": 1,
+        "speech_handled": 1
+      },
+      "suppressed_events": [
+        "critical-refresh"
+      ]
+    },
+    "vosk-ros-retry": {
+      "asr": [
+        {
+          "backend": "vosk",
+          "confidence": 0.0,
+          "decode_s": 0.0,
+          "id": "gated-file",
+          "outcome": "playback_gate",
+          "stamp": 1796619360.7384737,
+          "text": ""
+        },
+        {
+          "backend": "vosk",
+          "confidence": 1.0,
+          "decode_s": 0.9616372610034887,
+          "id": "ros-audio-hello",
+          "outcome": "decoded",
+          "stamp": 1796619367.7740796,
+          "text": "hello"
+        }
+      ],
+      "caregiver_first": [
+        {
+          "event_stamp": 1796619358.3996692,
+          "id": "greeting",
+          "kind": "greeting",
+          "latency_s": 0.0006587505340576172
+        },
+        {
+          "event_stamp": 1796619360.7377658,
+          "id": "critical",
+          "kind": "hazard",
+          "latency_s": 0.0008718967437744141
+        },
+        {
+          "event_stamp": 1796619360.737914,
+          "id": "caregiver",
+          "kind": "caregiver_attention",
+          "latency_s": 0.0037169456481933594
+        },
+        {
+          "event_stamp": 1796619360.8403747,
+          "id": "critical-refresh",
+          "kind": "hazard",
+          "latency_s": 0.0008640289306640625
+        }
+      ],
+      "intents": {
+        "low-confidence": [
+          "hello",
+          "invalid_or_stale"
+        ],
+        "quiet": [
+          "quiet",
+          "handled"
+        ],
+        "quiet-hello": [
+          "hello",
+          "suppressed"
+        ],
+        "repeat-command": [
+          "repeat",
+          "handled"
+        ],
+        "ros-audio-hello": [
+          "hello",
+          "handled"
+        ],
+        "sing": [
+          "song",
+          "handled"
+        ],
+        "sing-again": [
+          "song",
+          "handled"
+        ],
+        "stale-command": [
+          "hello",
+          "invalid_or_stale"
+        ],
+        "stop": [
+          "stop",
+          "handled"
+        ],
+        "unknown": [
+          "unknown",
+          "unknown"
+        ]
+      },
+      "interrupt_s": [
+        0.010701656341552734
+      ],
+      "playback": {
+        "cancelled": 1,
+        "completed": 7,
+        "interrupted": 1,
+        "queued": 9,
+        "started": 9
+      },
+      "runtime": {
+        "complete": true,
+        "mode": "decision"
+      },
+      "starts": [
+        {
+          "duration_s": 2.169342403628118,
+          "event_id": "greeting",
+          "event_to_start_s": 0.05646252632141113,
+          "generation_s": 0.03475857200101018,
+          "id": "a018f8890da2438aae47e292bc96ab92",
+          "request_to_start_s": 0.05558180809020996,
+          "response_key": "initial",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/41dd312672514488b50f04785a57ad23.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.07059848199423868,
+          "id": "e950f5b324f3438e996aee726751fcb4",
+          "request_to_start_s": 0.08125662803649902,
+          "response_key": "song",
+          "terminal": "interrupted",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/7ae271dbc94744c7bbcd119b533108ee.wav"
+        },
+        {
+          "duration_s": 3.1955102040816326,
+          "event_id": "critical",
+          "event_to_start_s": 0.08704495429992676,
+          "generation_s": 0.07545515699894167,
+          "id": "9dec05cfc60a4ae5910976b45099fad1",
+          "request_to_start_s": 0.08579707145690918,
+          "response_key": "hazard",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/f6ace129bae54efcb7811cd509b9b139.wav"
+        },
+        {
+          "duration_s": 2.3177777777777777,
+          "event_id": "caregiver",
+          "event_to_start_s": 3.3288462162017822,
+          "generation_s": 0.040784027994959615,
+          "id": "14a9a9ff23424b2d899a3dcbf1e68a1f",
+          "request_to_start_s": 3.324842929840088,
+          "response_key": "caregiver",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/dd43102a99a74fd49e35284d4d66ff56.wav"
+        },
+        {
+          "duration_s": 2.44562358276644,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.039609279003343545,
+          "id": "9ce505d426ad4fe681ae1f06edb626ed",
+          "request_to_start_s": 0.0563809871673584,
+          "response_key": "hello",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/e408a2a72eaa4948b7ce148d30d18e71.wav"
+        },
+        {
+          "duration_s": 2.44562358276644,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.07154561299830675,
+          "id": "40faed8bf62f44bc82e165b0a0ea845f",
+          "request_to_start_s": 0.0813603401184082,
+          "response_key": "hello",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/a167c64a6e4440e1b840fc816b66488c.wav"
+        },
+        {
+          "duration_s": 9.761995464852607,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.07307797300745733,
+          "id": "370ceaef7ff540d4b9a80985607d5ada",
+          "request_to_start_s": 0.08093118667602539,
+          "response_key": "song",
+          "terminal": "cancelled",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/957642692bc447febceeb51fe2a2c604.wav"
+        },
+        {
+          "duration_s": 2.233877551020408,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.07301523299247492,
+          "id": "4c8ce3906def4ce4ae6e29f329093ffd",
+          "request_to_start_s": 0.08202338218688965,
+          "response_key": "stop",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/0627102c0bf94baab67699b7a8a2a510.wav"
+        },
+        {
+          "duration_s": 2.233877551020408,
+          "event_id": "",
+          "event_to_start_s": null,
+          "generation_s": 0.0490340800024569,
+          "id": "413fd201ce0741ad9161bb7f22937ff7",
+          "request_to_start_s": 0.06313109397888184,
+          "response_key": "quiet",
+          "terminal": "completed",
+          "wav": "/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/vosk-ros-retry/0b715b144d59421d91c63031a76db7c9.wav"
+        }
+      ],
+      "states": {
+        "event_invalid_or_stale": 2,
+        "event_reported": 4,
+        "ready": 1,
+        "speech_handled": 6,
+        "speech_invalid_or_stale": 2,
+        "speech_suppressed": 1,
+        "speech_unknown": 1
+      },
+      "suppressed_events": [
+        "critical-refresh"
+      ]
+    }
+  }
+}

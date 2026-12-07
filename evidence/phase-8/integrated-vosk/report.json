@@ -1,0 +1,30 @@
+{
+  "collision_entries": 0,
+  "complete": true,
+  "cpu_pct": {
+    "/following": 11.180049283807417,
+    "/hri_asr": 0.11236230435987364,
+    "/hri_manager": 0.7865361305191149,
+    "/hri_recorder": 0.3370869130796209,
+    "/hri_tts": 1.011260739238862,
+    "/move_base": 5.6742963701736135,
+    "/navigation_guard": 9.60697702276919,
+    "/navigation_reference": 13.202570762285141
+  },
+  "mode": "integrated",
+  "near_entries": 0,
+  "pose_excursion_m": 0.06428594079597834,
+  "ros_elapsed_s": 17.836652040481567,
+  "rss_kib": {
+    "/following": 70772,
+    "/hri_asr": 180208,
+    "/hri_manager": 45296,
+    "/hri_recorder": 44584,
+    "/hri_tts": 45800,
+    "/move_base": 31268,
+    "/navigation_guard": 68904,
+    "/navigation_reference": 61560
+  },
+  "survey_clearance_min_m": 0.542807581224106,
+  "wall_s": 17.7995637540007
+}

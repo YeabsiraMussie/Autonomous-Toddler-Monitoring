@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "scripts/hri_standing_probe.py", line 44, in <module>
+    main()
+  File "scripts/hri_standing_probe.py", line 40, in main
+    raise RuntimeError('The supervisor left disarmed idle')
+RuntimeError: The supervisor left disarmed idle

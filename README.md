@@ -378,3 +378,9 @@ The [following implementation and interfaces](PHASE7_FOLLOWING.md) use a
 labelled synthetic target and the guarded planar reference. See the
 [demonstration](PHASE7_DEMO.md) and
 [recorded runs](evidence/phase-7/RESULTS.md).
+
+## Phase 8 human–robot interaction
+
+Phase 8 adds offline speech commands and WAV synthesis, prioritized responses, and structured caregiver events. Tests used synthetic speech and isolated reference navigation, with a separate stationary Gazebo check. Phase 3 motion qualification remains incomplete.
+
+[HRI design](PHASE8_HRI.md) · [Personal demonstration](PHASE8_DEMO.md) · [Measured results and evidence](evidence/phase-8/RESULTS.md)

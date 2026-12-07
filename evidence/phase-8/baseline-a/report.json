@@ -1,0 +1,22 @@
+{
+  "collision_entries": 0,
+  "complete": true,
+  "cpu_pct": {
+    "/following": 9.757220054333938,
+    "/move_base": 5.495445777728311,
+    "/navigation_guard": 9.252536258420115,
+    "/navigation_reference": 11.38342339672293
+  },
+  "mode": "baseline",
+  "near_entries": 0,
+  "pose_excursion_m": 0.07028853791395788,
+  "ros_elapsed_s": 17.851930618286133,
+  "rss_kib": {
+    "/following": 70388,
+    "/move_base": 31040,
+    "/navigation_guard": 69740,
+    "/navigation_reference": 61140
+  },
+  "survey_clearance_min_m": 0.5407223101239071,
+  "wall_s": 17.832948219991522
+}

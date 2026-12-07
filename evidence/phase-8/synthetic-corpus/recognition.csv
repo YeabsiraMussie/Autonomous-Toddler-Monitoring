@@ -1,0 +1,41 @@
+file,label,expected,engine,voice,synthetic,relative_pace,snr_db,decoded,confidence,decision,decode_s
+v0-00.wav,hello,hello,flite,rms,True,1.0,,hello,0.23960450470361375,hello,1.0252276440005517
+v0-01.wav,stop,stop,flite,rms,True,1.0,,stop,0.17955044917261131,stop,0.674004952001269
+v0-02.wav,be quiet,be quiet,flite,rms,True,1.0,,be quiet,0.062204873718873545,be quiet,0.46427534699614625
+v0-03.wav,sing a song,sing a song,flite,rms,True,1.0,,sing the song,0.0025742653326859127,unknown,0.5334354429942323
+v0-04.wav,thank you,thank you,flite,rms,True,1.0,,sam que,0.024802061379435726,unknown,0.5079498990089633
+v0-05.wav,repeat,repeat,flite,rms,True,1.0,,repeat,0.31063536403774317,repeat,0.5093223680014489
+v0-06.wav,the kettle is blue,unknown,flite,rms,True,1.0,,the cattle is blue,0.029475127693979596,unknown,0.927488977991743
+v0-07.wav,open the window please,unknown,flite,rms,True,1.0,,open the window please sir,0.0011164648982028597,unknown,0.7275993280054536
+v0-08.wav,a small bird is nearby,unknown,flite,rms,True,1.0,,the small bird is nearby,0.16124803350342565,unknown,0.759507817987469
+v0-09.wav,we can go outside,unknown,flite,rms,True,1.0,,we can go outside,0.3206414229411854,unknown,0.6586870449973503
+v1-00.wav,hello,hello,flite,slt,True,0.87,,hello,0.41069552627013045,hello,0.8587608929956332
+v1-01.wav,stop,stop,flite,slt,True,0.87,,stop,0.21998948877410485,stop,0.3525467449944699
+v1-02.wav,be quiet,be quiet,flite,slt,True,0.87,,be quiet,0.02602694525903064,be quiet,0.38499471299292054
+v1-03.wav,sing a song,sing a song,flite,slt,True,0.87,,sing a song,0.03343025652124919,sing a song,0.4655493070022203
+v1-04.wav,thank you,thank you,flite,slt,True,0.87,,thank you,0.43400607299724314,thank you,0.8775241780094802
+v1-05.wav,repeat,repeat,flite,slt,True,0.87,,birdcage,0.007177011229662988,unknown,0.44384189500124194
+v1-06.wav,the kettle is blue,unknown,flite,slt,True,0.87,,the devil is blue,0.043693196662276924,unknown,0.9256110779970186
+v1-07.wav,open the window please,unknown,flite,slt,True,0.87,,open the window please,0.07575134422073491,unknown,0.844870543005527
+v1-08.wav,a small bird is nearby,unknown,flite,slt,True,0.87,,a small bird is nearby,0.19230144653607786,unknown,0.7256002970098052
+v1-09.wav,we can go outside,unknown,flite,slt,True,0.87,,we can go outside,0.40999785619430174,unknown,0.8057017160026589
+v2-00.wav,hello,hello,flite,awb,True,1.12,12,hello,0.010487950259912962,unknown,1.0609513460076414
+v2-01.wav,stop,stop,flite,awb,True,1.12,12,bill,0.006211275577165309,unknown,1.2839183820033213
+v2-02.wav,be quiet,be quiet,flite,awb,True,1.12,12,the flying,0.001127574088136016,unknown,0.8325099789944943
+v2-03.wav,sing a song,sing a song,flite,awb,True,1.12,12,they've shown,0.0015050136503969374,unknown,1.3383409030066105
+v2-04.wav,thank you,thank you,flite,awb,True,1.12,12,thank you,0.014689986326352909,unknown,0.7948360979935387
+v2-05.wav,repeat,repeat,flite,awb,True,1.12,12,fifteen,0.009941528702326572,unknown,1.1842149500007508
+v2-06.wav,the kettle is blue,unknown,flite,awb,True,1.12,12,the fed to them,1.0331505767887816e-06,unknown,2.254762413998833
+v2-07.wav,open the window please,unknown,flite,awb,True,1.12,12,both of them,2.5370421281964896e-05,unknown,3.167050992997247
+v2-08.wav,a small bird is nearby,unknown,flite,awb,True,1.12,12,this will forgive me if i,3.087488678571009e-07,unknown,2.7494004990003305
+v2-09.wav,we can go outside,unknown,flite,awb,True,1.12,12,we can't lifetime,2.1608431143703538e-06,unknown,2.2253352719999384
+v3-00.wav,hello,hello,espeak,en-us+m2,True,1.0,,do you,0.04750343853427379,unknown,0.5038712059904356
+v3-01.wav,stop,stop,espeak,en-us+m2,True,1.0,,so,0.2800610881856633,unknown,0.6396160220028833
+v3-02.wav,be quiet,be quiet,espeak,en-us+m2,True,1.0,,be quiet,0.003021286534509035,unknown,0.27816215400525834
+v3-03.wav,sing a song,sing a song,espeak,en-us+m2,True,1.0,,the odds on him,3.6566274358020516e-05,unknown,1.289098836001358
+v3-04.wav,thank you,thank you,espeak,en-us+m2,True,1.0,,and you owe,0.006443491401436449,unknown,0.9809135870018508
+v3-05.wav,repeat,repeat,espeak,en-us+m2,True,1.0,,he had,0.014605021194224107,unknown,0.6174125079996884
+v3-06.wav,the kettle is blue,unknown,espeak,en-us+m2,True,1.0,,you know lou,0.00883841152647857,unknown,0.9352866319968598
+v3-07.wav,open the window please,unknown,espeak,en-us+m2,True,1.0,,oh we oakley is,0.00543114905840302,unknown,1.203239640002721
+v3-08.wav,a small bird is nearby,unknown,espeak,en-us+m2,True,1.0,,that will clear the beard,7.081148112380836e-06,unknown,1.771299348998582
+v3-09.wav,we can go outside,unknown,espeak,en-us+m2,True,1.0,,we can go update,0.00016353057443292148,unknown,0.9482980419998057

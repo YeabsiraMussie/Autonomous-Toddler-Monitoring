@@ -1,0 +1,68 @@
+... logging to /tmp/p8last/log/7bf2efb2-f1fa-11f1-b9c8-000c2990786b/roslaunch-ubuntu-561.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/hri.launch
+[1mstarted roslaunch server http://127.0.0.1:34751/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /hri_asr/audio_inbox: /home/hiwonder/je...
+ * /hri_asr/backend: vosk
+ * /hri_asr/vosk_root: /tmp/jethexa-phas...
+ * /hri_manager/event_confidence: 0.75
+ * /hri_manager/event_freshness: 2.0
+ * /hri_manager/repeat_cooldown: 3.0
+ * /hri_manager/responses/acquired: Hello, I can see ...
+ * /hri_manager/responses/caregiver: Let's ask a grown...
+ * /hri_manager/responses/hazard: Let's pause here....
+ * /hri_manager/responses/hello: Hello! It is nice...
+ * /hri_manager/responses/initial: Hello. I am here ...
+ * /hri_manager/responses/quiet: Okay. I will be q...
+ * /hri_manager/responses/reacquired: Hello again.
+ * /hri_manager/responses/risky_action: Let's take a litt...
+ * /hri_manager/responses/song: Here is a little ...
+ * /hri_manager/responses/stop: Okay. I will be q...
+ * /hri_manager/responses/thanks: You are welcome.
+ * /hri_manager/speech_confidence: 0.02
+ * /hri_manager/speech_freshness: 6.0
+ * /hri_manager/vosk_confidence: 0.65
+ * /hri_manager/warning_cooldown: 4.0
+ * /hri_recorder/output: /home/hiwonder/je...
+ * /hri_tts/alsa_device: default
+ * /hri_tts/output: /home/hiwonder/je...
+ * /hri_tts/playback_mode: clocked_file
+ * /hri_tts/rate: 155
+ * /hri_tts/volume: 80
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+
+NODES
+  /
+    hri_asr (toddler_sim/hri_asr.py)
+    hri_manager (toddler_sim/hri_manager.py)
+    hri_recorder (toddler_sim/hri_recorder.py)
+    hri_tts (toddler_sim/hri_tts.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [576][0m
+[1mROS_MASTER_URI=http://127.0.0.1:15465[0m
+]2;/home/hiwonder/jethexa_vm/src/toddler_sim/launch/hri.launch http://127.0.0.1:15465
+[1msetting /run_id to 7bf2efb2-f1fa-11f1-b9c8-000c2990786b[0m
+[1mprocess[rosout-1]: started with pid [592][0m
+started core service [/rosout]
+[1mprocess[hri_manager-2]: started with pid [601][0m
+[1mprocess[hri_tts-3]: started with pid [602][0m
+[1mprocess[hri_asr-4]: started with pid [604][0m
+[1mprocess[hri_recorder-5]: started with pid [606][0m
+[hri_recorder-5] killing on exit
+[hri_asr-4] killing on exit
+[hri_tts-3] killing on exit
+[hri_manager-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

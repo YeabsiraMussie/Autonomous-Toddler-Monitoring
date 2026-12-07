@@ -1,0 +1,41 @@
+{
+  "wall_s": 8.003430974000366,
+  "sim_s": 6.930000000000001,
+  "rtf": 0.8658786491084296,
+  "hri": true,
+  "status": [
+    {
+      "phase": "startup",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 0.0,
+      "wall": 107545.952831124
+    },
+    {
+      "phase": "draining",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 2.48,
+      "wall": 107562.099474539
+    },
+    {
+      "phase": "standing",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 2.5,
+      "wall": 107562.120398279
+    },
+    {
+      "phase": "idle",
+      "source": null,
+      "latch": null,
+      "reason": "startup",
+      "sim": 3.85,
+      "wall": 107563.735238294
+    }
+  ],
+  "complete": false
+}

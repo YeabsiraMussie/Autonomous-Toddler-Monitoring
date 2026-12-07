@@ -1,0 +1,17 @@
+decision 0
+engine-outage 0
+alsa-no-device launch-argument-error (interrupted before runtime)
+alsa-verified 1
+baseline-a 0
+integrated-a 0
+baseline-b 0
+integrated-b 0
+demonstration 0
+alsa-invalid-device 0
+vosk-ros 1
+gazebo-baseline 1
+gazebo-hri 1
+vosk-ros-retry 0
+gazebo-baseline-retry 0
+gazebo-hri-retry 0
+integrated-vosk 0

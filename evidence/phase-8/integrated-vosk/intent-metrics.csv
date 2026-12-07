@@ -1,0 +1,3 @@
+header,id,intent,confidence,disposition
+"{'seq': 1, 'stamp': 1796619469.2353148, 'frame_id': ''}",integration-warm-hello,hello,1.0,handled
+"{'seq': 2, 'stamp': 1796619478.5868824, 'frame_id': ''}",integration-song,song,0.98,handled

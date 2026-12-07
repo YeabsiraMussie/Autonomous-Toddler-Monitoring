@@ -1,0 +1,2 @@
+id,event_id,response_key,wav,generation_s,duration_s,request_to_start_s,event_to_start_s,terminal
+df7aa7f64f774ddd9659a2613c2fda98,fault-hazard,hazard,/home/hiwonder/jethexa_vm/src/toddler_sim/evidence/phase-8/alsa-invalid-device/84bafaee380042a38564cfcc5645fb49.wav,0.07694774700212292,3.1955102040816326,0.09584426879882812,0.09697556495666504,playback_failed
