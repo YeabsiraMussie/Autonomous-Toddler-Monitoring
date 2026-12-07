@@ -371,3 +371,10 @@ diagnostic velocity against current planning, scan and pose inputs. See the
 [refinement evidence](evidence/phase-6-refinement/RESULTS.md),
 [personal demonstration](PHASE6_REFINEMENT_DEMO.md), and
 [proposed Phase 7 contracts](PHASE7_INTERFACES.md).
+
+### Phase 7 isolated following
+
+The [following implementation and interfaces](PHASE7_FOLLOWING.md) use a
+labelled synthetic target and the guarded planar reference. See the
+[demonstration](PHASE7_DEMO.md) and
+[recorded runs](evidence/phase-7/RESULTS.md).

@@ -1,0 +1,37 @@
+NOTICE: Could not determine the width of the terminal. A default width of 80 will be used. This warning will only be printed once.
+--------------------------------------------------------------
+Profile:                     default
+Extending:          [cached] /opt/ros/melodic
+Workspace:                   /home/hiwonder/jethexa_vm
+--------------------------------------------------------------
+Build Space:        [exists] /home/hiwonder/jethexa_vm/build
+Devel Space:        [exists] /home/hiwonder/jethexa_vm/devel
+Install Space:      [unused] /home/hiwonder/jethexa_vm/install
+Log Space:          [exists] /home/hiwonder/jethexa_vm/logs
+Source Space:       [exists] /home/hiwonder/jethexa_vm/src
+DESTDIR:            [unused] None
+--------------------------------------------------------------
+Devel Space Layout:          linked
+Install Space Layout:        None
+--------------------------------------------------------------
+Additional CMake Args:       None
+Additional Make Args:        -j2
+Additional catkin Make Args: None
+Internal Make Job Server:    True
+Cache Job Environments:      False
+--------------------------------------------------------------
+Whitelisted Packages:        None
+Blacklisted Packages:        None
+--------------------------------------------------------------
+Workspace configuration appears valid.
+--------------------------------------------------------------
+[build] Found '9' packages in 0.0 seconds.                                     
+[build] Package table is up to date.                                           
+Starting >>> toddler_sim               
+Finished <<< toddler_sim                [ 7.2 seconds ]
+[build] Summary: All 1 packages succeeded!
+[build] Ignored: 8 packages were skipped or are blacklisted.
+[build] Warnings: None.
+[build] Abandoned: No packages were abandoned.
+[build] Failed: No packages failed.
+[build] Runtime: 7.3 seconds total.

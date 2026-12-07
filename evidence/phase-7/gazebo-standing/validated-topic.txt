@@ -1,0 +1,8 @@
+Type: geometry_msgs/Twist
+
+Publishers: 
+ * /navigation_guard (http://127.0.0.1:36497/)
+
+Subscribers: None
+
+

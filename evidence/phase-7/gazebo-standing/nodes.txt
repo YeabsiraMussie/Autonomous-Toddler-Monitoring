@@ -1,0 +1,13 @@
+/amcl
+/gazebo
+/gazebo_reference_odom
+/jethexa/controller_spawner
+/jethexa_controller
+/jethexa_controller/jethexa_tf
+/map_server
+/move_base
+/navigation_guard
+/navigation_map
+/navigation_scan
+/robot_state_publisher
+/rosout

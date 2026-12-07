@@ -1,0 +1,12 @@
+{
+  "world": "simple",
+  "moving": false,
+  "complete": true,
+  "wall_s": 37.24828906900075,
+  "cpu_pct": 8.429917396160917,
+  "rss": "VmRSS:\t   69452 kB",
+  "pose_excursion_m": 0.0,
+  "survey_clearance_min_m": 0.5949948137102463,
+  "collision_entries": 0,
+  "near_entries": 0
+}

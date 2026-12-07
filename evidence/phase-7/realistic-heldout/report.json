@@ -1,0 +1,30 @@
+{
+  "world": "realistic",
+  "moving": true,
+  "complete": true,
+  "config": {
+    "distance_deadband": 0.12,
+    "goal_timeout": 28.0,
+    "child_exclusion_radius": 0.38,
+    "target_freshness": 0.45,
+    "target_id": "synthetic-child",
+    "maximum_position_sigma": 0.12,
+    "acquisition_dwell": 0.32,
+    "target_jump_slack": 0.09,
+    "loss_debounce": 0.3,
+    "maximum_target_speed": 0.45,
+    "minimum_goal_interval": 2.0,
+    "replacement_deadband": 0.18,
+    "minimum_confidence": 0.75,
+    "planning_timeout": 2.0,
+    "observation_distance": 1.0,
+    "acquisition_samples": 3
+  },
+  "wall_s": 56.27796266799851,
+  "cpu_pct": 10.092760524235954,
+  "rss": "VmRSS:\t   71356 kB",
+  "pose_excursion_m": 0.16113408330883136,
+  "survey_clearance_min_m": 0.6056802407333415,
+  "collision_entries": 0,
+  "near_entries": 0
+}

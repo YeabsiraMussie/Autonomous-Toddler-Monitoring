@@ -1,0 +1,1492 @@
+{
+  "realistic-heldout": {
+    "action_results": {
+      "2": 9,
+      "3": 1
+    },
+    "completion": [
+      {
+        "case": "local-reposition",
+        "observation_position_error_m": 0.06604354216147214,
+        "target_distance_error_m": 0.06603977688427043,
+        "target_distance_m": 1.0660397768842704
+      }
+    ],
+    "faults": [
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-stationary",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.06040787696838379,
+        "case": "temporary-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.01844024658203125,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.36064648628234863
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "reacquisition",
+        "first_goal_s": 0.6100010871887207,
+        "last_nonzero_s": 1.4899177551269531,
+        "new_goals": 1,
+        "nonzero_after_650ms": 12,
+        "target_lost_s": 0.0034799575805664062
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.001516580581665039,
+        "case": "hazard-active",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.014327287673950195,
+        "case": "confidence-drop",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.010847091674804688,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.3483729362487793
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "confidence-intermittent",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "delayed-observation",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.2223987579345703
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "image-only",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.03517007827758789
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "conflicting-id",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.0020461082458496094
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.04125618934631348,
+        "case": "localization-uncertain",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.03353548049926758,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.3706693649291992,
+        "case": "sensor-loss",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.3628373146057129,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-planning",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-replacement-window",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.40537285804748535,
+        "case": "publisher-silence",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.4072091579437256,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.7197036743164062
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.04608035087585449,
+        "case": "departed",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.0067293643951416016,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.38553452491760254
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-reacquire",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "target-restored-under-hazard",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.08907771110534668,
+        "case": "furniture-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.08211374282836914,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.38852357864379883
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "invalid-coordinate",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.38278937339782715
+      }
+    ],
+    "goal_count": 10,
+    "goals_per_minute": 10.661366750953471,
+    "minimum_goal_interval_s": 2.5185952186584473,
+    "minimum_target_separation_m": 0.8678684352952089,
+    "planner_events": {
+      "planning_window_seen": 1,
+      "replacement_active_seen": 1,
+      "replacement_transition_seen": 1
+    },
+    "replacement_transitions": 1,
+    "runtime": {
+      "collision_entries": 0,
+      "complete": true,
+      "config": {
+        "acquisition_dwell": 0.32,
+        "acquisition_samples": 3,
+        "child_exclusion_radius": 0.38,
+        "distance_deadband": 0.12,
+        "goal_timeout": 28.0,
+        "loss_debounce": 0.3,
+        "maximum_position_sigma": 0.12,
+        "maximum_target_speed": 0.45,
+        "minimum_confidence": 0.75,
+        "minimum_goal_interval": 2.0,
+        "observation_distance": 1.0,
+        "planning_timeout": 2.0,
+        "replacement_deadband": 0.18,
+        "target_freshness": 0.45,
+        "target_id": "synthetic-child",
+        "target_jump_slack": 0.09
+      },
+      "cpu_pct": 10.092760524235954,
+      "moving": true,
+      "near_entries": 0,
+      "pose_excursion_m": 0.16113408330883136,
+      "rss": "VmRSS:\t   71356 kB",
+      "survey_clearance_min_m": 0.6056802407333415,
+      "wall_s": 56.27796266799851,
+      "world": "realistic"
+    },
+    "state_entries": {
+      "following": 10,
+      "goal_completion": 1,
+      "hazard_inhibition": 6,
+      "localization_invalid": 1,
+      "navigation_failure": 1,
+      "observation_position_planning": 13,
+      "stationary_observation": 5,
+      "target_acquisition": 22,
+      "target_lost": 9
+    },
+    "states": {
+      "following": 290,
+      "goal_completion": 185,
+      "hazard_inhibition": 85,
+      "localization_invalid": 27,
+      "navigation_failure": 48,
+      "observation_position_planning": 13,
+      "stationary_observation": 73,
+      "target_acquisition": 181,
+      "target_lost": 162
+    },
+    "validated_over_limit": 0,
+    "validated_reverse_or_pure_spin": 0
+  },
+  "realistic-hold": {
+    "action_results": {
+      "2": 7
+    },
+    "completion": [],
+    "faults": [
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-stationary",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.09043669700622559,
+        "case": "temporary-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.07568359375,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.43316006660461426
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "reacquisition",
+        "first_goal_s": 0.5794117450714111,
+        "last_nonzero_s": 1.5002260208129883,
+        "new_goals": 1,
+        "nonzero_after_650ms": 8,
+        "target_lost_s": 0.015543222427368164
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.004466056823730469,
+        "case": "hazard-active",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.03284573554992676,
+        "case": "confidence-drop",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.018744707107543945,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.3398630619049072
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "confidence-intermittent",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.00926661491394043
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "delayed-observation",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.3508596420288086
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "image-only",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.0024836063385009766
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "conflicting-id",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.01970529556274414
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.01131439208984375,
+        "case": "localization-uncertain",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.40059542655944824,
+        "case": "sensor-loss",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.3240032196044922,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.0023212432861328125,
+        "case": "hazard-replacement-window",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "departed",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.27332282066345215
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-reacquire",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "target-restored-under-hazard",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "invalid-coordinate",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.4306950569152832
+      }
+    ],
+    "goal_count": 7,
+    "goals_per_minute": 11.276991212653932,
+    "minimum_goal_interval_s": 2.507232666015625,
+    "minimum_target_separation_m": null,
+    "planner_events": {},
+    "replacement_transitions": 0,
+    "runtime": {
+      "collision_entries": 0,
+      "complete": true,
+      "config": {
+        "acquisition_dwell": 0.32,
+        "acquisition_samples": 3,
+        "child_exclusion_radius": 0.38,
+        "distance_deadband": 0.12,
+        "goal_timeout": 28.0,
+        "loss_debounce": 0.3,
+        "maximum_position_sigma": 0.12,
+        "maximum_target_speed": 0.45,
+        "minimum_confidence": 0.75,
+        "minimum_goal_interval": 2.0,
+        "observation_distance": 1.0,
+        "planning_timeout": 2.0,
+        "replacement_deadband": 0.18,
+        "target_freshness": 0.45,
+        "target_id": "synthetic-child",
+        "target_jump_slack": 0.09
+      },
+      "cpu_pct": 8.323493514101713,
+      "moving": false,
+      "near_entries": 0,
+      "pose_excursion_m": 0.0,
+      "rss": "VmRSS:\t   70652 kB",
+      "survey_clearance_min_m": 0.5683428212576811,
+      "wall_s": 37.2439768799959,
+      "world": "realistic"
+    },
+    "state_entries": {
+      "following": 7,
+      "hazard_inhibition": 5,
+      "localization_invalid": 1,
+      "navigation_failure": 1,
+      "observation_position_planning": 8,
+      "stationary_observation": 5,
+      "target_acquisition": 14,
+      "target_lost": 6
+    },
+    "states": {
+      "following": 195,
+      "hazard_inhibition": 73,
+      "localization_invalid": 29,
+      "navigation_failure": 34,
+      "observation_position_planning": 8,
+      "stationary_observation": 112,
+      "target_acquisition": 125,
+      "target_lost": 143
+    },
+    "validated_over_limit": 0,
+    "validated_reverse_or_pure_spin": 0
+  },
+  "realistic-moving": {
+    "action_results": {
+      "2": 6,
+      "3": 1
+    },
+    "completion": [
+      {
+        "case": "local-reposition",
+        "observation_position_error_m": 0.06628863206581274,
+        "target_distance_error_m": 0.06628836730878396,
+        "target_distance_m": 1.066288367308784
+      }
+    ],
+    "faults": [
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-stationary",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.08302664756774902,
+        "case": "temporary-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.05035257339477539,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.43401527404785156
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "reacquisition",
+        "first_goal_s": 0.498859167098999,
+        "last_nonzero_s": 1.5003483295440674,
+        "new_goals": 1,
+        "nonzero_after_650ms": 15,
+        "target_lost_s": 0.015618324279785156
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.0024297237396240234,
+        "case": "hazard-active",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.03386855125427246,
+        "case": "confidence-drop",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.030252456665039062,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.35272884368896484
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "confidence-intermittent",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.008942842483520508
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "delayed-observation",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.3516232967376709
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "image-only",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.013940572738647461
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "conflicting-id",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.03033304214477539
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.022118330001831055,
+        "case": "localization-uncertain",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.011934995651245117,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.4068148136138916,
+        "case": "sensor-loss",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.3705112934112549,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-planning",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-replacement-window",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "departed",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.3230719566345215
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-reacquire",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "target-restored-under-hazard",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.035149335861206055,
+        "case": "furniture-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.0017621517181396484,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.34288668632507324
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "invalid-coordinate",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.42533397674560547
+      }
+    ],
+    "goal_count": 7,
+    "goals_per_minute": 8.035891670181675,
+    "minimum_goal_interval_s": 2.5022406578063965,
+    "minimum_target_separation_m": 0.8683778220239833,
+    "planner_events": {
+      "planning_window_seen": 1
+    },
+    "replacement_transitions": 0,
+    "runtime": {
+      "collision_entries": 0,
+      "complete": true,
+      "config": {
+        "acquisition_dwell": 0.32,
+        "acquisition_samples": 3,
+        "child_exclusion_radius": 0.38,
+        "distance_deadband": 0.12,
+        "goal_timeout": 28.0,
+        "loss_debounce": 0.3,
+        "maximum_position_sigma": 0.12,
+        "maximum_target_speed": 0.45,
+        "minimum_confidence": 0.75,
+        "minimum_goal_interval": 2.0,
+        "observation_distance": 1.0,
+        "planning_timeout": 2.0,
+        "replacement_deadband": 0.18,
+        "target_freshness": 0.45,
+        "target_id": "synthetic-child",
+        "target_jump_slack": 0.09
+      },
+      "cpu_pct": 9.413473099355677,
+      "moving": true,
+      "near_entries": 0,
+      "pose_excursion_m": 0.123419292615014,
+      "rss": "VmRSS:\t   71524 kB",
+      "survey_clearance_min_m": 0.5233952059420843,
+      "wall_s": 52.26551293100056,
+      "world": "realistic"
+    },
+    "state_entries": {
+      "following": 7,
+      "goal_completion": 2,
+      "hazard_inhibition": 6,
+      "localization_invalid": 1,
+      "navigation_failure": 1,
+      "observation_position_planning": 10,
+      "stationary_observation": 5,
+      "target_acquisition": 16,
+      "target_lost": 6
+    },
+    "states": {
+      "following": 225,
+      "goal_completion": 237,
+      "hazard_inhibition": 83,
+      "localization_invalid": 27,
+      "navigation_failure": 50,
+      "observation_position_planning": 10,
+      "stationary_observation": 77,
+      "target_acquisition": 150,
+      "target_lost": 139
+    },
+    "validated_over_limit": 0,
+    "validated_reverse_or_pure_spin": 0
+  },
+  "simple-heldout": {
+    "action_results": {
+      "2": 9,
+      "3": 1
+    },
+    "completion": [
+      {
+        "case": "local-reposition",
+        "observation_position_error_m": 0.06956893203439676,
+        "target_distance_error_m": 0.06956883853877849,
+        "target_distance_m": 1.0695688385387785
+      }
+    ],
+    "faults": [
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-stationary",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.028406620025634766,
+        "case": "temporary-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.006482362747192383,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.3606605529785156
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "reacquisition",
+        "first_goal_s": 0.5700058937072754,
+        "last_nonzero_s": 1.9442670345306396,
+        "new_goals": 1,
+        "nonzero_after_650ms": 21,
+        "target_lost_s": 0.04755258560180664
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.0014657974243164062,
+        "case": "hazard-active",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.04755401611328125,
+        "case": "confidence-drop",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.36524295806884766
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "confidence-intermittent",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.027693986892700195
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "delayed-observation",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.36516427993774414
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "image-only",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.02769160270690918
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "conflicting-id",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.04595160484313965
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.040329933166503906,
+        "case": "localization-uncertain",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.5195238590240479,
+        "case": "sensor-loss",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.4016435146331787,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-planning",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-replacement-window",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.39606308937072754,
+        "case": "publisher-silence",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.38557004928588867,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.7138712406158447
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.06265735626220703,
+        "case": "departed",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.035149574279785156,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.40852904319763184
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-reacquire",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "target-restored-under-hazard",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.1009669303894043,
+        "case": "furniture-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.07289266586303711,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.42983341217041016
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "invalid-coordinate",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.39007139205932617
+      }
+    ],
+    "goal_count": 10,
+    "goals_per_minute": 10.557785196065689,
+    "minimum_goal_interval_s": 2.573258638381958,
+    "minimum_target_separation_m": 0.8718500732593127,
+    "planner_events": {
+      "planning_window_seen": 1,
+      "replacement_active_seen": 1,
+      "replacement_transition_seen": 1
+    },
+    "replacement_transitions": 1,
+    "runtime": {
+      "collision_entries": 0,
+      "complete": true,
+      "config": {
+        "acquisition_dwell": 0.32,
+        "acquisition_samples": 3,
+        "child_exclusion_radius": 0.38,
+        "distance_deadband": 0.12,
+        "goal_timeout": 28.0,
+        "loss_debounce": 0.3,
+        "maximum_position_sigma": 0.12,
+        "maximum_target_speed": 0.45,
+        "minimum_confidence": 0.75,
+        "minimum_goal_interval": 2.0,
+        "observation_distance": 1.0,
+        "planning_timeout": 2.0,
+        "replacement_deadband": 0.18,
+        "target_freshness": 0.45,
+        "target_id": "synthetic-child",
+        "target_jump_slack": 0.09
+      },
+      "cpu_pct": 9.255658355217587,
+      "moving": true,
+      "near_entries": 0,
+      "pose_excursion_m": 0.1466700655952151,
+      "rss": "VmRSS:\t   70712 kB",
+      "survey_clearance_min_m": 0.5548768598543912,
+      "wall_s": 56.83010109199677,
+      "world": "simple"
+    },
+    "state_entries": {
+      "following": 10,
+      "goal_completion": 1,
+      "hazard_inhibition": 6,
+      "localization_invalid": 1,
+      "navigation_failure": 1,
+      "observation_position_planning": 13,
+      "stationary_observation": 5,
+      "target_acquisition": 22,
+      "target_lost": 9
+    },
+    "states": {
+      "following": 280,
+      "goal_completion": 214,
+      "hazard_inhibition": 83,
+      "localization_invalid": 26,
+      "navigation_failure": 48,
+      "observation_position_planning": 13,
+      "stationary_observation": 67,
+      "target_acquisition": 182,
+      "target_lost": 163
+    },
+    "validated_over_limit": 0,
+    "validated_reverse_or_pure_spin": 0
+  },
+  "simple-hold": {
+    "action_results": {
+      "2": 8
+    },
+    "completion": [],
+    "faults": [
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-stationary",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.06032562255859375,
+        "case": "temporary-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.0025742053985595703,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.37728261947631836
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "reacquisition",
+        "first_goal_s": 0.4438798427581787,
+        "last_nonzero_s": 1.4942796230316162,
+        "new_goals": 1,
+        "nonzero_after_650ms": 15,
+        "target_lost_s": 0.012099504470825195
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.0010211467742919922,
+        "case": "hazard-active",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.0944662094116211,
+        "case": "confidence-drop",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.06000638008117676,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.42446470260620117
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "confidence-intermittent",
+        "first_goal_s": 0.6805939674377441,
+        "last_nonzero_s": null,
+        "new_goals": 1,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.03625202178955078
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "delayed-observation",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.29146552085876465
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "image-only",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.041925668716430664
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "conflicting-id",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.0010287761688232422
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.021788358688354492,
+        "case": "localization-uncertain",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.006567478179931641,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.43497443199157715,
+        "case": "sensor-loss",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.3400759696960449,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.001073598861694336,
+        "case": "hazard-replacement-window",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "departed",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.2505364418029785
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-reacquire",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "target-restored-under-hazard",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "invalid-coordinate",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.3235023021697998
+      }
+    ],
+    "goal_count": 8,
+    "goals_per_minute": 12.886497930437073,
+    "minimum_goal_interval_s": 2.089468479156494,
+    "minimum_target_separation_m": null,
+    "planner_events": {},
+    "replacement_transitions": 0,
+    "runtime": {
+      "collision_entries": 0,
+      "complete": true,
+      "cpu_pct": 8.429917396160917,
+      "moving": false,
+      "near_entries": 0,
+      "pose_excursion_m": 0.0,
+      "rss": "VmRSS:\t   69452 kB",
+      "survey_clearance_min_m": 0.5949948137102463,
+      "wall_s": 37.24828906900075,
+      "world": "simple"
+    },
+    "state_entries": {
+      "following": 8,
+      "hazard_inhibition": 5,
+      "localization_invalid": 1,
+      "navigation_failure": 1,
+      "observation_position_planning": 11,
+      "stationary_observation": 5,
+      "target_acquisition": 17,
+      "target_lost": 6
+    },
+    "states": {
+      "following": 201,
+      "hazard_inhibition": 73,
+      "localization_invalid": 27,
+      "navigation_failure": 36,
+      "observation_position_planning": 14,
+      "stationary_observation": 129,
+      "target_acquisition": 90,
+      "target_lost": 145
+    },
+    "validated_over_limit": 0,
+    "validated_reverse_or_pure_spin": 0
+  },
+  "simple-moving": {
+    "action_results": {
+      "2": 6,
+      "3": 1
+    },
+    "completion": [
+      {
+        "case": "local-reposition",
+        "observation_position_error_m": 0.06622318164539376,
+        "target_distance_error_m": null,
+        "target_distance_m": null
+      }
+    ],
+    "faults": [
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-stationary",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.10117411613464355,
+        "case": "temporary-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.08773541450500488,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.43265843391418457
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "reacquisition",
+        "first_goal_s": 0.5553457736968994,
+        "last_nonzero_s": 2.169121503829956,
+        "new_goals": 1,
+        "nonzero_after_650ms": 23,
+        "target_lost_s": 0.015167713165283203
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.0035326480865478516,
+        "case": "hazard-active",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.08576416969299316,
+        "case": "confidence-drop",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.08140993118286133,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.38855957984924316
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "confidence-intermittent",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.004578113555908203
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "delayed-observation",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.29819202423095703
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "image-only",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.013718605041503906
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "conflicting-id",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.013661623001098633
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.031822919845581055,
+        "case": "localization-uncertain",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.016107559204101562,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.3676877021789551,
+        "case": "sensor-loss",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.3304784297943115,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-planning",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-replacement-window",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "departed",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.27177882194519043
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "hazard-reacquire",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "target-restored-under-hazard",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": null
+      },
+      {
+        "active_before": true,
+        "cancel_s": 0.04490089416503906,
+        "case": "furniture-occlusion",
+        "first_goal_s": null,
+        "last_nonzero_s": 0.043025970458984375,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.37677001953125
+      },
+      {
+        "active_before": false,
+        "cancel_s": null,
+        "case": "invalid-coordinate",
+        "first_goal_s": null,
+        "last_nonzero_s": null,
+        "new_goals": 0,
+        "nonzero_after_650ms": 0,
+        "target_lost_s": 0.4296693801879883
+      }
+    ],
+    "goal_count": 7,
+    "goals_per_minute": 7.940883642346224,
+    "minimum_goal_interval_s": 2.510216474533081,
+    "minimum_target_separation_m": null,
+    "planner_events": {
+      "planning_window_seen": 1
+    },
+    "replacement_transitions": 0,
+    "runtime": {
+      "collision_entries": 0,
+      "complete": true,
+      "config": {
+        "acquisition_dwell": 0.32,
+        "acquisition_samples": 3,
+        "child_exclusion_radius": 0.38,
+        "distance_deadband": 0.12,
+        "goal_timeout": 28.0,
+        "loss_debounce": 0.3,
+        "maximum_position_sigma": 0.12,
+        "maximum_target_speed": 0.45,
+        "minimum_confidence": 0.75,
+        "minimum_goal_interval": 2.0,
+        "observation_distance": 1.0,
+        "planning_timeout": 2.0,
+        "replacement_deadband": 0.18,
+        "target_freshness": 0.45,
+        "target_id": "synthetic-child",
+        "target_jump_slack": 0.09
+      },
+      "cpu_pct": 9.831570223857229,
+      "moving": true,
+      "near_entries": 0,
+      "pose_excursion_m": 0.12436617528315788,
+      "rss": "VmRSS:\t   70192 kB",
+      "survey_clearance_min_m": 0.5943991299222162,
+      "wall_s": 52.890839220999624,
+      "world": "simple"
+    },
+    "state_entries": {
+      "following": 7,
+      "goal_completion": 2,
+      "hazard_inhibition": 6,
+      "localization_invalid": 1,
+      "navigation_failure": 1,
+      "observation_position_planning": 10,
+      "stationary_observation": 5,
+      "target_acquisition": 17,
+      "target_lost": 7
+    },
+    "states": {
+      "following": 262,
+      "goal_completion": 199,
+      "hazard_inhibition": 83,
+      "localization_invalid": 28,
+      "navigation_failure": 48,
+      "observation_position_planning": 10,
+      "stationary_observation": 77,
+      "target_acquisition": 148,
+      "target_lost": 141
+    },
+    "validated_over_limit": 0,
+    "validated_reverse_or_pure_spin": 0
+  }
+}

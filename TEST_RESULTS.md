@@ -579,3 +579,11 @@ qualification remains open.
 The [refinement report](evidence/phase-6-refinement/RESULTS.md) records
 replayed paths, matched directional probes, synthetic diagnostics,
 the isolated closed loop and the standing Gazebo isolation check.
+
+## Phase 7 following
+
+See the [Phase 7 evidence](evidence/phase-7/RESULTS.md) for commissioning
+and held-out runs, cancellation and acquisition timing, reference
+clearance and the standing JetHexa graph. The short nominal virtual
+reposition succeeded in each room. Longer routes, unrepresented
+obstacles and physical motion remain unqualified.

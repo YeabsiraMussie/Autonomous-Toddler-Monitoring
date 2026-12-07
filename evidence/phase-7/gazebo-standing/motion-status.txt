@@ -1,0 +1,3 @@
+data: "{\"phase\": \"idle\", \"source\": null, \"latch\": null, \"reason\": \"startup\"\
+  , \"sim\": 4.37, \"wall\": 104575.369792268}"
+---

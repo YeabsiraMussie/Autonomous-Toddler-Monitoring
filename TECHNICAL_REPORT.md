@@ -408,3 +408,15 @@ holonomic sampler adds lateral motion and the diagnostic directional
 policy can reject lateral-dominant samples. The
 [refinement report](evidence/phase-6-refinement/RESULTS.md) describes
 the observed path availability and blind-zone trade-offs.
+
+## Phase 7 following
+
+The [Phase 7 architecture](PHASE7_FOLLOWING.md) defines the target
+schema, acquisition gates, observation pose scoring and action lifecycle.
+Following leases are bound to the exact action ID and carry a dynamic
+target keep-out for independent checking by the existing navigation
+guard. The launch runs on the isolated reference master. The
+follower has no Twist publisher and the reference consumes only
+validated diagnostic commands. The
+[Phase 7 evidence](evidence/phase-7/RESULTS.md) distinguishes synthetic
+observations from metric reference evaluation and from real perception.

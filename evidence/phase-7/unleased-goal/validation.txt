@@ -1,0 +1,16 @@
+data: "{\"reason\": \"no_active_goal\", \"clearance_m\": null, \"stamp\": 1796616290.9700391}"
+---
+data: "{\"reason\": \"following_inhibited\", \"clearance_m\": null, \"stamp\": 1796616290.9990604}"
+---
+data: "{\"reason\": \"no_active_goal\", \"clearance_m\": null, \"stamp\": 1796616291.0206628}"
+---
+data: "{\"reason\": \"no_active_goal\", \"clearance_m\": null, \"stamp\": 1796616291.0714583}"
+---
+data: "{\"reason\": \"following_inhibited\", \"clearance_m\": null, \"stamp\": 1796616291.100697}"
+---
+data: "{\"reason\": \"no_active_goal\", \"clearance_m\": null, \"stamp\": 1796616291.1217973}"
+---
+data: "{\"reason\": \"no_active_goal\", \"clearance_m\": null, \"stamp\": 1796616291.17348}"
+---
+data: "{\"reason\": \"following_inhibited\", \"clearance_m\": null, \"stamp\": 1796616291.201055}"
+---

@@ -99,3 +99,12 @@
   localization and goal state while retaining raw DWA output for audit.
 - Add isolated reference tests for command rejection and synthetic hazard
   inhibition and document the proposed Phase 7 interfaces.
+
+## Phase 7
+
+- Add labelled target messages, the isolated following state machine,
+  observation pose planning and goal-specific short leases.
+- Retain the Phase 6 command guard and add a live target keep-out check
+  for following paths and output.
+- Record held and moving reference evidence and document the synthetic
+  demonstration and perception-adapter contracts.

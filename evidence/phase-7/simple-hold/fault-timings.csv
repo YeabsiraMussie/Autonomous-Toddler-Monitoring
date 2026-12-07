@@ -1,0 +1,17 @@
+case,active_before,cancel_s,target_lost_s,new_goals,first_goal_s,last_nonzero_s,nonzero_after_650ms
+hazard-stationary,False,,,0,,,0
+temporary-occlusion,True,0.06032562255859375,0.37728261947631836,0,,0.0025742053985595703,0
+reacquisition,False,,0.012099504470825195,1,0.4438798427581787,1.4942796230316162,15
+hazard-active,True,0.0010211467742919922,,0,,,0
+confidence-drop,True,0.0944662094116211,0.42446470260620117,0,,0.06000638008117676,0
+confidence-intermittent,False,,0.03625202178955078,1,0.6805939674377441,,0
+delayed-observation,False,,0.29146552085876465,0,,,0
+image-only,False,,0.041925668716430664,0,,,0
+conflicting-id,False,,0.0010287761688232422,0,,,0
+localization-uncertain,True,0.021788358688354492,,0,,0.006567478179931641,0
+sensor-loss,True,0.43497443199157715,,0,,0.3400759696960449,0
+hazard-replacement-window,True,0.001073598861694336,,0,,,0
+departed,False,,0.2505364418029785,0,,,0
+hazard-reacquire,False,,,0,,,0
+target-restored-under-hazard,False,,,0,,,0
+invalid-coordinate,False,,0.3235023021697998,0,,,0
