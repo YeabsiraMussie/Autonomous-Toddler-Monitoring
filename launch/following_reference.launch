@@ -1,0 +1,21 @@
+<launch>
+  <arg name="world" default="simple"/>
+  <arg name="hold" default="true" doc="false enables only the idealized reference integration"/>
+  <arg name="rviz" default="false"/>
+  <arg name="synthetic" default="true"/>
+  <arg name="start" default="$(eval '[-0.75, 0.30, 0.0]' if arg('world') == 'simple' else '[0.0, 0.0, 0.0]')"/>
+  <param name="/phase7/enabled" value="true"/>
+  <include file="$(find toddler_sim)/launch/navigation_reference.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="start" value="$(arg start)"/>
+    <arg name="hold" value="$(arg hold)"/>
+    <arg name="holonomic" value="false"/>
+  </include>
+  <node pkg="toddler_sim" type="following.py" name="following" required="true">
+    <rosparam command="load" file="$(find toddler_sim)/config/following.yaml"/>
+    <param name="target_id" value="synthetic-child"/>
+  </node>
+  <node if="$(arg synthetic)" pkg="toddler_sim" type="synthetic_target.py" name="synthetic_target" required="true"/>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="following_rviz"
+        args="-d $(find toddler_sim)/rviz/following.rviz"/>
+</launch>

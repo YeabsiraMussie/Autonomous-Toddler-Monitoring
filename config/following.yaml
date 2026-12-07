@@ -1,0 +1,15 @@
+observation_distance: 1.00
+distance_deadband: 0.12
+child_exclusion_radius: 0.38
+target_freshness: 0.45
+acquisition_samples: 3
+acquisition_dwell: 0.32
+loss_debounce: 0.30
+minimum_confidence: 0.75
+maximum_position_sigma: 0.12
+maximum_target_speed: 0.45
+target_jump_slack: 0.09
+replacement_deadband: 0.18
+minimum_goal_interval: 2.0
+goal_timeout: 28.0
+planning_timeout: 2.0

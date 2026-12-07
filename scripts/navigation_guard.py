@@ -39,6 +39,8 @@ class Guard:
             raise ValueError('Unknown diagnostic launch')
         self.forward_cone=rospy.get_param('~forward_cone',False)
         self.cached=None
+        self.following_enabled=rospy.get_param('/phase7/enabled',False)
+        self.following_permit=None
         self.vel=rospy.Publisher(VALIDATED,Twist,queue_size=1)
         self.status=rospy.Publisher('/phase6/validation/status',String,queue_size=5,latch=True)
         inputs=[
@@ -55,6 +57,9 @@ class Guard:
             ('/phase6/reference/pose' if self.mode=='virtual' else '/amcl_pose',
                 PoseWithCovarianceStamped,self.localization),
         ]
+        if self.following_enabled:
+            from toddler_sim.msg import FollowingPermit
+            inputs.append(('/phase7/permit',FollowingPermit,self.permit))
         self.subs=[rospy.Subscriber(topic,msg,callback,queue_size=1 if topic==RAW else 10)
                    for topic,msg,callback in inputs]
 
@@ -160,6 +165,21 @@ class Guard:
             if self.hazard:
                 self.publish(Twist(),'synthetic_hazard',None)
 
+    def permit(self,msg):
+        if msg._connection_header.get('callerid')!='/following':
+            return
+        with self.lock:
+            pt=(msg.target.x,msg.target.y)
+            if (msg.permitted and msg.header.frame_id=='map'
+                    and all(math.isfinite(v) for v in pt+(msg.exclusion_radius_m,))
+                    and .30<=msg.exclusion_radius_m<=1.5):
+                self.following_permit=(msg.goal_id,pt,msg.exclusion_radius_m,
+                                       time.monotonic(),msg.header.stamp.to_sec())
+            else:
+                self.following_permit=None
+                self.command=None
+                self.publish(Twist(),'following_inhibited',None)
+
     @staticmethod
     def fresh(stamp,now,sim,limit):
         return stamp is not None and now-stamp[0]<=limit and -.05<=sim-stamp[1]<=limit
@@ -169,6 +189,10 @@ class Guard:
             return 'synthetic_hazard',None
         if not self.goal or not self.active:
             return 'no_active_goal',None
+        following=getattr(self,'following_enabled',False)
+        lease=self.following_permit if following else None
+        if following and (not lease or lease[0]!=self.goal[0] or not self.fresh(lease[3:],now,sim,.25)):
+            return 'following_lease_missing',None
         if not self.fresh(self.scan,now,sim,.45):
             return 'scan_stale',None
         if not self.scan_forward_ok:
@@ -187,6 +211,11 @@ class Guard:
         clear=self.cached[1]
         if clear is None or clear<=0:
             return 'swept_path_blocked',clear
+        if lease:
+            from following_geometry import separation
+            from swept_path import RADIUS
+            if separation(path,lease[1])<=RADIUS+lease[2]:
+                return 'target_exclusion',clear
         if not self.command or now-self.command[1]>.35:
             return 'command_stale',clear
         twist=self.command[0]
@@ -205,6 +234,10 @@ class Guard:
         arc=[p]
         for _ in range(6):
             arc.append(compose_pose(arc[-1],[x*.10,y*.10,w*.10]))
+        if lease and (y!=0 or (x==0 and w!=0)):
+            return 'following_direction',clear
+        if lease and separation([nearest]+arc,lease[1])<=RADIUS+lease[2]:
+            return 'target_exclusion',clear
         local=validate([nearest]+arc,grids)
         if local is None or local<=0:
             return 'local_sweep_blocked',local
@@ -222,6 +255,7 @@ class Guard:
                 if self.last_sim is not None and sim<self.last_sim:
                     self.reset()
                     self.scan=self.pose=self.dynamic=None
+                    self.following_permit=None
                 self.last_sim=sim
                 reason,clear=self.decision(time.monotonic(),sim)
                 self.publish(self.command[0] if reason=='accepted' else Twist(),reason,clear)
