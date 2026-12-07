@@ -1,0 +1,19 @@
+speech_freshness: 6.0
+event_freshness: 2.0
+speech_confidence: 0.02
+vosk_confidence: 0.65
+event_confidence: 0.75
+warning_cooldown: 4.0
+repeat_cooldown: 3.0
+responses:
+  initial: "Hello. I am here with you."
+  hello: "Hello! It is nice to see you."
+  thanks: "You are welcome."
+  song: "Here is a little rhyme. Twinkle, twinkle, little star. How I wonder what you are. Up above the world so high, like a diamond in the sky."
+  stop: "Okay. I will be quiet."
+  quiet: "Okay. I will be quiet."
+  hazard: "Let's pause here. A grown-up can help."
+  risky_action: "Let's take a little pause."
+  acquired: "Hello, I can see you."
+  reacquired: "Hello again."
+  caregiver: "Let's ask a grown-up for help."

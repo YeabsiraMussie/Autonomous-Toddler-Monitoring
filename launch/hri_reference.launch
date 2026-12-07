@@ -1,0 +1,25 @@
+<launch>
+  <arg name="world" default="realistic"/>
+  <arg name="hold" default="false"/>
+  <arg name="rviz" default="false"/>
+  <arg name="hri" default="true"/>
+  <arg name="asr_backend" default="pocketsphinx"/>
+  <arg name="vosk_root" default="/tmp/jethexa-phase8-vosk"/>
+  <arg name="alsa_device" default="default"/>
+  <arg name="output" default="/tmp/phase8-output"/>
+  <arg name="audio_inbox" default="/tmp/phase8-inbox"/>
+  <arg name="playback_mode" default="clocked_file"/>
+  <include file="$(find toddler_sim)/launch/following_reference.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="hold" value="$(arg hold)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+  <include if="$(arg hri)" file="$(find toddler_sim)/launch/hri.launch">
+    <arg name="asr_backend" value="$(arg asr_backend)"/>
+    <arg name="vosk_root" value="$(arg vosk_root)"/>
+    <arg name="alsa_device" value="$(arg alsa_device)"/>
+    <arg name="output" value="$(arg output)"/>
+    <arg name="audio_inbox" value="$(arg audio_inbox)"/>
+    <arg name="playback_mode" value="$(arg playback_mode)"/>
+  </include>
+</launch>

@@ -1,0 +1,13 @@
+std_msgs/Header header
+string id
+time event_stamp
+string event_type
+string hazard_type
+uint8 severity
+float64 confidence
+string monitoring_state
+string response_key
+string playback_outcome
+string system_status
+bool synthetic
+bool acknowledged

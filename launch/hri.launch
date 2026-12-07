@@ -1,0 +1,28 @@
+<launch>
+  <arg name="asr_backend" default="pocketsphinx"/>
+  <arg name="vosk_root" default="/tmp/jethexa-phase8-vosk"/>
+  <arg name="alsa_device" default="default"/>
+  <arg name="output" default="/tmp/phase8-output"/>
+  <arg name="audio_inbox" default="/tmp/phase8-inbox"/>
+  <arg name="playback_mode" default="clocked_file"/>
+  <arg name="rate" default="155"/>
+  <arg name="volume" default="80"/>
+  <node pkg="toddler_sim" type="hri_manager.py" name="hri_manager" output="screen">
+    <rosparam command="load" file="$(find toddler_sim)/config/hri.yaml"/>
+  </node>
+  <node pkg="toddler_sim" type="hri_tts.py" name="hri_tts" output="screen">
+    <param name="output" value="$(arg output)"/>
+    <param name="alsa_device" value="$(arg alsa_device)"/>
+    <param name="playback_mode" value="$(arg playback_mode)"/>
+    <param name="rate" value="$(arg rate)"/>
+    <param name="volume" value="$(arg volume)"/>
+  </node>
+  <node pkg="toddler_sim" type="hri_asr.py" name="hri_asr" output="screen">
+    <param name="backend" value="$(arg asr_backend)"/>
+    <param name="vosk_root" value="$(arg vosk_root)"/>
+    <param name="audio_inbox" value="$(arg audio_inbox)"/>
+  </node>
+  <node pkg="toddler_sim" type="hri_recorder.py" name="hri_recorder" output="screen">
+    <param name="output" value="$(arg output)"/>
+  </node>
+</launch>
