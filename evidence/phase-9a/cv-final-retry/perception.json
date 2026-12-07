@@ -1,0 +1,698 @@
+[
+  {
+    "outcome": "started",
+    "stamp": 1796627901.02672,
+    "hazard": false
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627902.3045003,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.306067,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.383233,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "image_only",
+    "stamp": 1796627902.3839426,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "image_only",
+    "stamp": 1796627902.4649959,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.4713013,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "image_only",
+    "stamp": 1796627902.5458212,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.5465295,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.6276596,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "image_only",
+    "stamp": 1796627902.6285248,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "image_only",
+    "stamp": 1796627902.7106516,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.7112753,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.790929,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "image_only",
+    "stamp": 1796627902.7919326,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.8716373,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "image_only",
+    "stamp": 1796627902.8730412,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627902.952039,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627902.9530046,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.0328746,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.0342925,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.1138186,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.1152365,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.1947074,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.195998,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.2749217,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.2755814,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.3564253,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.3583803,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.4368145,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.4379454,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.517072,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.5187185,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.5978687,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.5986633,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.6790004,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.6799743,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.7600188,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.7611372,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.859189,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.8645883,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627903.9413376,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627903.9430196,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627904.0223403,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627904.023366,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "unhealthy",
+    "stamp": 1796627904.9535902,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627904.955112,
+    "hazard": false
+  },
+  {
+    "outcome": "unhealthy",
+    "stamp": 1796627905.0349457,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.0353572,
+    "hazard": false
+  },
+  {
+    "outcome": "unhealthy",
+    "stamp": 1796627905.1160192,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.1168957,
+    "hazard": false
+  },
+  {
+    "outcome": "unhealthy",
+    "stamp": 1796627905.1973124,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.1980054,
+    "hazard": false
+  },
+  {
+    "outcome": "unhealthy",
+    "stamp": 1796627905.2775807,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.2785964,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.35809,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.3584168,
+    "hazard": false
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.4390788,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.4401882,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.5216086,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.5219414,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.6010666,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.6013708,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.6829562,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.6836355,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.7643485,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.7653859,
+    "hazard": false
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.8439965,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.8442886,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627905.92496,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627905.925521,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.005056,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627906.0056314,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.086131,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "invalid_target",
+    "stamp": 1796627906.0866647,
+    "hazard": false
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.1664472,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.1667955,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.2476664,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.2483037,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.3291533,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.329715,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.4100578,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.4112186,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.4910636,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.492013,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.571432,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.5721562,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.6524332,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.653195,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.7337267,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.7345395,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.8158855,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.8166509,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.8977096,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.8983219,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627906.9765792,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627906.9773374,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627907.057334,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627907.0577815,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627907.1381173,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627907.1386538,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "healthy",
+    "stamp": 1796627907.2187448,
+    "hazard": false,
+    "source": "synthetic_fixture",
+    "synthetic": true
+  },
+  {
+    "outcome": "synthetic_metric_forwarded",
+    "stamp": 1796627907.2192552,
+    "hazard": false,
+    "target_id": "synthetic-child"
+  },
+  {
+    "outcome": "synthetic_event_forwarded",
+    "stamp": 1796627907.302339,
+    "hazard": false,
+    "id": "pose_estimate",
+    "event_type": "pose_estimate"
+  },
+  {
+    "outcome": "synthetic_event_forwarded",
+    "stamp": 1796627907.3239987,
+    "hazard": false,
+    "id": "risky_action",
+    "event_type": "risky_action"
+  },
+  {
+    "outcome": "synthetic_event_forwarded",
+    "stamp": 1796627907.42683,
+    "hazard": true,
+    "id": "hazard",
+    "event_type": "hazard"
+  },
+  {
+    "outcome": "duplicate_event",
+    "stamp": 1796627907.44731,
+    "hazard": true,
+    "id": "hazard"
+  },
+  {
+    "outcome": "conflicting_event",
+    "stamp": 1796627907.4485638,
+    "hazard": true,
+    "id": "hazard"
+  },
+  {
+    "outcome": "invalid_event",
+    "stamp": 1796627907.448749,
+    "hazard": true,
+    "id": "stale-event"
+  },
+  {
+    "outcome": "synthetic_hazard_cleared",
+    "stamp": 1796627907.5883763,
+    "hazard": false
+  }
+]

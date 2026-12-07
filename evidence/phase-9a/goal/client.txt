@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "scripts/phase9a_trial.py", line 238, in <module>
+    main()
+  File "scripts/phase9a_trial.py", line 225, in main
+    values = trial.virtual_goal()
+  File "scripts/phase9a_trial.py", line 150, in virtual_goal
+    for e in cap.events), 27, 'successful isolated goal')
+  File "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for successful isolated goal

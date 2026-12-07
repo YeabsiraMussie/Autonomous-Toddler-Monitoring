@@ -384,3 +384,9 @@ labelled synthetic target and the guarded planar reference. See the
 Phase 8 adds offline speech commands and WAV synthesis, prioritized responses, and structured caregiver events. Tests used synthetic speech and isolated reference navigation, with a separate stationary Gazebo check. Phase 3 motion qualification remains incomplete.
 
 [HRI design](PHASE8_HRI.md) · [Personal demonstration](PHASE8_DEMO.md) · [Measured results and evidence](evidence/phase-8/RESULTS.md)
+
+## Phase 9A software integration
+
+The integrated reference, stationary, CV interface, offline HRI and disarmed Gazebo modes preserve the Phase 3 motion limitations. Use a separate loopback master for each mode.
+
+[Integrated architecture and results](PHASE9A_REPORT.md) · [Personal demonstration](PHASE9A_DEMO.md) · [Recorded attempts](evidence/phase-9a/attempts.csv)

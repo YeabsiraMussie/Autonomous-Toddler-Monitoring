@@ -1,0 +1,35 @@
+*** You are running in headless mode.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:32.945: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:32.945: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:32.945: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:32.945: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Unnamed thread 7ff3b1134dc0] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:32.947: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:32.949: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:32.949: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:34.474: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Parent 5, Main Thread] WARNING: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.: 'glib warning', file /build/firefox-DxjVTE/firefox-113.0.2+build1/toolkit/xre/nsSigHandlers.cpp:167
+
+(firefox:5): dconf-CRITICAL **: 23:04:34.475: unable to create file '/run/user/1000/dconf/user': Read-only file system.  dconf will not work properly.
+[Child 133, Main Thread] WARNING: JSWindowActorChild::SendRawMessage (Conduits, ConduitClosed) not sent: !CanSend() || !mManager || !mManager->CanSend(): file /build/firefox-DxjVTE/firefox-113.0.2+build1/dom/ipc/jsactor/JSWindowActorChild.cpp:57
+[Child 133, Main Thread] WARNING: JSWindowActorChild::SendRawMessage (Conduits, ConduitClosed) not sent: !CanSend() || !mManager || !mManager->CanSend(): file /build/firefox-DxjVTE/firefox-113.0.2+build1/dom/ipc/jsactor/JSWindowActorChild.cpp:57
+[Child 133, Main Thread] WARNING: JSWindowActorChild::SendRawMessage (Conduits, ConduitClosed) not sent: !CanSend() || !mManager || !mManager->CanSend(): file /build/firefox-DxjVTE/firefox-113.0.2+build1/dom/ipc/jsactor/JSWindowActorChild.cpp:57
+[Child 133, Main Thread] WARNING: JSWindowActorChild::SendRawMessage (Conduits, ConduitClosed) not sent: !CanSend() || !mManager || !mManager->CanSend(): file /build/firefox-DxjVTE/firefox-113.0.2+build1/dom/ipc/jsactor/JSWindowActorChild.cpp:57
+[Child 133, Main Thread] WARNING: JSWindowActorChild::SendRawMessage (Conduits, ConduitClosed) not sent: !CanSend() || !mManager || !mManager->CanSend(): file /build/firefox-DxjVTE/firefox-113.0.2+build1/dom/ipc/jsactor/JSWindowActorChild.cpp:57
+[Child 133, Main Thread] WARNING: JSWindowActorChild::SendRawMessage (Conduits, ConduitClosed) not sent: !CanSend() || !mManager || !mManager->CanSend(): file /build/firefox-DxjVTE/firefox-113.0.2+build1/dom/ipc/jsactor/JSWindowActorChild.cpp:57
+[Child 133, Main Thread] WARNING: JSWindowActorChild::SendRawMessage (Conduits, ConduitClosed) not sent: !CanSend() || !mManager || !mManager->CanSend(): file /build/firefox-DxjVTE/firefox-113.0.2+build1/dom/ipc/jsactor/JSWindowActorChild.cpp:57

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "scripts/phase9a_trial.py", line 196, in <module>
+    finally:
+  File "scripts/phase9a_trial.py", line 185, in main
+    if not rospy.get_param('/phase9a/jethexa_disarmed', False):
+  File "scripts/phase9a_trial.py", line 125, in sustained
+    self.publish('sustain-{}'.format(len(self.milestones)), 'pose_estimate')
+AssertionError

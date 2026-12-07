@@ -1,0 +1,9 @@
+{
+  "case": "navigation",
+  "complete": true,
+  "pose_excursion_m": 0.014843786607115276,
+  "survey_clearance_min_m": 0.5620861552540402,
+  "collision_entries": 0,
+  "near_entries": 0,
+  "required_stack_shutdown": true
+}

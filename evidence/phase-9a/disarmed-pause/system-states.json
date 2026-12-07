@@ -1,0 +1,1407 @@
+[
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 0.01
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.029,
+        "adapter": 0.481,
+        "motion": 0.267,
+        "map": 0.065
+      },
+      "samples": {
+        "guard": 10,
+        "adapter": 1,
+        "motion": 1,
+        "map": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 15576
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 273320
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 45180
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 44532
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 45468
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 61584
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": null,
+          "rss_kib": 47116
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 0.35
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.009,
+        "adapter": 1.578,
+        "motion": 1.364,
+        "map": 1.162,
+        "scan": 0.042
+      },
+      "samples": {
+        "guard": 32,
+        "adapter": 1,
+        "motion": 1,
+        "map": 1,
+        "scan": 3
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 1.7182092529806057,
+          "rss_kib": 15576
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 46.39164983047629,
+          "rss_kib": 312212
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.8591046264903028,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.8591046264903028,
+          "rss_kib": 44536
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.7182092529806057,
+          "rss_kib": 45468
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 6.013732385432119,
+          "rss_kib": 61636
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.8591046264903028,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 3.4364185059612113,
+          "rss_kib": 47120
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 1.22
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.008,
+        "adapter": 2.702,
+        "motion": 2.489,
+        "map": 2.286,
+        "scan": 0.162,
+        "pose": 0.468
+      },
+      "samples": {
+        "guard": 54,
+        "adapter": 1,
+        "motion": 1,
+        "map": 1,
+        "scan": 11,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 9.999566909654806,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 34.54395841517119,
+          "rss_kib": 313480
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 2.7271546117240413,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 1.818103074482694,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 1.818103074482694,
+          "rss_kib": 44536
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.818103074482684,
+          "rss_kib": 45468
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 11.817669984137492,
+          "rss_kib": 61780
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 1.818103074482694,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 6.363360760689409,
+          "rss_kib": 47120
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 1.98
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.003,
+        "adapter": 3.82,
+        "motion": 3.606,
+        "map": 3.403,
+        "scan": 0.036,
+        "pose": 1.585
+      },
+      "samples": {
+        "guard": 74,
+        "adapter": 1,
+        "motion": 1,
+        "map": 1,
+        "scan": 19,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 3.461092475457129,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 34.6109247545713,
+          "rss_kib": 313744
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 1.7305462377285572,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 2.5958193565928505,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.8652731188642738,
+          "rss_kib": 44540
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.7305462377285667,
+          "rss_kib": 45472
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 12.113823664099948,
+          "rss_kib": 62140
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.8652731188642834,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 4.326365594321417,
+          "rss_kib": 47292
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 2.58
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.023,
+        "adapter": 4.934,
+        "motion": 4.721,
+        "map": 4.518,
+        "scan": 0.125,
+        "pose": 2.7
+      },
+      "samples": {
+        "guard": 91,
+        "adapter": 1,
+        "motion": 1,
+        "map": 1,
+        "scan": 25,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 2.7066234418487776,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 36.08831255798366,
+          "rss_kib": 314008
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.9022078139495925,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 1.804415627899185,
+          "rss_kib": 44540
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.804415627899185,
+          "rss_kib": 45472
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 11.728701581344701,
+          "rss_kib": 62228
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 1.804415627899185,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 5.413246883697555,
+          "rss_kib": 47312
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 3.35
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.094,
+        "adapter": 6.026,
+        "motion": 5.812,
+        "map": 5.609,
+        "scan": 0.058,
+        "pose": 3.791
+      },
+      "samples": {
+        "guard": 110,
+        "adapter": 1,
+        "motion": 1,
+        "map": 1,
+        "scan": 33,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 3.6384159708887895,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 38.2033676943323,
+          "rss_kib": 314368
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 1.8192079854443972,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 2.7288119781665956,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 1.8192079854443972,
+          "rss_kib": 44540
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.8192079854443972,
+          "rss_kib": 45472
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 11.824851905388561,
+          "rss_kib": 62392
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 1.8192079854443972,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 3.6384159708887944,
+          "rss_kib": 47312
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "startup",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 0.01,
+        "wall": 115570.651002183
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 4.25
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "standing",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 3.57,
+        "wall": 115577.164087497
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.016,
+        "adapter": 7.139,
+        "motion": 0.947,
+        "map": 6.723,
+        "scan": 0.064,
+        "pose": 4.905
+      },
+      "samples": {
+        "guard": 132,
+        "adapter": 1,
+        "motion": 3,
+        "map": 1,
+        "scan": 42,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 3.6156956233400703,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 35.25303232756567,
+          "rss_kib": 314368
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 1.8078478116700352,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.9039239058350176,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.9039239058350176,
+          "rss_kib": 44540
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 2.711771717505053,
+          "rss_kib": 45472
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 13.558858587525245,
+          "rss_kib": 62416
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 1.8078478116700252,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 5.423543435010085,
+          "rss_kib": 47316
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "standing",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 3.57,
+        "wall": 115577.164087497
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 5.03
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "standing",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 3.57,
+        "wall": 115577.164087497
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.01,
+        "adapter": 8.214,
+        "motion": 2.022,
+        "map": 7.798,
+        "scan": 0.131,
+        "pose": 5.979
+      },
+      "samples": {
+        "guard": 150,
+        "adapter": 1,
+        "motion": 3,
+        "map": 1,
+        "scan": 49,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 3.6737165501357176,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 36.737165501357225,
+          "rss_kib": 314368
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 1.8368582750678613,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 2.755287412601792,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 1.8368582750678613,
+          "rss_kib": 44540
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.8368582750678613,
+          "rss_kib": 45472
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 11.93957878794112,
+          "rss_kib": 62432
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 1.8368582750678613,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 5.510574825203584,
+          "rss_kib": 47324
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "standing",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 3.57,
+        "wall": 115577.164087497
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 5.82
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "idle",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 5.07,
+        "wall": 115579.24480136
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.087,
+        "adapter": 9.342,
+        "motion": 1.067,
+        "map": 8.926,
+        "scan": 0.102,
+        "pose": 7.108
+      },
+      "samples": {
+        "guard": 170,
+        "adapter": 1,
+        "motion": 4,
+        "map": 1,
+        "scan": 58,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 3.6625261964016005,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 41.20341970951796,
+          "rss_kib": 314368
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 1.8312630982008027,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.9156315491004013,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 1.8312630982008027,
+          "rss_kib": 44540
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.8312630982008027,
+          "rss_kib": 45472
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 13.734473236506,
+          "rss_kib": 62432
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.9156315491004013,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 6.409420843702809,
+          "rss_kib": 47324
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "idle",
+        "source": null,
+        "latch": null,
+        "reason": "startup",
+        "sim": 5.07,
+        "wall": 115579.24480136
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  },
+  {
+    "mode": "visualization",
+    "ready": false,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "hello",
+      "risk",
+      "song"
+    ],
+    "data": {
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 5.91
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 0.01,
+        "hazard": false
+      },
+      "motion": {
+        "phase": "idle",
+        "source": null,
+        "latch": "feedback_fault",
+        "reason": "feedback_fault",
+        "sim": 5.91,
+        "wall": 115581.135036082,
+        "fault_detail": {
+          "failed_checks": [
+            "body_feedback",
+            "clock"
+          ],
+          "freshness": {
+            "controllers": {
+              "age_wall_s": 0.24770917800196912,
+              "limit_wall_s": 1.5
+            },
+            "joint_feedback": {
+              "age_wall_s": 0.7389974519901443,
+              "limit_wall_s": 0.75
+            },
+            "body_feedback": {
+              "age_wall_s": 0.7599963410029886,
+              "limit_wall_s": 0.75
+            },
+            "clock": {
+              "age_wall_s": 0.7539491019997513,
+              "limit_wall_s": 0.75
+            }
+          },
+          "missing_connections": [],
+          "controller_issue": null,
+          "last_rejected_joint_sample": {
+            "reason": "future_stamp",
+            "stamp": 5.53,
+            "sim": 5.52,
+            "age_sim_s": -0.010000000000000675,
+            "max_age_sim_s": 0.75,
+            "wall": 115579.837997081
+          },
+          "last_rejected_body_sample": {
+            "publisher": "/gazebo",
+            "reason": "missing_jethexa",
+            "wall": 115570.639507523
+          },
+          "last_rejected_command_stamp": null,
+          "timestamp_rejection_counts": {
+            "joint_future_stamp": 7
+          },
+          "joint_stamp_age_sim_s": 0.0,
+          "standing": {
+            "ready": true,
+            "required_still_sim_s": 0.5,
+            "joint_still_sim_s": 1.3499999999999996,
+            "body_still_sim_s": 2.0,
+            "last_joint_violation": {
+              "sim": 4.5600000000000005,
+              "max_speed_rad_s": 0.1003634674719089,
+              "outside_target": []
+            },
+            "last_body_violation": {
+              "sim": 3.91,
+              "planar_speed_m_s": 0.020073504624670932,
+              "angular_speed_rad_s": 0.05934283634558711,
+              "tilt_rad": 0.021753478563720955
+            },
+            "joint_speed_limit_rad_s": 0.1,
+            "joint_target_limit_rad": 0.1,
+            "body_speed_limit_m_s": 0.02,
+            "body_angular_limit_rad_s": 0.1,
+            "body_tilt_limit_rad": 0.1
+          },
+          "first_failed_check": "body_feedback",
+          "observed_wall": 115581.13486912,
+          "observed_sim": 5.91
+        }
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "scan": {
+        "rays": 721
+      },
+      "pose": {
+        "xy": [
+          0.03351425445066741,
+          0.031225610753323554
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.15111976546800068,
+          0.18245982597708144,
+          0.05770525055110509
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "guard": 0.046,
+        "adapter": 10.452,
+        "motion": 0.287,
+        "map": 10.036,
+        "scan": 1.212,
+        "pose": 8.217
+      },
+      "samples": {
+        "guard": 191,
+        "adapter": 1,
+        "motion": 5,
+        "map": 1,
+        "scan": 58,
+        "pose": 1
+      },
+      "resources": {
+        "/amcl": {
+          "cpu_percent_one_core": 2.635915532462567,
+          "rss_kib": 19384
+        },
+        "/gazebo": {
+          "cpu_percent_one_core": 19.330047238058864,
+          "rss_kib": 314368
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 45212
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.8786385108208362,
+          "rss_kib": 45188
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44540
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 0.8786385108208558,
+          "rss_kib": 45472
+        },
+        "/jethexa_controller": {
+          "cpu_percent_one_core": 3.514554043283423,
+          "rss_kib": 62464
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44416
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 4.393192554104279,
+          "rss_kib": 47328
+        }
+      },
+      "validated_subscribers": [],
+      "actual_command_publishers": [],
+      "motion": {
+        "phase": "idle",
+        "source": null,
+        "latch": "feedback_fault",
+        "reason": "feedback_fault",
+        "sim": 5.91,
+        "wall": 115581.135036082,
+        "fault_detail": {
+          "failed_checks": [
+            "body_feedback",
+            "clock"
+          ],
+          "freshness": {
+            "controllers": {
+              "age_wall_s": 0.24770917800196912,
+              "limit_wall_s": 1.5
+            },
+            "joint_feedback": {
+              "age_wall_s": 0.7389974519901443,
+              "limit_wall_s": 0.75
+            },
+            "body_feedback": {
+              "age_wall_s": 0.7599963410029886,
+              "limit_wall_s": 0.75
+            },
+            "clock": {
+              "age_wall_s": 0.7539491019997513,
+              "limit_wall_s": 0.75
+            }
+          },
+          "missing_connections": [],
+          "controller_issue": null,
+          "last_rejected_joint_sample": {
+            "reason": "future_stamp",
+            "stamp": 5.53,
+            "sim": 5.52,
+            "age_sim_s": -0.010000000000000675,
+            "max_age_sim_s": 0.75,
+            "wall": 115579.837997081
+          },
+          "last_rejected_body_sample": {
+            "publisher": "/gazebo",
+            "reason": "missing_jethexa",
+            "wall": 115570.639507523
+          },
+          "last_rejected_command_stamp": null,
+          "timestamp_rejection_counts": {
+            "joint_future_stamp": 7
+          },
+          "joint_stamp_age_sim_s": 0.0,
+          "standing": {
+            "ready": true,
+            "required_still_sim_s": 0.5,
+            "joint_still_sim_s": 1.3499999999999996,
+            "body_still_sim_s": 2.0,
+            "last_joint_violation": {
+              "sim": 4.5600000000000005,
+              "max_speed_rad_s": 0.1003634674719089,
+              "outside_target": []
+            },
+            "last_body_violation": {
+              "sim": 3.91,
+              "planar_speed_m_s": 0.020073504624670932,
+              "angular_speed_rad_s": 0.05934283634558711,
+              "tilt_rad": 0.021753478563720955
+            },
+            "joint_speed_limit_rad_s": 0.1,
+            "joint_target_limit_rad": 0.1,
+            "body_speed_limit_m_s": 0.02,
+            "body_angular_limit_rad_s": 0.1,
+            "body_tilt_limit_rad": 0.1
+          },
+          "first_failed_check": "body_feedback",
+          "observed_wall": 115581.13486912,
+          "observed_sim": 5.91
+        }
+      },
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 0.01,
+          "hazard": false
+        }
+      }
+    ]
+  }
+]

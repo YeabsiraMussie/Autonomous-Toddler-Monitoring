@@ -1,0 +1,25 @@
+file,label,expected,engine,voice,synthetic,relative_pace,snr_db,decoded,confidence,decision,decode_s,vosk_text,vosk_score,vosk_decision,vosk_decode_s
+v0-00.wav,do not stop,unknown,flite,rms,True,1.0,,do not stop,0.15476982408547937,unknown,0.7182648320012959,[unk] stop,1.0,unknown,0.2297319570061518
+v0-01.wav,say hello to your friend,unknown,flite,rms,True,1.0,,say hello to your friend,0.08782738334236806,unknown,0.47849018800479826,sing hello [unk],1.0,unknown,0.1822649909881875
+v0-02.wav,the sign says be quiet,unknown,flite,rms,True,1.0,,the sign says be quiet,0.003965826480470325,unknown,0.9485861310095061,[unk] be quiet,1.0,unknown,0.16384618000301998
+v0-03.wav,we can sing a song tomorrow,unknown,flite,rms,True,1.0,,we can sing the song tomorrow,0.018428388701085943,unknown,1.0132007939973846,[unk] sing a song [unk],1.0,unknown,0.2324601709988201
+v0-04.wav,they will thank you later,unknown,flite,rms,True,1.0,,they will send you later,0.08318499977446638,unknown,1.1632957839901792,[unk],1.0,unknown,0.1686812900006771
+v0-05.wav,the words repeat in this story,unknown,flite,rms,True,1.0,,the words repeating this story,0.08139912510091675,unknown,2.0580722879967652,[unk] repeat [unk],1.0,unknown,0.23336385599395726
+v1-00.wav,do not stop,unknown,flite,slt,True,0.87,,do not stop,0.1804144634539865,unknown,3.494007771005272,[unk] stop,0.561054,unknown,0.1324733119981829
+v1-01.wav,say hello to your friend,unknown,flite,slt,True,0.87,,say hello to your friends,0.020182237330609726,unknown,3.0548806989972945,[unk],1.0,unknown,0.08294418500736356
+v1-02.wav,the sign says be quiet,unknown,flite,slt,True,0.87,,the sign says be quiet,0.049859433161943655,unknown,1.443113971996354,[unk] be quiet,1.0,unknown,0.13943145700613968
+v1-03.wav,we can sing a song tomorrow,unknown,flite,slt,True,0.87,,we can sing a song tomorrow,0.01586753181553754,unknown,1.2707317439926555,[unk] sing a song [unk],1.0,unknown,0.11030675198708195
+v1-04.wav,they will thank you later,unknown,flite,slt,True,0.87,,they will thank you all later,0.008602940289237365,unknown,0.8449587880022591,[unk],1.0,unknown,0.11347216300782748
+v1-05.wav,the words repeat in this story,unknown,flite,slt,True,0.87,,the words repeat in this story,0.029534143786496447,unknown,1.190452335998998,[unk] repeat [unk],0.928125,unknown,0.14503132199752145
+v2-00.wav,do not stop,unknown,flite,awb,True,1.12,12,beautiful,0.006754277422495833,unknown,2.2449462229997152,stop stop,0.555233,unknown,0.08717828699445818
+v2-01.wav,say hello to your friend,unknown,flite,awb,True,1.12,12,they've moved more than,4.5748194085837255e-05,unknown,2.2911379810102517,[unk] thank,0.822366,unknown,0.141715359990485
+v2-02.wav,the sign says be quiet,unknown,flite,awb,True,1.12,12,if i didn't mind,3.0105377610121198e-05,unknown,2.8867006639920874,[unk] be quiet,0.784391,unknown,0.16709663800429553
+v2-03.wav,we can sing a song tomorrow,unknown,flite,awb,True,1.12,12,the front of the,0.0005267550077794506,unknown,3.8662687280011596,[unk] sing a song [unk],1.0,unknown,0.14189704701129813
+v2-04.wav,they will thank you later,unknown,flite,awb,True,1.12,12,they will find me for,5.152166929739312e-07,unknown,2.708842306994484,thank you a,0.681876,unknown,0.10778610801207833
+v2-05.wav,the words repeat in this story,unknown,flite,awb,True,1.12,12,one third of thorne,1.8538462223510265e-05,unknown,3.236818448000122,hello repeat [unk],1.0,unknown,0.09945948100357782
+v3-00.wav,do not stop,unknown,espeak,en-us+m2,True,1.0,,so,0.4449052784309141,unknown,1.5616411980008706,hello,0.830046,hello,0.1175860810035374
+v3-01.wav,say hello to your friend,unknown,espeak,en-us+m2,True,1.0,,the good ole opry,5.889756783824923e-06,unknown,3.5499780750105856,[unk],1.0,unknown,0.11982450899085961
+v3-02.wav,the sign says be quiet,unknown,espeak,en-us+m2,True,1.0,,that so you can see why,1.834113538650055e-05,unknown,1.5886809249932412,[unk] be quiet,0.890092,unknown,0.1482124530011788
+v3-03.wav,we can sing a song tomorrow,unknown,espeak,en-us+m2,True,1.0,,we can see us on larue,0.0002768735787271659,unknown,1.762581973001943,[unk] sing a song [unk],0.704082,unknown,0.15013049000117462
+v3-04.wav,they will thank you later,unknown,espeak,en-us+m2,True,1.0,,we'll send you lady,0.002330196594817382,unknown,0.923221126999124,[unk],1.0,unknown,0.12621917700744234
+v3-05.wav,the words repeat in this story,unknown,espeak,en-us+m2,True,1.0,,the weird repeat the floor,3.506212475581028e-05,unknown,1.3617150990030495,[unk] repeat [unk],0.74232,unknown,0.15079425698786508

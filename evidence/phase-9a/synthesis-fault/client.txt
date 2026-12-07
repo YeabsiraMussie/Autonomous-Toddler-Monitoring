@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "scripts/phase9a_trial.py", line 196, in <module>
+    main()
+  File "scripts/phase9a_trial.py", line 185, in main
+    if args.case=='sustained' else trial.failure(args.case))
+  File "scripts/phase9a_trial.py", line 135, in failure
+    cap.set('anchor',.8,x=1.,y=0.,visible=True)
+  File "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/scripts/following_trial.py", line 101, in set
+    wait_for(lambda:self.ack==serialized,3,'synthetic command acknowledgment')
+  File "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for synthetic command acknowledgment

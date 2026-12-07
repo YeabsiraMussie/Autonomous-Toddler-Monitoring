@@ -1,0 +1,6 @@
+stamp,case,event,x,y,visible,vx,id,code
+1796627341.5327303,anchor,control,1.0,0.0,True,,,
+1796627342.7101774,approach,control,,,,0.14,,
+1796627343.8082922,approach,goal,0.12331531729985734,1.2246467991473532e-16,,,phase7-d94b7b93719c43eab4381f500be7d03e,
+1796627344.4828217,settle,control,,,,0.0,,
+1796627348.058737,settle,result,,,,,phase7-d94b7b93719c43eab4381f500be7d03e,3

@@ -1,0 +1,1612 @@
+[
+  {
+    "mode": "virtual",
+    "ready": true,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "clear",
+      "hazard",
+      "hello",
+      "hide",
+      "move",
+      "risk",
+      "song",
+      "target"
+    ],
+    "data": {
+      "target": {
+        "id": "synthetic-child",
+        "visible": false,
+        "synthetic": true,
+        "confidence": 0.949999988079071,
+        "has_metric_position": true,
+        "xy": [
+          0.0,
+          0.3
+        ]
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 1796627342.9932702,
+        "hazard": false
+      },
+      "following": {
+        "stamp": 1796627346.689957,
+        "state": "target_lost",
+        "reason": "invalid_observation",
+        "goal": null,
+        "target": null,
+        "hazard": false,
+        "guard": "no_active_goal",
+        "localization": true
+      },
+      "caregiver": {
+        "id": "4efe61975a124811a8666bcc0b8ce6e2",
+        "event": "target_lost",
+        "severity": 2,
+        "confidence": 1.0,
+        "response": "",
+        "outcome": "caregiver_only",
+        "synthetic": true,
+        "acknowledged": false,
+        "lifecycle": "received_by_local_monitor",
+        "target_status": "target_lost",
+        "hazard_status": "clear_or_unobserved",
+        "navigation_status": "no_active_goal",
+        "integration_ready": false,
+        "stamp": 1796627343.5778718
+      },
+      "scan": {
+        "rays": 721
+      },
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 1796627346.687245
+      },
+      "pose": {
+        "xy": [
+          0.0,
+          0.0
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "target": 0.05,
+        "map": 3.783,
+        "adapter": 3.618,
+        "following": 0.012,
+        "scan": 0.107,
+        "guard": 0.013,
+        "pose": 0.021
+      },
+      "samples": {
+        "target": 39,
+        "map": 1,
+        "adapter": 1,
+        "following": 63,
+        "scan": 33,
+        "guard": 102,
+        "pose": 97
+      },
+      "resources": {
+        "/following": {
+          "cpu_percent_one_core": 6.2799299330245075,
+          "rss_kib": 70180
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.8971328475749297,
+          "rss_kib": 44908
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.8971328475749297,
+          "rss_kib": 45448
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44504
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 0.8971328475749297,
+          "rss_kib": 45276
+        },
+        "/map_server": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 14396
+        },
+        "/move_base": {
+          "cpu_percent_one_core": 3.588531390299719,
+          "rss_kib": 29660
+        },
+        "/navigation_guard": {
+          "cpu_percent_one_core": 7.177062780599438,
+          "rss_kib": 69148
+        },
+        "/navigation_reference": {
+          "cpu_percent_one_core": 13.456992713623926,
+          "rss_kib": 60836
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.8971328475749297,
+          "rss_kib": 44616
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 6.2799299330245075,
+          "rss_kib": 47172
+        }
+      },
+      "validated_subscribers": [
+        "/navigation_reference"
+      ],
+      "actual_command_publishers": [],
+      "motion": {},
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 1796627343.086,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 1796627342.9932702,
+          "hazard": false
+        }
+      },
+      {
+        "time": 1796627343.135,
+        "event": "caregiver",
+        "value": {
+          "id": "5fda7a2c446c4214b36c2d0a31a814ba",
+          "event": "localization_invalid",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "unobserved",
+          "integration_ready": false,
+          "stamp": 1796627343.134893
+        }
+      },
+      {
+        "time": 1796627343.369,
+        "event": "caregiver",
+        "value": {
+          "id": "9f71560d7d544c4e8e9133b3f3277b95",
+          "event": "sensor_loss",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "following_inhibited",
+          "integration_ready": false,
+          "stamp": 1796627343.368661
+        }
+      },
+      {
+        "time": 1796627343.578,
+        "event": "caregiver",
+        "value": {
+          "id": "4efe61975a124811a8666bcc0b8ce6e2",
+          "event": "target_lost",
+          "severity": 2,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "target_lost",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": false,
+          "stamp": 1796627343.5778718
+        }
+      }
+    ]
+  },
+  {
+    "mode": "virtual",
+    "ready": true,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "clear",
+      "hazard",
+      "hello",
+      "hide",
+      "move",
+      "risk",
+      "song",
+      "target"
+    ],
+    "data": {
+      "target": {
+        "id": "synthetic-child",
+        "visible": true,
+        "synthetic": true,
+        "confidence": 0.949999988079071,
+        "has_metric_position": true,
+        "xy": [
+          1.0,
+          0.0
+        ]
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 1796627342.9932702,
+        "hazard": false
+      },
+      "following": {
+        "stamp": 1796627347.8347507,
+        "state": "target_acquisition",
+        "reason": "collecting_fresh_observations",
+        "goal": null,
+        "target": [
+          1.0,
+          0.0
+        ],
+        "hazard": false,
+        "guard": "no_active_goal",
+        "localization": true
+      },
+      "caregiver": {
+        "id": "4efe61975a124811a8666bcc0b8ce6e2",
+        "event": "target_lost",
+        "severity": 2,
+        "confidence": 1.0,
+        "response": "",
+        "outcome": "caregiver_only",
+        "synthetic": true,
+        "acknowledged": false,
+        "lifecycle": "received_by_local_monitor",
+        "target_status": "target_lost",
+        "hazard_status": "clear_or_unobserved",
+        "navigation_status": "no_active_goal",
+        "integration_ready": false,
+        "stamp": 1796627343.5778718
+      },
+      "scan": {
+        "rays": 721
+      },
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 1796627347.843836
+      },
+      "pose": {
+        "xy": [
+          0.0,
+          0.0
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "target": 0.094,
+        "map": 4.943,
+        "adapter": 4.777,
+        "following": 0.026,
+        "scan": 0.058,
+        "guard": 0.004,
+        "pose": 0.003
+      },
+      "samples": {
+        "target": 50,
+        "map": 1,
+        "adapter": 1,
+        "following": 85,
+        "scan": 44,
+        "guard": 134,
+        "pose": 131
+      },
+      "resources": {
+        "/following": {
+          "cpu_percent_one_core": 9.612759399369908,
+          "rss_kib": 70284
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.873887218124537,
+          "rss_kib": 44968
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 2.621661654373611,
+          "rss_kib": 45632
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.873887218124537,
+          "rss_kib": 44504
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 45308
+        },
+        "/map_server": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 14396
+        },
+        "/move_base": {
+          "cpu_percent_one_core": 4.36943609062268,
+          "rss_kib": 29660
+        },
+        "/navigation_guard": {
+          "cpu_percent_one_core": 6.991097744996296,
+          "rss_kib": 69152
+        },
+        "/navigation_reference": {
+          "cpu_percent_one_core": 13.982195489992591,
+          "rss_kib": 60868
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.873887218124537,
+          "rss_kib": 44680
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 6.991097744996296,
+          "rss_kib": 47376
+        }
+      },
+      "validated_subscribers": [
+        "/navigation_reference",
+        "/phase9a_trial"
+      ],
+      "actual_command_publishers": [],
+      "motion": {},
+      "hazard": false,
+      "asr": null,
+      "last_playback": null
+    },
+    "timeline": [
+      {
+        "time": 1796627343.086,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 1796627342.9932702,
+          "hazard": false
+        }
+      },
+      {
+        "time": 1796627343.135,
+        "event": "caregiver",
+        "value": {
+          "id": "5fda7a2c446c4214b36c2d0a31a814ba",
+          "event": "localization_invalid",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "unobserved",
+          "integration_ready": false,
+          "stamp": 1796627343.134893
+        }
+      },
+      {
+        "time": 1796627343.369,
+        "event": "caregiver",
+        "value": {
+          "id": "9f71560d7d544c4e8e9133b3f3277b95",
+          "event": "sensor_loss",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "following_inhibited",
+          "integration_ready": false,
+          "stamp": 1796627343.368661
+        }
+      },
+      {
+        "time": 1796627343.578,
+        "event": "caregiver",
+        "value": {
+          "id": "4efe61975a124811a8666bcc0b8ce6e2",
+          "event": "target_lost",
+          "severity": 2,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "target_lost",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": false,
+          "stamp": 1796627343.5778718
+        }
+      }
+    ]
+  },
+  {
+    "mode": "virtual",
+    "ready": true,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "clear",
+      "hazard",
+      "hello",
+      "hide",
+      "move",
+      "risk",
+      "song",
+      "target"
+    ],
+    "data": {
+      "target": {
+        "id": "synthetic-child",
+        "visible": true,
+        "synthetic": true,
+        "confidence": 0.949999988079071,
+        "has_metric_position": true,
+        "xy": [
+          1.0639780125606921,
+          0.0
+        ]
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 1796627342.9932702,
+        "hazard": false
+      },
+      "following": {
+        "stamp": 1796627348.9777544,
+        "state": "stationary_observation",
+        "reason": "observation_band",
+        "goal": null,
+        "target": [
+          1.0639780125606921,
+          0.0
+        ],
+        "hazard": false,
+        "guard": "no_active_goal",
+        "localization": true
+      },
+      "caregiver": {
+        "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+        "event": "target_acquired",
+        "severity": 1,
+        "confidence": 1.0,
+        "response": "acquired",
+        "outcome": "started",
+        "synthetic": true,
+        "acknowledged": false,
+        "lifecycle": "received_by_local_monitor",
+        "target_status": "stationary_observation",
+        "hazard_status": "clear_or_unobserved",
+        "navigation_status": "no_active_goal",
+        "integration_ready": true,
+        "stamp": 1796627348.3546398
+      },
+      "scan": {
+        "rays": 721
+      },
+      "guard": {
+        "reason": "no_active_goal",
+        "clearance_m": null,
+        "stamp": 1796627348.9970212
+      },
+      "pose": {
+        "xy": [
+          0.0,
+          0.0
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "response": {
+        "key": "acquired",
+        "text": "Hello, I can see you."
+      },
+      "playback": {
+        "outcome": "started",
+        "mode": "clocked_file",
+        "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "target": 0.024,
+        "map": 6.082,
+        "adapter": 5.917,
+        "following": 0.02,
+        "scan": 0.023,
+        "guard": 0.002,
+        "pose": 0.03,
+        "response": 0.778,
+        "playback": 0.649
+      },
+      "samples": {
+        "target": 62,
+        "map": 1,
+        "adapter": 1,
+        "following": 106,
+        "scan": 55,
+        "guard": 155,
+        "pose": 163,
+        "response": 1,
+        "playback": 2
+      },
+      "resources": {
+        "/following": {
+          "cpu_percent_one_core": 7.752730759596822,
+          "rss_kib": 70284
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44968
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.8614145288440934,
+          "rss_kib": 45636
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44504
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 1.7228290576881868,
+          "rss_kib": 45648
+        },
+        "/map_server": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 14396
+        },
+        "/move_base": {
+          "cpu_percent_one_core": 3.4456581153763737,
+          "rss_kib": 29660
+        },
+        "/navigation_guard": {
+          "cpu_percent_one_core": 7.752730759596822,
+          "rss_kib": 69188
+        },
+        "/navigation_reference": {
+          "cpu_percent_one_core": 12.059803403817288,
+          "rss_kib": 60868
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44680
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 6.029901701908635,
+          "rss_kib": 47376
+        }
+      },
+      "validated_subscribers": [
+        "/navigation_reference",
+        "/phase9a_trial"
+      ],
+      "actual_command_publishers": [],
+      "motion": {},
+      "hazard": false,
+      "asr": null,
+      "last_playback": {
+        "outcome": "started",
+        "mode": "clocked_file",
+        "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+      }
+    },
+    "timeline": [
+      {
+        "time": 1796627343.086,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 1796627342.9932702,
+          "hazard": false
+        }
+      },
+      {
+        "time": 1796627343.135,
+        "event": "caregiver",
+        "value": {
+          "id": "5fda7a2c446c4214b36c2d0a31a814ba",
+          "event": "localization_invalid",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "unobserved",
+          "integration_ready": false,
+          "stamp": 1796627343.134893
+        }
+      },
+      {
+        "time": 1796627343.369,
+        "event": "caregiver",
+        "value": {
+          "id": "9f71560d7d544c4e8e9133b3f3277b95",
+          "event": "sensor_loss",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "following_inhibited",
+          "integration_ready": false,
+          "stamp": 1796627343.368661
+        }
+      },
+      {
+        "time": 1796627343.578,
+        "event": "caregiver",
+        "value": {
+          "id": "4efe61975a124811a8666bcc0b8ce6e2",
+          "event": "target_lost",
+          "severity": 2,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "target_lost",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": false,
+          "stamp": 1796627343.5778718
+        }
+      },
+      {
+        "time": 1796627348.222,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "pending",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.2216883
+        }
+      },
+      {
+        "time": 1796627348.224,
+        "event": "response",
+        "value": {
+          "key": "acquired",
+          "text": "Hello, I can see you."
+        }
+      },
+      {
+        "time": 1796627348.224,
+        "event": "playback",
+        "value": {
+          "outcome": "queued",
+          "mode": "clocked_file",
+          "file": ""
+        }
+      },
+      {
+        "time": 1796627348.225,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "queued",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.2251728
+        }
+      },
+      {
+        "time": 1796627348.354,
+        "event": "playback",
+        "value": {
+          "outcome": "started",
+          "mode": "clocked_file",
+          "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+        }
+      },
+      {
+        "time": 1796627348.355,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "started",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.3546398
+        }
+      }
+    ]
+  },
+  {
+    "mode": "virtual",
+    "ready": true,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "clear",
+      "hazard",
+      "hello",
+      "hide",
+      "move",
+      "risk",
+      "song",
+      "target"
+    ],
+    "data": {
+      "target": {
+        "id": "synthetic-child",
+        "visible": true,
+        "synthetic": true,
+        "confidence": 0.949999988079071,
+        "has_metric_position": true,
+        "xy": [
+          1.2341038634208963,
+          0.0
+        ]
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 1796627342.9932702,
+        "hazard": false
+      },
+      "following": {
+        "stamp": 1796627350.1817565,
+        "state": "following",
+        "reason": "goal_active",
+        "goal": {
+          "id": "phase7-5b623d67dfb2434aaaaf0a69cf19cc4f",
+          "pose": [
+            0.12054704942100214,
+            1.2246467991473532e-16,
+            -2.4492935982947064e-16
+          ],
+          "target": [
+            1.1346637402614579,
+            0.0
+          ],
+          "status": 1
+        },
+        "target": [
+          1.2199065936202533,
+          0.0
+        ],
+        "hazard": false,
+        "guard": "accepted",
+        "localization": true
+      },
+      "caregiver": {
+        "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+        "event": "target_acquired",
+        "severity": 1,
+        "confidence": 1.0,
+        "response": "acquired",
+        "outcome": "completed",
+        "synthetic": true,
+        "acknowledged": false,
+        "lifecycle": "received_by_local_monitor",
+        "target_status": "following",
+        "hazard_status": "clear_or_unobserved",
+        "navigation_status": "accepted",
+        "integration_ready": true,
+        "stamp": 1796627350.1907308
+      },
+      "scan": {
+        "rays": 721
+      },
+      "guard": {
+        "reason": "accepted",
+        "clearance_m": 0.059921513019801455,
+        "stamp": 1796627350.1111207
+      },
+      "pose": {
+        "xy": [
+          0.003086779110720665,
+          0.0
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "response": {
+        "key": "acquired",
+        "text": "Hello, I can see you."
+      },
+      "playback": {
+        "outcome": "completed",
+        "mode": "clocked_file",
+        "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+      },
+      "path": [
+        [
+          8.940696716308594e-08,
+          -0.04999992623925209
+        ],
+        [
+          0.05000009015202522,
+          -0.04999992623925209
+        ],
+        [
+          0.10000009089708328,
+          -0.04999992623925209
+        ],
+        [
+          0.12054704942100214,
+          1.2246467991473532e-16
+        ]
+      ],
+      "goal": {
+        "id": "phase7-5b623d67dfb2434aaaaf0a69cf19cc4f",
+        "xy": [
+          0.12054704942100214,
+          1.2246467991473532e-16
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "target": 0.044,
+        "map": 7.333,
+        "adapter": 7.168,
+        "following": 0.067,
+        "scan": 0.005,
+        "guard": 0.128,
+        "pose": 0.081,
+        "response": 2.029,
+        "playback": 0.064,
+        "path": 0.204,
+        "goal": 0.721
+      },
+      "samples": {
+        "target": 74,
+        "map": 1,
+        "adapter": 1,
+        "following": 127,
+        "scan": 66,
+        "guard": 175,
+        "pose": 197,
+        "response": 1,
+        "playback": 3,
+        "path": 6,
+        "goal": 1
+      },
+      "resources": {
+        "/following": {
+          "cpu_percent_one_core": 9.842578365372027,
+          "rss_kib": 70480
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44968
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.894779851397457,
+          "rss_kib": 45636
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44504
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 0.894779851397457,
+          "rss_kib": 45652
+        },
+        "/map_server": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 14396
+        },
+        "/move_base": {
+          "cpu_percent_one_core": 5.3686791083847325,
+          "rss_kib": 30448
+        },
+        "/navigation_guard": {
+          "cpu_percent_one_core": 8.053018662577113,
+          "rss_kib": 69188
+        },
+        "/navigation_reference": {
+          "cpu_percent_one_core": 12.526917919564378,
+          "rss_kib": 60868
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44680
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 5.368679108384742,
+          "rss_kib": 47376
+        }
+      },
+      "validated_subscribers": [
+        "/navigation_reference",
+        "/phase9a_trial"
+      ],
+      "actual_command_publishers": [],
+      "motion": {},
+      "hazard": false,
+      "asr": null,
+      "last_playback": {
+        "outcome": "completed",
+        "mode": "clocked_file",
+        "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+      }
+    },
+    "timeline": [
+      {
+        "time": 1796627343.086,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 1796627342.9932702,
+          "hazard": false
+        }
+      },
+      {
+        "time": 1796627343.135,
+        "event": "caregiver",
+        "value": {
+          "id": "5fda7a2c446c4214b36c2d0a31a814ba",
+          "event": "localization_invalid",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "unobserved",
+          "integration_ready": false,
+          "stamp": 1796627343.134893
+        }
+      },
+      {
+        "time": 1796627343.369,
+        "event": "caregiver",
+        "value": {
+          "id": "9f71560d7d544c4e8e9133b3f3277b95",
+          "event": "sensor_loss",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "following_inhibited",
+          "integration_ready": false,
+          "stamp": 1796627343.368661
+        }
+      },
+      {
+        "time": 1796627343.578,
+        "event": "caregiver",
+        "value": {
+          "id": "4efe61975a124811a8666bcc0b8ce6e2",
+          "event": "target_lost",
+          "severity": 2,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "target_lost",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": false,
+          "stamp": 1796627343.5778718
+        }
+      },
+      {
+        "time": 1796627348.222,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "pending",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.2216883
+        }
+      },
+      {
+        "time": 1796627348.224,
+        "event": "response",
+        "value": {
+          "key": "acquired",
+          "text": "Hello, I can see you."
+        }
+      },
+      {
+        "time": 1796627348.224,
+        "event": "playback",
+        "value": {
+          "outcome": "queued",
+          "mode": "clocked_file",
+          "file": ""
+        }
+      },
+      {
+        "time": 1796627348.225,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "queued",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.2251728
+        }
+      },
+      {
+        "time": 1796627348.354,
+        "event": "playback",
+        "value": {
+          "outcome": "started",
+          "mode": "clocked_file",
+          "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+        }
+      },
+      {
+        "time": 1796627348.355,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "started",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.3546398
+        }
+      },
+      {
+        "time": 1796627350.189,
+        "event": "playback",
+        "value": {
+          "outcome": "completed",
+          "mode": "clocked_file",
+          "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+        }
+      },
+      {
+        "time": 1796627350.191,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "completed",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "following",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "accepted",
+          "integration_ready": true,
+          "stamp": 1796627350.1907308
+        }
+      }
+    ]
+  },
+  {
+    "mode": "virtual",
+    "ready": true,
+    "isolated": true,
+    "synthetic": true,
+    "controls": [
+      "clear",
+      "hazard",
+      "hello",
+      "hide",
+      "move",
+      "risk",
+      "song",
+      "target"
+    ],
+    "data": {
+      "target": {
+        "id": "synthetic-child",
+        "visible": true,
+        "synthetic": true,
+        "confidence": 0.949999988079071,
+        "has_metric_position": true,
+        "xy": [
+          1.2971573514002377,
+          0.0
+        ]
+      },
+      "map": {
+        "resolution": 0.05000000074505806
+      },
+      "adapter": {
+        "outcome": "started",
+        "stamp": 1796627342.9932702,
+        "hazard": false
+      },
+      "following": {
+        "stamp": 1796627351.4069269,
+        "state": "following",
+        "reason": "goal_active",
+        "goal": {
+          "id": "phase7-5b623d67dfb2434aaaaf0a69cf19cc4f",
+          "pose": [
+            0.12054704942100214,
+            1.2246467991473532e-16,
+            -2.4492935982947064e-16
+          ],
+          "target": [
+            1.1346637402614579,
+            0.0
+          ],
+          "status": 1
+        },
+        "target": [
+          1.2971573514002377,
+          0.0
+        ],
+        "hazard": false,
+        "guard": "command_stale",
+        "localization": true
+      },
+      "caregiver": {
+        "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+        "event": "target_acquired",
+        "severity": 1,
+        "confidence": 1.0,
+        "response": "acquired",
+        "outcome": "completed",
+        "synthetic": true,
+        "acknowledged": false,
+        "lifecycle": "received_by_local_monitor",
+        "target_status": "following",
+        "hazard_status": "clear_or_unobserved",
+        "navigation_status": "accepted",
+        "integration_ready": true,
+        "stamp": 1796627350.1907308
+      },
+      "scan": {
+        "rays": 721
+      },
+      "guard": {
+        "reason": "command_stale",
+        "clearance_m": 0.1007160590438311,
+        "stamp": 1796627351.4124131
+      },
+      "pose": {
+        "xy": [
+          0.014843786607115276,
+          0.0
+        ],
+        "frame": "map",
+        "covariance_diagonal": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "response": {
+        "key": "acquired",
+        "text": "Hello, I can see you."
+      },
+      "playback": {
+        "outcome": "completed",
+        "mode": "clocked_file",
+        "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+      },
+      "path": [
+        [
+          8.940696716308594e-08,
+          -0.04999992623925209
+        ],
+        [
+          0.05000009015202522,
+          -0.04999992623925209
+        ],
+        [
+          0.10000009089708328,
+          -0.04999992623925209
+        ],
+        [
+          0.12054704942100214,
+          1.2246467991473532e-16
+        ]
+      ],
+      "goal": {
+        "id": "phase7-5b623d67dfb2434aaaaf0a69cf19cc4f",
+        "xy": [
+          0.12054704942100214,
+          1.2246467991473532e-16
+        ]
+      }
+    },
+    "health": {
+      "missing_nodes": [],
+      "age_wall_s": {
+        "target": 0.018,
+        "map": 8.506,
+        "adapter": 8.341,
+        "following": 0.018,
+        "scan": 0.071,
+        "guard": 0.005,
+        "pose": 0.005,
+        "response": 3.202,
+        "playback": 1.237,
+        "path": 0.883,
+        "goal": 1.894
+      },
+      "samples": {
+        "target": 86,
+        "map": 1,
+        "adapter": 1,
+        "following": 144,
+        "scan": 77,
+        "guard": 188,
+        "pose": 230,
+        "response": 1,
+        "playback": 3,
+        "path": 8,
+        "goal": 1
+      },
+      "resources": {
+        "/following": {
+          "cpu_percent_one_core": 16.695501945097636,
+          "rss_kib": 70652
+        },
+        "/hri_asr": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44968
+        },
+        "/hri_manager": {
+          "cpu_percent_one_core": 0.7950239021475081,
+          "rss_kib": 45636
+        },
+        "/hri_recorder": {
+          "cpu_percent_one_core": 0.7950239021475081,
+          "rss_kib": 44504
+        },
+        "/hri_tts": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 45652
+        },
+        "/map_server": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 14396
+        },
+        "/move_base": {
+          "cpu_percent_one_core": 21.465645357982698,
+          "rss_kib": 30544
+        },
+        "/navigation_guard": {
+          "cpu_percent_one_core": 16.695501945097654,
+          "rss_kib": 70116
+        },
+        "/navigation_reference": {
+          "cpu_percent_one_core": 14.310430238655144,
+          "rss_kib": 60900
+        },
+        "/phase9a_adapter": {
+          "cpu_percent_one_core": 0.0,
+          "rss_kib": 44680
+        },
+        "/phase9a_console": {
+          "cpu_percent_one_core": 4.770143412885049,
+          "rss_kib": 47544
+        }
+      },
+      "validated_subscribers": [
+        "/navigation_reference",
+        "/phase9a_trial"
+      ],
+      "actual_command_publishers": [],
+      "motion": {},
+      "hazard": false,
+      "asr": null,
+      "last_playback": {
+        "outcome": "completed",
+        "mode": "clocked_file",
+        "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+      }
+    },
+    "timeline": [
+      {
+        "time": 1796627343.086,
+        "event": "adapter",
+        "value": {
+          "outcome": "started",
+          "stamp": 1796627342.9932702,
+          "hazard": false
+        }
+      },
+      {
+        "time": 1796627343.135,
+        "event": "caregiver",
+        "value": {
+          "id": "5fda7a2c446c4214b36c2d0a31a814ba",
+          "event": "localization_invalid",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "unobserved",
+          "integration_ready": false,
+          "stamp": 1796627343.134893
+        }
+      },
+      {
+        "time": 1796627343.369,
+        "event": "caregiver",
+        "value": {
+          "id": "9f71560d7d544c4e8e9133b3f3277b95",
+          "event": "sensor_loss",
+          "severity": 3,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "localization_invalid",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "following_inhibited",
+          "integration_ready": false,
+          "stamp": 1796627343.368661
+        }
+      },
+      {
+        "time": 1796627343.578,
+        "event": "caregiver",
+        "value": {
+          "id": "4efe61975a124811a8666bcc0b8ce6e2",
+          "event": "target_lost",
+          "severity": 2,
+          "confidence": 1.0,
+          "response": "",
+          "outcome": "caregiver_only",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "target_lost",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": false,
+          "stamp": 1796627343.5778718
+        }
+      },
+      {
+        "time": 1796627348.222,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "pending",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.2216883
+        }
+      },
+      {
+        "time": 1796627348.224,
+        "event": "response",
+        "value": {
+          "key": "acquired",
+          "text": "Hello, I can see you."
+        }
+      },
+      {
+        "time": 1796627348.224,
+        "event": "playback",
+        "value": {
+          "outcome": "queued",
+          "mode": "clocked_file",
+          "file": ""
+        }
+      },
+      {
+        "time": 1796627348.225,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "queued",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.2251728
+        }
+      },
+      {
+        "time": 1796627348.354,
+        "event": "playback",
+        "value": {
+          "outcome": "started",
+          "mode": "clocked_file",
+          "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+        }
+      },
+      {
+        "time": 1796627348.355,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "started",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "stationary_observation",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "no_active_goal",
+          "integration_ready": true,
+          "stamp": 1796627348.3546398
+        }
+      },
+      {
+        "time": 1796627350.189,
+        "event": "playback",
+        "value": {
+          "outcome": "completed",
+          "mode": "clocked_file",
+          "file": "/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim/evidence/phase-9a/navigation-retry/02e4b7f02b9e43de9ae2f61d5c149828.wav"
+        }
+      },
+      {
+        "time": 1796627350.191,
+        "event": "caregiver",
+        "value": {
+          "id": "bd8eb835f8524fe1a4a380d1d3d22a80",
+          "event": "target_acquired",
+          "severity": 1,
+          "confidence": 1.0,
+          "response": "acquired",
+          "outcome": "completed",
+          "synthetic": true,
+          "acknowledged": false,
+          "lifecycle": "received_by_local_monitor",
+          "target_status": "following",
+          "hazard_status": "clear_or_unobserved",
+          "navigation_status": "accepted",
+          "integration_ready": true,
+          "stamp": 1796627350.1907308
+        }
+      }
+    ]
+  }
+]

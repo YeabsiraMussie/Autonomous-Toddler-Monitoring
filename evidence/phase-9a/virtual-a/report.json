@@ -1,0 +1,5 @@
+{
+  "complete": false,
+  "error": "RuntimeError('Timed out waiting for warm Vosk hello',)",
+  "mode": "integrated"
+}

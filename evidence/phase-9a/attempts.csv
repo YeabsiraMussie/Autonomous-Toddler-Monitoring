@@ -1,0 +1,22 @@
+complete,error,exit,plan,run
+True,,0,playback_failed 19725 19726 18197,alsa-fault
+True,,0,asr 20125 20126 18201,asr-fault
+False,,exit_unrecorded,consumer 19825 19826 18198,consumer-fault
+True,,0,consumer 20925 20926 18209,consumer-retry
+True,,0,cv 19225 19226 18192,cv-a
+True,,0,cv 20025 20026 18200,cv-b
+False,,exit_unrecorded,cv 21525 21526 18215,cv-final
+True,,0,cv 21625 21626 18216,cv-final-retry
+True,,0,decision 20825 20826 18208,decision
+True,,0,visualization 19465 15466 18194,disarmed-a
+True,,0,visualization 21465 15456 18214,disarmed-pause
+False,"RuntimeError('Timed out waiting for successful isolated goal',)",1,goal 20725 20726 18207,goal
+True,,0,goal 21125 21126 18211,goal-retry
+False,"RuntimeError('Timed out waiting for required navigation process shutdown',)",1,navigation 20325 20326 18203,navigation-fault
+True,,0,navigation 21025 21026 18210,navigation-retry
+True,,0,sustained 20425 20426 18204,stationary-retry
+False,AssertionError(),1,sustained 19525 19526 18195,stationary-soak
+False,"RuntimeError('Timed out waiting for synthetic command acknowledgment',)",1,engine_failed 19625 19626 18196,synthesis-fault
+True,,0,engine_failed 20225 20226 18202,synthesis-retry
+False,"RuntimeError('Timed out waiting for warm Vosk hello',)",1,integrated 19125 19126 18191,virtual-a
+True,,0,integrated 19325 19326 18193,virtual-b

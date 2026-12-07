@@ -1,0 +1,5 @@
+{
+  "case": "goal",
+  "complete": false,
+  "error": "RuntimeError('Timed out waiting for successful isolated goal',)"
+}
