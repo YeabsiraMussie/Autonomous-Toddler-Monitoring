@@ -9,12 +9,18 @@ from evaluate_qualification import graph
 
 
 def collect(root):
-    for path in sorted(root.glob('*/attempts.txt')):
-        for line in path.read_text().splitlines():
-            name, exit_status = line.split(maxsplit=1)
-            folder = path.parent / name
+    for suite in sorted(root.iterdir()):
+        if not suite.is_dir():
+            continue
+        manifest = suite / 'attempts.txt'
+        exits = {}
+        if manifest.exists():
+            exits = dict(line.split(maxsplit=1) for line in manifest.read_text().splitlines())
+        attempts = set(exits) | {plan.parent.name for plan in suite.glob('*/plan.txt')}
+        for name in sorted(attempts):
+            folder = suite / name
             capture = folder / 'capture.json'
-            row = dict(suite=path.parent.name, attempt=name, status=exit_status)
+            row = dict(suite=suite.name, attempt=name, status=exits.get(name, 'exit-not-captured'))
             if capture.exists() and capture.stat().st_size:
                 result = json.loads(capture.read_text())
                 fields = ('mode', 'completed', 'confirmed', 'stop_sim_s', 'stop_wall_s',
