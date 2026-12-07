@@ -1,0 +1,9 @@
+{
+  "case": "required_perception",
+  "complete": true,
+  "active_before": true,
+  "recovery": "full_system_restart",
+  "reference_shutdown_wall_s": 17.57660593900073,
+  "late_samples": 11,
+  "late_nonzero": 0
+}

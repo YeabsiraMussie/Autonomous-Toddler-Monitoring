@@ -1,0 +1,94 @@
+{
+  "complete": true,
+  "elapsed_sim_s": 2.0299999999999994,
+  "elapsed_wall_s": 3.325330814011977,
+  "faults": [],
+  "final_grid": {
+    "kind": "grid",
+    "sim": 7.61,
+    "values": {
+      "frame": "map",
+      "height": 192,
+      "known": 6018,
+      "occupied": 331,
+      "origin": [
+        -6.0,
+        -5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "resolution": 0.05000000074505806,
+      "sha256": "faf761e0da89d033fbed99dd614f5a87f4e86aa6cd6eace4d1b4e4829ec03ca8",
+      "stamp": 7.46,
+      "width": 224
+    },
+    "wall": 119513.188043846
+  },
+  "gmapping_cpu_percent_one_core": 48.716957518144994,
+  "initial_grid": {
+    "kind": "grid",
+    "sim": 3.52,
+    "values": {
+      "frame": "map",
+      "height": 192,
+      "known": 6018,
+      "occupied": 318,
+      "origin": [
+        -6.0,
+        -5.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "resolution": 0.05000000074505806,
+      "sha256": "b0737e8a0b2be6f5bfdcf25fb60b31ca234fc4b191c2453c1a762acc7ce0c361",
+      "stamp": 3.4699999999999998,
+      "width": 224
+    },
+    "wall": 119504.640023517
+  },
+  "map_updates": 1,
+  "odometry": "raw",
+  "pulses": [],
+  "rtf": 0.610465578776755,
+  "scan_count": 89,
+  "tf_authorities": {
+    "base_link -> body_link": [
+      "/robot_state_publisher"
+    ],
+    "body_link -> depth_camera_link": [
+      "/robot_state_publisher"
+    ],
+    "body_link -> lidar_visual_link": [
+      "/robot_state_publisher"
+    ],
+    "map -> odom": [
+      "/phase4_gmapping"
+    ],
+    "odom -> base_link": [
+      "/jethexa_controller/jethexa_tf"
+    ],
+    "tibia_LF -> end_LF": [
+      "/robot_state_publisher"
+    ],
+    "tibia_LM -> end_LM": [
+      "/robot_state_publisher"
+    ],
+    "tibia_LR -> end_LR": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RF -> end_RF": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RM -> end_RM": [
+      "/robot_state_publisher"
+    ],
+    "tibia_RR -> end_RR": [
+      "/robot_state_publisher"
+    ]
+  },
+  "world": "simple"
+}

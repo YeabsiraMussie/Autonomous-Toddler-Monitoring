@@ -1,0 +1,6 @@
+{
+  "case": "manager",
+  "complete": false,
+  "active_before": true,
+  "error": "RuntimeError('Timed out waiting for post-restart caregiver event',)"
+}

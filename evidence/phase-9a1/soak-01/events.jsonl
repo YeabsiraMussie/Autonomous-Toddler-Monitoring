@@ -1,0 +1,25 @@
+{"event": "guard", "wall_s": 0.25578105299791787, "ros_s": 0.2557816505432129, "value": "no_active_goal"}
+{"event": "following", "wall_s": 0.7742087950027781, "ros_s": 0.7742090225219727, "value": ["localization_invalid", "pose_invalid_or_stale", null]}
+{"event": "guard", "wall_s": 0.7789716589904856, "ros_s": 0.7789709568023682, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 0.8022770679963287, "ros_s": 0.8022794723510742, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 0.8339917739940574, "ros_s": 0.8339920043945312, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 0.856203272996936, "ros_s": 0.8562073707580566, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 0.8950611140026012, "ros_s": 0.8950619697570801, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 0.9053235419996781, "ros_s": 0.9053232669830322, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.0388598360004835, "ros_s": 1.0388615131378174, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.0582755829964299, "ros_s": 1.0582754611968994, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.0889663529960671, "ros_s": 1.088965654373169, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.1098529269947903, "ros_s": 1.1098525524139404, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.139641332993051, "ros_s": 1.1396417617797852, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.1610930519964313, "ros_s": 1.1610937118530273, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.1928245500021148, "ros_s": 1.1928248405456543, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.2126802129932912, "ros_s": 1.2126808166503906, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.2436489059909945, "ros_s": 1.243649959564209, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.2639428749971557, "ros_s": 1.2639434337615967, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.2945015199948102, "ros_s": 1.2945032119750977, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.3154300359892659, "ros_s": 1.3154311180114746, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.3458237019949593, "ros_s": 1.3458232879638672, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.3695357739925385, "ros_s": 1.3695368766784668, "value": "no_active_goal"}
+{"event": "guard", "wall_s": 1.3999404609930934, "ros_s": 1.3999414443969727, "value": "following_inhibited"}
+{"event": "guard", "wall_s": 1.4177058289933484, "ros_s": 1.4177055358886719, "value": "no_active_goal"}
+{"event": "soak_end", "wall_s": 40.37089783100237, "ros_s": 40.37090349197388, "result": {"complete": false, "error": "RuntimeError('Phase 9A reference did not become ready',)"}}

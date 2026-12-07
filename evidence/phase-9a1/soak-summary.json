@@ -1,0 +1,116 @@
+{
+  "active_goal_hazards": 4,
+  "audio_outcomes": {
+    "completed": 96,
+    "queued": 96,
+    "started": 96
+  },
+  "caregiver_receipt_from_event_stamp_s": {
+    "maximum": 0.036967993,
+    "median": 0.003459335,
+    "minimum": 0.001117229,
+    "p95": 0.013633251
+  },
+  "cpu_pct": {
+    "maximum": 143.64744395718154,
+    "median": 41.60650225603082,
+    "minimum": 20.33921778638363,
+    "p95": 55.049925308967985
+  },
+  "decode_outcomes": {
+    "decoded": 24
+  },
+  "decode_wall_s": {
+    "maximum": 3.55549624300329,
+    "median": 0.08003420650493354,
+    "minimum": 0.0479887969995616,
+    "p95": 0.3832088890048908
+  },
+  "display_history_peak": 25,
+  "following_state_transitions": {
+    "following": 24,
+    "goal_completion": 3,
+    "hazard_inhibition": 24,
+    "localization_invalid": 2,
+    "navigation_failure": 41,
+    "observation_position_planning": 15,
+    "stationary_observation": 35,
+    "target_acquisition": 113,
+    "target_lost": 39
+  },
+  "hazard_cancel_s": {
+    "maximum": 0.005933141001150943,
+    "median": 0.00481367400061572,
+    "minimum": 0.0033717640035320073,
+    "p95": 0.005933141001150943
+  },
+  "hazard_inhibition_s": {
+    "maximum": 0.050188701003207825,
+    "median": 0.028598046490515117,
+    "minimum": 0.00498172000516206,
+    "p95": 0.05005055500078015
+  },
+  "hazard_windows": 24,
+  "hazard_windows_with_samples": 24,
+  "hazard_windows_with_unsuppressed_commands": 0,
+  "hazards": 24,
+  "matched_hazard_cancels": 4,
+  "observed_audio_pending_end": 0,
+  "observed_audio_pending_peak": 1,
+  "rate_hz": {
+    "asr": 0.013340297614365882,
+    "cancel": 0.005002611605387206,
+    "caregiver": 0.20566292155480737,
+    "command": 19.688611741602248,
+    "following": 18.919321245840482,
+    "guard": 19.761427532747327,
+    "playback": 0.1600835713723906,
+    "scan": 9.19646766790348,
+    "system": 0.8910207114928546,
+    "target": 9.857924091282456
+  },
+  "reference_clock_ratio": 1.000000000059686,
+  "result": {
+    "complete": true,
+    "counts": {
+      "asr": 24,
+      "cancel": 9,
+      "caregiver": 370,
+      "command": 35490,
+      "following": 34072,
+      "guard": 35622,
+      "playback": 288,
+      "scan": 16572,
+      "system": 1605,
+      "target": 17759
+    },
+    "reference_s": 1800.0249409675598,
+    "wall_s": 1800.0249456110032
+  },
+  "rss_mib": {
+    "maximum": 646.7890625,
+    "median": 643.61328125,
+    "minimum": 506.20703125,
+    "p95": 646.1015625
+  },
+  "rss_mib_first": 507.16796875,
+  "rss_mib_last": 646.7890625,
+  "sampled_reference_s": 1799.060312986374,
+  "sampled_wall_s": 1799.0603128789953,
+  "status_unchanged_samples": 196,
+  "synthesis_wall_s": {
+    "maximum": 0.5614992379996693,
+    "median": 0.07646286799717927,
+    "minimum": 0.03752391399757471,
+    "p95": 0.2292101890052436
+  },
+  "unisolated_samples": 0,
+  "unready_samples": 0,
+  "warmed_rss_mib": {
+    "maximum": 646.7890625,
+    "median": 643.828125,
+    "minimum": 638.21875,
+    "p95": 646.1015625
+  },
+  "warmed_rss_mib_delta": 6.37890625
+}

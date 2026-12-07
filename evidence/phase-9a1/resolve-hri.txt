@@ -1,0 +1,4 @@
+/hri_manager
+/hri_tts
+/hri_asr
+/hri_recorder

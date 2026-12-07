@@ -1,0 +1,9 @@
+{
+  "case": "planner",
+  "complete": true,
+  "active_before": true,
+  "recovery": "full_system_restart",
+  "reference_shutdown_wall_s": 0.8348331320012221,
+  "late_samples": 5,
+  "late_nonzero": 0
+}

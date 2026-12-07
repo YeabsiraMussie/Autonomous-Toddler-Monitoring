@@ -1,0 +1,55 @@
+x86_64
+Python 3.6.9
+gazebo9	9.0.0+dfsg5-3ubuntu1+ppa2
+python3-numpy	
+python3-pil:amd64	5.1.0-1ubuntu0.8
+python3-yaml	3.12-1build2
+ros-melodic-catkin	0.7.29-1bionic.20201014.191449
+ros-melodic-ros-core	1.4.1-0bionic.20220127.173347
+/tmp/jethexa-phase8-vosk/libvosk.so: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=2deead3f50350768e28bb3ef53d61738857890e3, stripped
+25380	/tmp/jethexa-phase8-vosk/libvosk.so
+69300	/tmp/jethexa-phase8-vosk/vosk-model-small-en-us-0.15
+41080	/tmp/jethexa-phase8-audio/usr
+	linux-vdso.so.1 (0x00007ffe6ecd9000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f277ee1a000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f277ea7c000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f277e864000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f277e473000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f2780c76000)
+	linux-vdso.so.1 (0x00007fff291d2000)
+	libespeak-ng.so.1 => /usr/lib/x86_64-linux-gnu/libespeak-ng.so.1 (0x00007f6ca944c000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6ca905b000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f6ca8e3c000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f6ca8a9e000)
+	libpcaudio.so.0 => /usr/lib/x86_64-linux-gnu/libpcaudio.so.0 (0x00007f6ca889a000)
+	libsonic.so.0 => /usr/lib/x86_64-linux-gnu/libsonic.so.0 (0x00007f6ca8694000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f6ca98fa000)
+	libasound.so.2 => /usr/lib/x86_64-linux-gnu/libasound.so.2 (0x00007f6ca838d000)
+	libpulse-simple.so.0 => /usr/lib/x86_64-linux-gnu/libpulse-simple.so.0 (0x00007f6ca8188000)
+	libpulse.so.0 => /usr/lib/x86_64-linux-gnu/libpulse.so.0 (0x00007f6ca7f38000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f6ca7d34000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f6ca7b2c000)
+	libpulsecommon-11.1.so => /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-11.1.so (0x00007f6ca78ad000)
+	libdbus-1.so.3 => /lib/x86_64-linux-gnu/libdbus-1.so.3 (0x00007f6ca7660000)
+	libxcb.so.1 => /usr/lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f6ca7438000)
+	libsystemd.so.0 => /lib/x86_64-linux-gnu/libsystemd.so.0 (0x00007f6ca71b4000)
+	libwrap.so.0 => /lib/x86_64-linux-gnu/libwrap.so.0 (0x00007f6ca6faa000)
+	libsndfile.so.1 => /usr/lib/x86_64-linux-gnu/libsndfile.so.1 (0x00007f6ca6d31000)
+	libasyncns.so.0 => /usr/lib/x86_64-linux-gnu/libasyncns.so.0 (0x00007f6ca6b2b000)
+	libapparmor.so.1 => /lib/x86_64-linux-gnu/libapparmor.so.1 (0x00007f6ca691b000)
+	libXau.so.6 => /usr/lib/x86_64-linux-gnu/libXau.so.6 (0x00007f6ca6717000)
+	libXdmcp.so.6 => /usr/lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f6ca6511000)
+	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f6ca62eb000)
+	liblz4.so.1 => /usr/lib/x86_64-linux-gnu/liblz4.so.1 (0x00007f6ca60cf000)
+	libgcrypt.so.20 => /lib/x86_64-linux-gnu/libgcrypt.so.20 (0x00007f6ca5db3000)
+	libnsl.so.1 => /lib/x86_64-linux-gnu/libnsl.so.1 (0x00007f6ca5b99000)
+	libFLAC.so.8 => /usr/lib/x86_64-linux-gnu/libFLAC.so.8 (0x00007f6ca5922000)
+	libogg.so.0 => /usr/lib/x86_64-linux-gnu/libogg.so.0 (0x00007f6ca5719000)
+	libvorbis.so.0 => /usr/lib/x86_64-linux-gnu/libvorbis.so.0 (0x00007f6ca54ee000)
+	libvorbisenc.so.2 => /usr/lib/x86_64-linux-gnu/libvorbisenc.so.2 (0x00007f6ca5245000)
+	libresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007f6ca502b000)
+	libbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x00007f6ca4e16000)
+	libgpg-error.so.0 => /lib/x86_64-linux-gnu/libgpg-error.so.0 (0x00007f6ca4c01000)
+200 https://ports.ubuntu.com/ubuntu-ports/pool/universe/e/espeak-ng/espeak-ng_1.49.2+dfsg-1_arm64.deb
+200 https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pocketsphinx/pocketsphinx_0.8.0+real5prealpha-1ubuntu2_arm64.deb
+200 https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/flite/flite_2.1-release-1_arm64.deb

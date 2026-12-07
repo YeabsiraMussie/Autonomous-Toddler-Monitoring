@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "scripts/phase9a1_fault.py", line 122, in <module>
+    main()
+  File "scripts/phase9a1_fault.py", line 75, in main
+    wait_for(unreachable,7,'component termination')
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim/scripts/measure_motion.py", line 89, in wait_for
+    if condition():
+  File "scripts/phase9a1_fault.py", line 72, in unreachable
+    return not uri or not rosnode.rosnode_ping(node,max_count=1,verbose=False)
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rosnode/__init__.py", line 323, in rosnode_ping
+    node = ServerProxy(node_api)
+  File "/usr/lib/python3.6/xmlrpc/client.py", line 1416, in __init__
+    type, uri = urllib.parse.splittype(uri)
+  File "/usr/lib/python3.6/urllib/parse.py", line 989, in splittype
+    match = _typeprog.match(url)
+TypeError: expected string or bytes-like object

@@ -1,0 +1,25 @@
+run,plan,exit
+asr,asr 22535 22536 18335,0
+contract-01,contract 22425 22426 18225,0
+contract-final,contract 23125 23126 18925,0
+dashboard,dashboard 22445 22446 18245,1
+dashboard-final,dashboard 22765 22766 18565,0
+dashboard-retry,dashboard 22645 22646 18445,unrecorded
+delayed-hri,delayed_start 23325 23326 19125,0
+localization-retry,stationary localization 22935 15466,0
+manager,manager 22435 22436 18235,1
+manager-final,manager 22755 22756 18555,0
+manager-retry,manager 22635 22636 18435,1
+mapping-retry,stationary mapping 22925 15456,0
+perception,perception 22455 22456 18255,0
+perception-exit,required_perception 22825 22826 18625,1
+perception-final,required_perception 23045 23046 18845,0
+planner-exit,navigation 22845 22846 18445,1
+planner-final,planner 23035 23036 18835,0
+receiver,consumer 22545 22546 18345,unrecorded
+receiver-retry,consumer 22835 22836 18435,0
+reference-retry,integrated 23225 23226 18425,0
+regression-mapping,stationary mapping 22725 17826,unrecorded
+soak-01,virtual 1800 22225 22226 18222,1
+soak-02,virtual 1800 22225 22226 18222,0
+tts,engine_failed 22525 22526 18325,0

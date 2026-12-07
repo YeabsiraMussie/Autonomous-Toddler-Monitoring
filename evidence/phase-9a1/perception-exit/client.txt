@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "scripts/phase9a1_fault.py", line 135, in <module>
+    main()
+  File "scripts/phase9a1_fault.py", line 57, in main
+    wait_for(lambda:gone('/navigation_reference'),10,'required-node stack shutdown')
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for required-node stack shutdown

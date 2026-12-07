@@ -1,0 +1,3 @@
+Loopback TCP port 11311 is available
+Loopback TCP port 22935 is available
+Loopback TCP port 15466 is available

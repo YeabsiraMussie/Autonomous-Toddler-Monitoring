@@ -1,0 +1,16 @@
+[ERROR] [1796630684.813552]: bad callback: <bound method Soak.observe of <__main__.Soak object at 0x7fd847c74f28>>
+Traceback (most recent call last):
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/topics.py", line 748, in _invoke_callback
+    cb(msg, cb_args)
+  File "scripts/phase9a1_soak.py", line 70, in observe
+    if self.last_reason.get(name)!=signature:
+AttributeError: 'Soak' object has no attribute 'last_reason'
+
+Traceback (most recent call last):
+  File "scripts/phase9a1_soak.py", line 179, in <module>
+    main()
+  File "scripts/phase9a1_soak.py", line 169, in main
+    result=soak.run(args.seconds)
+  File "scripts/phase9a1_soak.py", line 122, in run
+    raise RuntimeError('Phase 9A reference did not become ready')
+RuntimeError: Phase 9A reference did not become ready

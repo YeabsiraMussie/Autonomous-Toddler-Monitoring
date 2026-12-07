@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "scripts/phase9a_trial.py", line 246, in <module>
+    main()
+  File "scripts/phase9a_trial.py", line 235, in main
+    values = trial.failure(args.case)
+  File "scripts/phase9a_trial.py", line 192, in failure
+    wait_for(stopped, 8, 'required navigation process shutdown')
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for required navigation process shutdown

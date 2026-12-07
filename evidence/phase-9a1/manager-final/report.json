@@ -1,0 +1,9 @@
+{
+  "case": "manager",
+  "complete": true,
+  "active_before": true,
+  "recovery": "controlled_component_restart",
+  "late_samples": 11,
+  "late_nonzero": 0,
+  "cancelled_active_goal": true
+}

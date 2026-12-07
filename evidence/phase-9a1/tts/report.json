@@ -1,0 +1,8 @@
+{
+  "case": "engine_failed",
+  "complete": true,
+  "pose_excursion_m": 0.005406660676041246,
+  "survey_clearance_min_m": 0.566039545543924,
+  "collision_entries": 0,
+  "near_entries": 0
+}

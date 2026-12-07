@@ -1,0 +1,68 @@
+profile: phase-9a1-isolated-readiness
+project_base: 5e1e4ef8fd2c81d875f7b4b69cc931f544ac89c5
+vm:
+  os: Ubuntu 18.04.6
+  arch: amd64
+  ros: Melodic
+  gazebo: Classic 9
+  python: '3.6'
+  build: catkin-tools
+  runtime_ros:
+    - rospy
+    - roslib
+    - roslaunch
+    - actionlib
+    - actionlib_msgs
+    - std_msgs
+    - std_srvs
+    - geometry_msgs
+    - sensor_msgs
+    - nav_msgs
+    - visualization_msgs
+    - tf2_ros
+    - tf2_msgs
+    - message_runtime
+    - move_base_msgs
+    - map_server
+    - amcl
+    - move_base
+    - navfn
+    - dwa_local_planner
+    - costmap_2d
+  build_ros: [catkin, message_generation]
+  python_packages: [numpy, scipy, yaml, Pillow]
+  offline_speech:
+    vosk: '0.3.45'
+    model: vosk-model-small-en-us-0.15
+    model_sha256: 30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498
+    tts: eSpeak NG
+    alternative_asr: PocketSphinx
+    pcm: signed 16-bit mono 16000 Hz WAV
+    playback: clocked_file or optional ALSA aplay
+  simulation_only:
+    - gazebo_ros
+    - gazebo_msgs
+    - gazebo_plugins
+    - controller_manager_msgs
+    - jethexa_description
+    - jethexa_gazebo
+    - simulated jethexa_controller and kinematics
+    - navigation_reference
+    - synthetic_target
+    - trial instrumentation
+  operator_or_development_only: [rviz, xacro, gmapping, local dashboard]
+arm64_preparation:
+  nvidia_family: Jetson Linux R32 and JetPack 4
+  vosk_wheel: vosk-0.3.45-py3-none-manylinux2014_aarch64.whl
+  vosk_wheel_sha256: 54efb47dd890e544e9e20f0316413acec7f8680d04ec095c6140ab4e70262704
+  native_libs: [libatomic.so.1, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6]
+  measured_only_on_vm: [performance, memory, decode latency, synthesis latency]
+  requires_target_validation:
+    - Python and ROS bindings
+    - camera and LiDAR driver
+    - audio input output and echo
+    - teammate inference stack
+    - throughput temperatures power and RAM
+    - application transport and delivery
+    - actual motion and odometry qualification
+  actuator_bridge_enabled: false

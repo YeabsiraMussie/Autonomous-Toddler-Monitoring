@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "scripts/phase9a1_fault.py", line 126, in <module>
+    main()
+  File "scripts/phase9a1_fault.py", line 99, in main
+    wait_for(lambda:any(r.id==msg.id for r in records),5,'post-restart caregiver event')
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for post-restart caregiver event

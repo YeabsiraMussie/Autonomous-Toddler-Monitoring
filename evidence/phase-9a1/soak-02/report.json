@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "wall_s": 1800.0249456110032,
+  "reference_s": 1800.0249409675598,
+  "counts": {
+    "guard": 35622,
+    "command": 35490,
+    "scan": 16572,
+    "target": 17759,
+    "following": 34072,
+    "system": 1605,
+    "caregiver": 370,
+    "playback": 288,
+    "cancel": 9,
+    "asr": 24
+  }
+}

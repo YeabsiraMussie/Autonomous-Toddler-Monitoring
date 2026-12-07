@@ -1,0 +1,17 @@
+ref: refs/heads/backup/shutdown-evidence	HEAD
+2f2d1a5d0cd43ce3cb7c26ec6c4af4a284b23f9b	HEAD
+767c1bc7017b0f63368f2046369b724174de0225	refs/heads/backup/pre-phase-3r
+2f2d1a5d0cd43ce3cb7c26ec6c4af4a284b23f9b	refs/heads/backup/shutdown-evidence
+e114388358886b8193857b324101f6c49049e024	refs/heads/master
+d8106ec3966f4e75bca3bd90723299c38255dcdb	refs/heads/phase-2r-realistic-playroom
+88a64cc6d2fef6dff8dd8fe8e43330cf284be5d4	refs/heads/phase-3-integration
+81302359e94fb5ee6a1b5d984529e51c88536fcf	refs/heads/phase-3r-motion-repair
+060ec780b144cf377ca0295ab9da6303d289bff4	refs/heads/phase-3r2-fidelity-repair
+2a24ee3ec2ada43422c73987059542c90f2b8c10	refs/heads/phase-4-slam
+ef5297d26c46b1b8cf4670f8c02839dfade391e8	refs/heads/phase-5-localization
+b76fe405889361a93964582928e6a89099bcd3d5	refs/heads/phase-6-navigation
+64970a7bc9dff39211221d20d821df63f50f60a4	refs/heads/phase-7-toddler-following
+767c1bc7017b0f63368f2046369b724174de0225	refs/heads/phase-8-hri
+5e1e4ef8fd2c81d875f7b4b69cc931f544ac89c5	refs/heads/phase-9a-software-integration
+dba597b1566c3af99af69cda136be73402292eef	refs/tags/pre-phase-3r-verified
+767c1bc7017b0f63368f2046369b724174de0225	refs/tags/pre-phase-3r-verified^{}

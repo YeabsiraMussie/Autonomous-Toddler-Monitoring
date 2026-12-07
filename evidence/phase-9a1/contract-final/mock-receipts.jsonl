@@ -1,0 +1,4 @@
+{"id": "141233eab65d455e815ce782f8d990f0", "kind": "target_lost", "stamp": 1796631474.494433, "outcome": "caregiver_only", "synthetic": true, "human_acknowledged": false}
+{"id": "handover-hazard", "kind": "hazard", "stamp": 1796631475.8144517, "outcome": "pending", "synthetic": true, "human_acknowledged": false}
+{"id": "handover-hazard", "kind": "hazard", "stamp": 1796631475.816517, "outcome": "queued", "synthetic": true, "human_acknowledged": false}
+{"id": "handover-hazard", "kind": "hazard", "stamp": 1796631475.8731377, "outcome": "started", "synthetic": true, "human_acknowledged": false}

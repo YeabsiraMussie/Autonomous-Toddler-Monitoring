@@ -1,0 +1,6 @@
+run,case,active_goal,state_s,cancel_s,late_command_samples,nonzero_after_650ms,caregiver_s,warning_start_s,interruption_s
+reference-retry,hazard,True,0.03470921516418457,0.008101940155029297,13,0,0.002771615982055664,0.14878296852111816,0.025202035903930664
+reference-retry,lost,True,0.4055485725402832,0.10475730895996094,10,0,,,
+reference-retry,reacquire,False,0.6246089935302734,,6,,,,
+reference-retry,localization,True,0.07019543647766113,0.04328274726867676,22,0,,,
+reference-retry,sensor-loss,True,0.3916151523590088,0.39315009117126465,14,0,,,

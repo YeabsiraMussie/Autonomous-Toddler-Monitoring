@@ -1,0 +1,6 @@
+{
+  "case": "required_perception",
+  "complete": false,
+  "active_before": true,
+  "error": "RuntimeError('Timed out waiting for required-node stack shutdown',)"
+}

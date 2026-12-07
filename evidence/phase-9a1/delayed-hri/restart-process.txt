@@ -1,0 +1,82 @@
+Traceback (most recent call last):
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/install/lib/toddler_sim/hri_recorder.py", line 10, in <module>
+    from toddler_sim.msg import CaregiverEvent, InteractionRequest, SpeechIntent, SpeechPlayback
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/install/lib/python2.7/dist-packages/toddler_sim/msg/__init__.py", line 12, in <module>
+    from ._TargetObservation import *
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/install/lib/python2.7/dist-packages/toddler_sim/msg/_TargetObservation.py", line 10, in <module>
+    import sensor_msgs.msg
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/sensor_msgs/msg/__init__.py", line 9, in <module>
+    from ._JointState import *
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/install/lib/toddler_sim/hri_asr.py", line 11, in <module>
+    from toddler_sim.msg import RecognizedSpeech, SpeechFile
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/install/lib/python2.7/dist-packages/toddler_sim/msg/__init__.py", line 4, in <module>
+    from ._FollowingPermit import *
+  File "/home/hiwonder/jethexa_vm/phase-9a1-ws/install/lib/python2.7/dist-packages/toddler_sim/msg/_FollowingPermit.py", line 9, in <module>
+    import geometry_msgs.msg
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/geometry_msgs/msg/__init__.py", line 14, in <module>
+    from ._PoseArray import *
+KeyboardInterrupt
+... logging to /home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim/evidence/phase-9a1/delayed-hri/ros/log/189a97a4-f217-11f1-b9c8-000c2990786b/roslaunch-ubuntu-409.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim/launch/hri.launch
+[1mstarted roslaunch server http://127.0.0.1:33811/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /hri_asr/audio_inbox: /home/hiwonder/je...
+ * /hri_asr/backend: vosk
+ * /hri_asr/vosk_root: /tmp/jethexa-phas...
+ * /hri_manager/event_confidence: 0.75
+ * /hri_manager/event_freshness: 2.0
+ * /hri_manager/repeat_cooldown: 3.0
+ * /hri_manager/report_boolean_hazards: True
+ * /hri_manager/responses/acquired: Hello, I can see ...
+ * /hri_manager/responses/caregiver: Let's ask a grown...
+ * /hri_manager/responses/hazard: Let's pause here....
+ * /hri_manager/responses/hello: Hello! It is nice...
+ * /hri_manager/responses/initial: Hello. I am here ...
+ * /hri_manager/responses/quiet: Okay. I will be q...
+ * /hri_manager/responses/reacquired: Hello again.
+ * /hri_manager/responses/risky_action: Let's take a litt...
+ * /hri_manager/responses/song: Here is a little ...
+ * /hri_manager/responses/stop: Okay. I will be q...
+ * /hri_manager/responses/thanks: You are welcome.
+ * /hri_manager/speech_confidence: 0.02
+ * /hri_manager/speech_freshness: 6.0
+ * /hri_manager/vosk_confidence: 0.65
+ * /hri_manager/warning_cooldown: 4.0
+ * /hri_recorder/output: /home/hiwonder/je...
+ * /hri_tts/alsa_device: default
+ * /hri_tts/output: /home/hiwonder/je...
+ * /hri_tts/playback_mode: clocked_file
+ * /hri_tts/rate: 155
+ * /hri_tts/volume: 80
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+
+NODES
+  /
+    hri_asr (toddler_sim/hri_asr.py)
+    hri_manager (toddler_sim/hri_manager.py)
+    hri_recorder (toddler_sim/hri_recorder.py)
+    hri_tts (toddler_sim/hri_tts.py)
+
+[1mROS_MASTER_URI=http://127.0.0.1:23325[0m
+]2;/home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim/launch/hri.launch http://127.0.0.1:23325
+[1mprocess[hri_manager-1]: started with pid [502][0m
+[1mprocess[hri_tts-2]: started with pid [505][0m
+[1mprocess[hri_asr-3]: started with pid [507][0m
+[1mprocess[hri_recorder-4]: started with pid [510][0m
+[hri_asr-3] killing on exit
+[hri_recorder-4] killing on exit
+[hri_tts-2] killing on exit
+[hri_manager-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

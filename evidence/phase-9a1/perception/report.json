@@ -1,0 +1,9 @@
+{
+  "case": "perception",
+  "complete": true,
+  "active_before": true,
+  "recovery": "no_restart_after_publication_restored",
+  "late_samples": 6,
+  "late_nonzero": 0,
+  "cancelled_active_goal": true
+}

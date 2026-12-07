@@ -1,0 +1,98 @@
+[
+  {
+    "case": "valid",
+    "expected": "synthetic_metric_forwarded",
+    "complete": true
+  },
+  {
+    "case": "missing_source_frame",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "invalid_number",
+    "expected": "invalid_metric",
+    "complete": true
+  },
+  {
+    "case": "wrong_coordinate_frame",
+    "expected": "invalid_metric",
+    "complete": true
+  },
+  {
+    "case": "unresolved_camera_tf",
+    "expected": "invalid_metric",
+    "complete": true
+  },
+  {
+    "case": "stale",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "future",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "confidence",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "different_id",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "valid_reacquisition",
+    "expected": "synthetic_metric_forwarded",
+    "complete": true
+  },
+  {
+    "case": "same_stamp_conflict",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "identity_switch",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "intermittent_visibility",
+    "expected": "target_not_visible",
+    "complete": true
+  },
+  {
+    "case": "image_only",
+    "expected": "image_only",
+    "complete": true
+  },
+  {
+    "case": "neither_roi_nor_metric",
+    "expected": "invalid_image_roi",
+    "complete": true
+  },
+  {
+    "case": "position_uncertainty",
+    "expected": "invalid_metric",
+    "complete": true
+  },
+  {
+    "case": "unhealthy_perception",
+    "expected": "invalid_target",
+    "complete": true
+  },
+  {
+    "case": "negative_health_recovery",
+    "expected": "synthetic_metric_forwarded",
+    "complete": true
+  },
+  {
+    "case": "caregiver_receipt",
+    "complete": true,
+    "event_id": "handover-hazard",
+    "latency_s": 0.013941526
+  }
+]

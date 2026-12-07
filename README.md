@@ -390,3 +390,7 @@ Phase 8 adds offline speech commands and WAV synthesis, prioritized responses, a
 The integrated reference, stationary, CV interface, offline HRI and disarmed Gazebo modes preserve the Phase 3 motion limitations. Use a separate loopback master for each mode.
 
 [Integrated architecture and results](PHASE9A_REPORT.md) · [Personal demonstration](PHASE9A_DEMO.md) · [Recorded attempts](evidence/phase-9a/attempts.csv)
+
+## Phase 9A.1 integration readiness
+
+[Team handover and regression scope](PHASE9A1_HANDOVER.md) · [Deployment and dependency inventory](docs/phase-9a1/DEPLOYMENT.md) · [Failure recovery matrix](docs/phase-9a1/RECOVERY_MATRIX.md)

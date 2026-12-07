@@ -1,0 +1,36 @@
+NOTICE: Could not determine the width of the terminal. A default width of 80 will be used. This warning will only be printed once.
+--------------------------------------------------------------------------------
+Profile:                     default
+Extending:          [cached] /home/hiwonder/jethexa_vm/phase-9a-ws/install:/tmp/jethexa-phase6-ros/devel:/tmp/jethexa-phase5-ros/devel:/tmp/jethexa-phase4-ros/devel:/home/hiwonder/jethexa_vm/devel:/opt/ros/melodic
+Workspace:                   /home/hiwonder/jethexa_vm/phase-9a1-ws
+--------------------------------------------------------------------------------
+Build Space:        [exists] /home/hiwonder/jethexa_vm/phase-9a1-ws/build
+Devel Space:        [exists] /home/hiwonder/jethexa_vm/phase-9a1-ws/devel
+Install Space:      [exists] /home/hiwonder/jethexa_vm/phase-9a1-ws/install
+Log Space:          [exists] /home/hiwonder/jethexa_vm/phase-9a1-ws/logs
+Source Space:       [exists] /home/hiwonder/jethexa_vm/phase-9a1-ws/src
+DESTDIR:            [unused] None
+--------------------------------------------------------------------------------
+Devel Space Layout:          linked
+Install Space Layout:        merged
+--------------------------------------------------------------------------------
+Additional CMake Args:       -DCMAKE_BUILD_TYPE=Release
+Additional Make Args:        -j2
+Additional catkin Make Args: None
+Internal Make Job Server:    True
+Cache Job Environments:      False
+--------------------------------------------------------------------------------
+Whitelisted Packages:        None
+Blacklisted Packages:        None
+--------------------------------------------------------------------------------
+Workspace configuration appears valid.
+--------------------------------------------------------------------------------
+[build] Found '1' packages in 0.0 seconds.                                     
+Starting >>> toddler_sim               
+Finished <<< toddler_sim                [ 52.5 seconds ]
+[build] Summary: All 1 packages succeeded!
+[build] Ignored: None.
+[build] Warnings: None.
+[build] Abandoned: No packages were abandoned.
+[build] Failed: No packages failed.
+[build] Runtime: 52.5 seconds total.

@@ -1,0 +1,9 @@
+{
+  "case": "delayed_start",
+  "complete": true,
+  "active_before": true,
+  "recovery": "delayed_initial_start",
+  "late_samples": 12,
+  "late_nonzero": 0,
+  "cancelled_active_goal": true
+}

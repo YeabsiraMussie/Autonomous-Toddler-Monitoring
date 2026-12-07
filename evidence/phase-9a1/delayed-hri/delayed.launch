@@ -1,0 +1,36 @@
+<launch>
+  <arg default="virtual" doc="stationary, virtual, visualization, cv, or hri" name="mode" />
+  <arg default="realistic" name="world" />
+  <arg default="false" name="gui" />
+  <arg default="false" name="rviz" />
+  <arg default="true" name="dashboard" />
+  <arg default="18090" name="dashboard_port" />
+  <arg default="vosk" name="asr_backend" />
+  <arg default="/tmp/jethexa-phase8-vosk" name="vosk_root" />
+  <arg default="default" name="alsa_device" />
+  <arg default="/tmp/phase9a-output" name="output" />
+  <arg default="/tmp/phase9a-inbox" name="audio_inbox" />
+  <arg default="clocked_file" name="playback_mode" />
+  <arg name="reference" value="$(eval {'stationary':True,'virtual':True,'visualization':False,'cv':True,'hri':False}[arg('mode')])" />
+  <param name="/phase9a/mode" value="$(arg mode)" />
+  <param name="/phase9a/jethexa_disarmed" value="true" />
+  <include file="$(find toddler_sim)/launch/following_reference.launch" if="$(arg reference)">
+    <arg name="world" value="$(arg world)" />
+    <arg name="hold" value="$(eval arg('mode') != 'virtual')" />
+    <arg name="observation_only" value="$(eval arg('mode') != 'virtual')" />
+    <arg name="synthetic" value="$(eval arg('mode') != 'cv')" />
+    <arg name="rviz" value="$(arg rviz)" />
+  </include>
+  <include file="$(find toddler_sim)/launch/navigation.launch" if="$(eval arg('mode') == 'visualization')">
+    <arg name="world" value="$(arg world)" />
+    <arg name="gui" value="$(arg gui)" />
+    <arg name="rviz" value="$(arg rviz)" />
+  </include>
+  <node name="phase9a_adapter" output="screen" pkg="toddler_sim" type="phase9a_adapter.py" />
+  <node name="phase9a_console" output="screen" pkg="toddler_sim" type="phase9a_console.py">
+    <param name="dashboard" value="$(arg dashboard)" />
+    <param name="port" value="$(arg dashboard_port)" />
+    <param name="package_root" value="$(find toddler_sim)" />
+    <param name="output" value="$(arg output)" />
+  </node>
+</launch>

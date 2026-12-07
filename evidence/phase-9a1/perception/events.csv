@@ -1,0 +1,10 @@
+stamp,case,event,x,y,visible,vx,id,silent,code
+1796631013.0561945,anchor,control,1.0,0.0,True,,,,
+1796631014.0253394,approach,control,,,,0.14,,,
+1796631015.0805366,approach,goal,0.13089038116042495,1.2246467991473532e-16,,,phase7-75d568074fe94f8f95950c59abb7e725,,
+1796631016.0485275,settle,control,,,,0.0,,,
+1796631016.2698083,publisher-silence,control,,,,,,True,
+1796631016.6406527,publisher-silence,cancel,,,,,phase7-75d568074fe94f8f95950c59abb7e725,,
+1796631016.8485632,publisher-silence,result,,,,,phase7-75d568074fe94f8f95950c59abb7e725,,2
+1796631017.6913207,publisher-restored,control,,,True,,,False,
+1796631018.2504146,publisher-restored,goal,0.28328557291999457,1.2246467991473532e-16,,,phase7-29d60290533747b1b1325a0f13680d8e,,
