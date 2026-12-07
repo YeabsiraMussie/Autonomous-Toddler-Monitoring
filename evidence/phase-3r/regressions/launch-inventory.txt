@@ -1,0 +1,8 @@
+baseline 0
+playroom 0
+realistic_playroom 0
+mapping 0
+localization 0
+navigation 0
+following_reference 0
+hri_reference 0

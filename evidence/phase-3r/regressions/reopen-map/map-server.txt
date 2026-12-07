@@ -1,0 +1,2 @@
+[ INFO] [1796623229.810234542]: Loading map from image "/home/hiwonder/jethexa_vm/phase-3r-motion-repair/evidence/phase-3r/regressions/stationary/mapping/data/final.pgm"
+[ INFO] [1796623229.817323624]: Read a 224 X 192 map @ 0.050 m/cell

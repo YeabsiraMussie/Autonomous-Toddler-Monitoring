@@ -1,0 +1,5 @@
+[31mRLException: multiple files named [baseline.launch] in package [toddler_sim]:
+- /home/hiwonder/jethexa_vm/phase-3r-ws/install/share/toddler_sim/launch/baseline.launch
+- /home/hiwonder/jethexa_vm/phase-3r-motion-repair/launch/baseline.launch
+Please specify full path instead[0m
+[31mThe traceback for the exception was written to the log file[0m

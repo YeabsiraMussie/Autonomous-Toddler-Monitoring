@@ -1,0 +1,137 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+... logging to /home/hiwonder/jethexa_vm/phase-3r-motion-repair/evidence/phase-3r/development/adapted-fwd/ros/log/370a4424-f202-11f1-b9c8-000c2990786b/roslaunch-ubuntu-188.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/phase-3r-motion-repair/launch/baseline.launch
+[1mstarted roslaunch server http://127.0.0.1:43273/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /gazebo/enable_ros_network: True
+ * /jethexa/coxa_joint_LF_position_controller/joint: coxa_joint_LF
+ * /jethexa/coxa_joint_LF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LM_position_controller/joint: coxa_joint_LM
+ * /jethexa/coxa_joint_LM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_LR_position_controller/joint: coxa_joint_LR
+ * /jethexa/coxa_joint_LR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_LR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RF_position_controller/joint: coxa_joint_RF
+ * /jethexa/coxa_joint_RF_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RF_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RM_position_controller/joint: coxa_joint_RM
+ * /jethexa/coxa_joint_RM_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RM_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/coxa_joint_RR_position_controller/joint: coxa_joint_RR
+ * /jethexa/coxa_joint_RR_position_controller/pid/d: 170.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i: 0.0006
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/coxa_joint_RR_position_controller/pid/p: 1350.0
+ * /jethexa/coxa_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LF_position_controller/joint: femur_joint_LF
+ * /jethexa/femur_joint_LF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LM_position_controller/joint: femur_joint_LM
+ * /jethexa/femur_joint_LM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_LR_position_controller/joint: femur_joint_LR
+ * /jethexa/femur_joint_LR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_LR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RF_position_controller/joint: femur_joint_RF
+ * /jethexa/femur_joint_RF_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RF_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RM_position_controller/joint: femur_joint_RM
+ * /jethexa/femur_joint_RM_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RM_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RM_position_controller/type: effort_controller...
+ * /jethexa/femur_joint_RR_position_controller/joint: femur_joint_RR
+ * /jethexa/femur_joint_RR_position_controller/pid/d: 120.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i: 0.0008
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/femur_joint_RR_position_controller/pid/p: 1300.0
+ * /jethexa/femur_joint_RR_position_controller/type: effort_controller...
+ * /jethexa/joint_state_controller/publish_rate: 100
+ * /jethexa/joint_state_controller/type: joint_state_contr...
+ * /jethexa/tibia_joint_LF_position_controller/joint: tibia_joint_LF
+ * /jethexa/tibia_joint_LF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LM_position_controller/joint: tibia_joint_LM
+ * /jethexa/tibia_joint_LM_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LM_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LM_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_LR_position_controller/joint: tibia_joint_LR
+ * /jethexa/tibia_joint_LR_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_LR_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_LR_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RF_position_controller/joint: tibia_joint_RF
+ * /jethexa/tibia_joint_RF_position_controller/pid/d: 66.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i: 0.001
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_max: 1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/i_clamp_min: -1000.0
+ * /jethexa/tibia_joint_RF_position_controller/pid/p: 1250.0
+ * /jethexa/tibia_joint_RF_position_controller/type: effort_controller...
+ * /jethexa/tibia_joint_RM_position_controller/joint: tibia_joint_RM
+ * /jethexa/tibia_joint_RM_position_controller/pid/d: 66.0
+ * terminate called after throwing an instance of 'boost::filesystem::filesystem_error'
+  what():  boost::filesystem::create_directory: Read-only file system: "/home/hiwonder/.gazebo/server-15586"
+Aborted (core dumped)
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+[31m[gazebo-2] process has died [pid 227, exit code 134, cmd /opt/ros/melodic/lib/gazebo_ros/gzserver -e ode /home/hiwonder/jethexa_vm/src/jethexa_gazebo/worlds/jethexa.world __name:=gazebo __log:=/home/hiwonder/jethexa_vm/phase-3r-motion-repair/evidence/phase-3r/development/adapted-fwd/ros/log/370a4424-f202-11f1-b9c8-000c2990786b/gazebo-2.log].
+log file: /home/hiwonder/jethexa_vm/phase-3r-motion-repair/evidence/phase-3r/development/adapted-fwd/ros/log/370a4424-f202-11f1-b9c8-000c2990786b/gazebo-2*.log[0m
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+Simulation gait: skipping privileged renice

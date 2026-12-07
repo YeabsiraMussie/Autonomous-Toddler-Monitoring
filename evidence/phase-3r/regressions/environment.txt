@@ -1,0 +1,9 @@
+Ubuntu 18.04.6 LTS
+ROS Melodic
+Gazebo Classic 9.0.0
+Catkin tools 0.6.1
+Python 3.6.9
+Private install overlay /home/hiwonder/jethexa_vm/phase-3r-ws/install
+Underlays /tmp/jethexa-phase6-ros/devel, /tmp/jethexa-phase5-ros/devel, /tmp/jethexa-phase4-ros/devel, /home/hiwonder/jethexa_vm/devel, /opt/ros/melodic
+VMware periodic synchronization disabled, systemd-timesyncd active
+Gazebo 9 console logs attempted to write to the external pre-existing port-named directories. Restriction on creating a new directory caused some startup aborts. The affected trials remain in the attempt log.

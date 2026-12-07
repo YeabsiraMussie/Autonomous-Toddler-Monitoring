@@ -1,0 +1,7 @@
+native-fwd 0
+adapted-fwd preflight-failed
+supervised-fwd preflight-failed
+native-lateral preflight-failed
+adapted-lateral preflight-failed
+supervised-lateral preflight-failed
+guarded-proof preflight-failed

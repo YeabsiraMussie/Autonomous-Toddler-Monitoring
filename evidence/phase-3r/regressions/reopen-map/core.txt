@@ -1,0 +1,30 @@
+... logging to /home/hiwonder/jethexa_vm/phase-3r-motion-repair/evidence/phase-3r/regressions/reopen-map/ros/log/7f22ed1e-f203-11f1-b9c8-000c2990786b/roslaunch-ubuntu-19.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;roscore
+[1mstarted roslaunch server http://127.0.0.1:41937/[0m
+ros_comm version 1.14.13
+
+
+SUMMARY
+========
+
+PARAMETERS
+ * /rosdistro: melodic
+ * /rosversion: 1.14.13
+
+NODES
+
+auto-starting new master
+[1mprocess[master]: started with pid [41][0m
+[1mROS_MASTER_URI=http://127.0.0.1:18875/[0m
+]2;roscore http://127.0.0.1:18875/
+[1msetting /run_id to 7f22ed1e-f203-11f1-b9c8-000c2990786b[0m
+[1mprocess[rosout-1]: started with pid [55][0m
+started core service [/rosout]
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -1,0 +1,37 @@
+suite,attempt,status,actual_planar_mean_m_s,angular_error_rad,authorization_latched,clock_reset_latched,command_lateral_m,command_longitudinal_m,command_rtf,command_yaw_rad,completed,confirmed,error,explicit_gate,fresh_joint_samples_after_reset,linear_error_m,mode,motion_applied,reset_rejected,residual_leg_excursion_rad,residual_yaw_rad,stable,stop_path_m,stop_sim_s,stop_wall_s
+clock-proof,clock,exit-not-captured,,,,,,,,,,,,,,,,,,,,,,,
+clock-retry,clock,0,,,True,True,,,,,True,False,,,0,,clock_reset,True,True,,,,,,
+controller-proof,controller,0,,0.013896866367667071,True,,,,0.5554464542239288,,True,False,,,,0.015936482888744483,controller_fault,True,,0.798164610382349,0.09057918396859788,True,,,
+development,adapted-fwd,exit-not-captured,,,,,,,,,,,,,,,,,,,,,,,
+development,native-fwd,1,,,,,,,,,False,,"RuntimeError('Timed out waiting for Gazebo feedback',)",,,,forward,,,,,,,,
+flat-check,adapted-fwd,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+flat-check,adapted-lateral,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+flat-check,native-fwd,1,,,,,,,,,False,,"RuntimeError('Timed out waiting for Gazebo feedback',)",,,,forward,,,,,,,,
+flat-check,native-lateral,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+flat-check,supervised-fwd,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+flat-check,supervised-lateral,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+gazebo-check,fwd,0,,0.006382943123164701,,,,,0.47410876097326676,,True,True,,False,,0.010943463469228547,forward,True,,0.36658578535222475,0.0842330960160064,True,0.04587373824254762,1.7199999999999704,2.5186081690044375
+manufacturer,adapted-fwd,1,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer,adapted-lateral,exit-not-captured,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer,native-fwd,1,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer,native-lateral,1,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer,supervised-fwd,1,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer-retry,adapted-fwd,1,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer-retry,native-fwd,1,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer-retry,native-lateral,exit-not-captured,,,,,,,,,,,,,,,,,,,,,,,
+manufacturer-retry,supervised-fwd,1,,,,,,,,,,,,,,,,,,,,,,,
+matched,adapted-fwd,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+matched,adapted-lateral,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+matched,guarded-proof,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+matched,native-fwd,0,0.020589969722374497,0.011356765120574892,,,-0.006714500466750013,-0.012985649470247563,,-0.01151542944234424,True,True,,False,,0.01145855449249797,forward,,,0.6486507235571359,0.09703941010727393,True,0.15149579777604644,3.769999999999982,4.0549514570011524
+matched,native-lateral,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+matched,supervised-fwd,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+matched,supervised-lateral,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+matched-adapted,adapted-fwd,0,0.020181727954429914,0.02356214477236152,,,0.00253014843932208,0.01451377487080593,,-0.015796993896555728,True,True,,False,,0.01011547785003154,forward,,,0.32150136302781274,0.07034074818587885,True,0.04183357059205518,2.0,2.507831606999389
+matched-supervised,supervised-fwd,0,,0.01925367576923836,,,,,0.7794426767239025,,True,True,,False,,0.004996554799834684,forward,True,,0.45095116408207847,0.06138398197196403,True,0.06554354289153888,1.9599999999999795,2.5915137470001355
+pause-proof,pause,0,,0.00223392769262154,,,,,0.6454966927852532,,True,True,,False,,0.00924351400476222,pause,True,,0.36439195446943007,0.0939828771516573,True,0.04305915539067327,1.67,3.231442556992988
+realistic-check,realistic-controller,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+realistic-check,realistic-fwd,0,,0.04380558903733345,,,,,0.4744248839993713,,True,True,,False,,0.020574478442577225,forward,True,,0.45122506484737723,0.09697140080125233,True,0.07084215967889518,1.8599999999999994,5.028494156998931
+realistic-check,realistic-pause,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+realistic-check,realistic-rollback,preflight-failed,,,,,,,,,,,,,,,,,,,,,,,
+restart-proof,restart,0,,0.0005913920760767244,,,,,0.928979700415011,,True,True,,True,,0.00589420357384824,recovery_check,True,,0.33781057880765264,0.11216215838928977,True,0.029120765870551735,1.13,1.391445183995529

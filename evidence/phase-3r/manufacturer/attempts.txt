@@ -1,0 +1,4 @@
+native-fwd 1
+adapted-fwd 1
+supervised-fwd 1
+native-lateral 1

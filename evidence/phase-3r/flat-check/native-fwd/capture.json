@@ -1,0 +1,7 @@
+{
+  "adapted": false,
+  "completed": false,
+  "duration": 0.7,
+  "error": "RuntimeError('Timed out waiting for Gazebo feedback',)",
+  "mode": "forward"
+}

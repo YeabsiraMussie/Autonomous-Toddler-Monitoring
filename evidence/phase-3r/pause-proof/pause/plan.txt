@@ -1,0 +1,1 @@
+pause,realistic,pause,.7

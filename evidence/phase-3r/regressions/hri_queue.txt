@@ -1,0 +1,8 @@
+test_bounded_queue_and_priority_eviction (__main__.Queue) ... ok
+test_duplicate_and_escalation (__main__.Queue) ... ok
+test_expiry_and_scoped_cancellation (__main__.Queue) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK

@@ -1,0 +1,4 @@
+realistic-fwd 0
+realistic-pause preflight-failed
+realistic-rollback preflight-failed
+realistic-controller preflight-failed

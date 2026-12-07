@@ -1,0 +1,2 @@
+# Local ROS process logs remain on the VM. Preserve requested trial captures and client/launch logs.
+**/ros/

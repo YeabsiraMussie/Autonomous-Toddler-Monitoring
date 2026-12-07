@@ -1,0 +1,4 @@
+dispatch_sim_s N 25 median 0.0 maximum 0.06
+drain_sim_s N 25 median 0.68 maximum 1.49
+stance_to_still_sim_s N 25 median 1.05 maximum 1.6
+still_to_idle_sim_s N 25 median 0.46 maximum 0.51

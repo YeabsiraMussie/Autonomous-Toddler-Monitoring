@@ -1,0 +1,7 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+/gazebo
+/urdf_spawner
+/jethexa/controller_spawner
+/robot_state_publisher
+/jethexa_controller
+/jethexa_controller/jethexa_tf
