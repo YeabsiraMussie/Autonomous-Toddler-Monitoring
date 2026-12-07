@@ -1,0 +1,218 @@
+[
+  {
+    "attempt": "A-real",
+    "command_lateral_m": -0.00037471298107611046,
+    "command_progress_m": 0.007059649178539049,
+    "confirmed": true,
+    "contact_messages": {
+      "LF": 666,
+      "LM": 661,
+      "LR": 670,
+      "RF": 684,
+      "RM": 700,
+      "RR": 686
+    },
+    "exit": "0",
+    "gait_drain_sim_s": 0.5100000000000007,
+    "last_fast_joints": [
+      [
+        "femur_joint_LF",
+        1.54
+      ],
+      [
+        "femur_joint_RM",
+        1.4000000000000004
+      ],
+      [
+        "femur_joint_LR",
+        1.2200000000000006
+      ]
+    ],
+    "motion_applied": true,
+    "peak_body_tilt_rad": 0.017200479753916528,
+    "peak_target_jump_rad": 0.09599121612871397,
+    "phase_proxy_active_odom_samples": 31,
+    "post_request_median_tracking_error_rad": 0.002551400812914495,
+    "stationarity_after_standing_sim_s": 1.0499999999999998,
+    "stop_m": 0.03734081464385434,
+    "stop_sim_s": 1.5500000000000007,
+    "stop_wall_s": 2.2543657409987645
+  },
+  {
+    "attempt": "A-simple",
+    "command_lateral_m": 0.0014690524095322703,
+    "command_progress_m": 0.0139601706212648,
+    "confirmed": true,
+    "contact_messages": {
+      "LF": 655,
+      "LM": 632,
+      "LR": 648,
+      "RF": 674,
+      "RM": 677,
+      "RR": 675
+    },
+    "exit": "0",
+    "gait_drain_sim_s": 0.33999999999999986,
+    "last_fast_joints": [
+      [
+        "femur_joint_RM",
+        1.2199999999999998
+      ],
+      [
+        "femur_joint_LF",
+        1.1600000000000001
+      ],
+      [
+        "tibia_joint_LR",
+        1.1600000000000001
+      ]
+    ],
+    "motion_applied": true,
+    "peak_body_tilt_rad": 0.015545425200912757,
+    "peak_target_jump_rad": 0.09599121612871397,
+    "phase_proxy_active_odom_samples": 32,
+    "post_request_median_tracking_error_rad": 0.002147634708470625,
+    "stationarity_after_standing_sim_s": 0.9199999999999999,
+    "stop_m": 0.02629656397124495,
+    "stop_sim_s": 1.2599999999999998,
+    "stop_wall_s": 2.423463230006746
+  },
+  {
+    "analysis": "No stop marker",
+    "attempt": "B-real",
+    "exit": "1",
+    "first_latch": "feedback_fault",
+    "first_nonfinite_body_sim_s": 1.98,
+    "first_nonfinite_joint_stamp_s": 1.98
+  },
+  {
+    "analysis": "No raw capture",
+    "attempt": "B-simple",
+    "exit": "1"
+  },
+  {
+    "analysis": "No stop marker",
+    "attempt": "B-simple-retry",
+    "exit": "1",
+    "first_latch": "feedback_fault",
+    "first_nonfinite_body_sim_s": 1.8,
+    "first_nonfinite_joint_stamp_s": 1.77
+  },
+  {
+    "attempt": "C-long",
+    "command_lateral_m": -0.002537145386557151,
+    "command_progress_m": 0.020961669341773792,
+    "confirmed": true,
+    "contact_messages": {
+      "LF": 683,
+      "LM": 655,
+      "LR": 694,
+      "RF": 695,
+      "RM": 715,
+      "RR": 694
+    },
+    "exit": "0",
+    "gait_drain_sim_s": 0.34999999999999964,
+    "last_fast_joints": [
+      [
+        "coxa_joint_LM",
+        1.04
+      ],
+      [
+        "coxa_joint_RM",
+        1.04
+      ],
+      [
+        "femur_joint_LR",
+        0.9900000000000002
+      ]
+    ],
+    "motion_applied": true,
+    "peak_body_tilt_rad": 0.015453038944051627,
+    "peak_target_jump_rad": 0.26504969725807903,
+    "phase_proxy_active_odom_samples": 69,
+    "post_request_median_tracking_error_rad": 0.0021349571844246906,
+    "stationarity_after_standing_sim_s": 0.7000000000000002,
+    "stop_m": 0.022851597449518587,
+    "stop_sim_s": 1.0499999999999998,
+    "stop_wall_s": 2.5280569629976526
+  },
+  {
+    "attempt": "C-real",
+    "command_lateral_m": 0.004924124146238426,
+    "command_progress_m": 0.010994950104880278,
+    "confirmed": true,
+    "contact_messages": {
+      "LF": 698,
+      "LM": 691,
+      "LR": 704,
+      "RF": 733,
+      "RM": 724,
+      "RR": 722
+    },
+    "exit": "0",
+    "gait_drain_sim_s": 0.29000000000000004,
+    "last_fast_joints": [
+      [
+        "femur_joint_RM",
+        1.12
+      ],
+      [
+        "femur_joint_LF",
+        1.0600000000000005
+      ],
+      [
+        "tibia_joint_LF",
+        1.0600000000000005
+      ]
+    ],
+    "motion_applied": true,
+    "peak_body_tilt_rad": 0.016093566667756826,
+    "peak_target_jump_rad": 0.26504969725807903,
+    "phase_proxy_active_odom_samples": 34,
+    "post_request_median_tracking_error_rad": 0.002343714158516197,
+    "stationarity_after_standing_sim_s": 0.8300000000000001,
+    "stop_m": 0.01813717840586183,
+    "stop_sim_s": 1.12,
+    "stop_wall_s": 1.5742439640016528
+  },
+  {
+    "attempt": "C-simple",
+    "command_lateral_m": 0.0016134142950362646,
+    "command_progress_m": 0.011893877790210975,
+    "confirmed": true,
+    "contact_messages": {
+      "LF": 684,
+      "LM": 660,
+      "LR": 671,
+      "RF": 682,
+      "RM": 685,
+      "RR": 672
+    },
+    "exit": "0",
+    "gait_drain_sim_s": 0.2999999999999998,
+    "last_fast_joints": [
+      [
+        "femur_joint_RM",
+        1.1900000000000004
+      ],
+      [
+        "femur_joint_LF",
+        1.1500000000000004
+      ],
+      [
+        "tibia_joint_RM",
+        1.0899999999999999
+      ]
+    ],
+    "motion_applied": true,
+    "peak_body_tilt_rad": 0.013431714935532739,
+    "peak_target_jump_rad": 0.09599121612871397,
+    "phase_proxy_active_odom_samples": 31,
+    "post_request_median_tracking_error_rad": 0.002226955358166083,
+    "stationarity_after_standing_sim_s": 0.9100000000000001,
+    "stop_m": 0.021573205206352947,
+    "stop_sim_s": 1.2000000000000002,
+    "stop_wall_s": 2.2836498279939406
+  }
+]

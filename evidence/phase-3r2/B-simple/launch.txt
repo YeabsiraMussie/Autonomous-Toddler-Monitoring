@@ -1,0 +1,7 @@
+[31mRLException: unused args [experimental_standing_blend] for include of [/home/hiwonder/jethexa_vm/phase-3r2-ws/install/share/toddler_sim/launch/gait.launch][0m
+[31mThe traceback for the exception was written to the log file[0m
+... logging to /home/hiwonder/jethexa_vm/phase-3r2-ws/src/toddler_sim/evidence/phase-3r2/B-simple/ros/log/7bd85304-f205-11f1-b9c8-000c2990786b/roslaunch-ubuntu-1761.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/hiwonder/jethexa_vm/phase-3r2-ws/src/toddler_sim/launch/fidelity_trial.launch

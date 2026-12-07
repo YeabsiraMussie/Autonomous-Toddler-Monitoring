@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 556, in <module>
+    main()
+  File "scripts/qualify_motion.py", line 529, in main
+    wait_for(sim_configured, 15, 'simulation time parameter')
+  File "/home/hiwonder/jethexa_vm/phase-3r2-ws/src/toddler_sim/scripts/measure_motion.py", line 92, in wait_for
+    raise RuntimeError('Timed out waiting for ' + description)
+RuntimeError: Timed out waiting for simulation time parameter

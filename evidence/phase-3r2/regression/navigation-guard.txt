@@ -1,0 +1,12 @@
+test_exact_bounds_and_nonfinite (__main__.Validation) ... ok
+test_expired_and_invalid_freshness (__main__.Validation) ... ok
+test_goal_hazard_and_direction (__main__.Validation) ... ok
+test_path_and_pose_validity (__main__.Validation) ... ok
+test_rotation_and_map_edge (__main__.Validation) ... ok
+test_swept_obstacle_between_clear_endpoints (__main__.Validation) ... ok
+test_valid (__main__.Validation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.018s
+
+OK

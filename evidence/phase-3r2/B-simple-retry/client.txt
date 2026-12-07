@@ -1,0 +1,16 @@
+[ERROR] [1796625455.015638, 1.790000]: bad callback: <bound method Capture.model of <__main__.Capture object at 0x7fe6bae94f98>>
+Traceback (most recent call last):
+  File "/opt/ros/melodic/lib/python2.7/dist-packages/rospy/topics.py", line 750, in _invoke_callback
+    cb(msg)
+  File "scripts/qualify_motion.py", line 128, in model
+    math.sqrt(v.angular.x**2 + v.angular.y**2 + v.angular.z**2),
+OverflowError: (34, 'Numerical result out of range')
+
+Traceback (most recent call last):
+  File "scripts/qualify_motion.py", line 556, in <module>
+    main()
+  File "scripts/qualify_motion.py", line 539, in main
+    trial(args, capture, result)
+  File "scripts/qualify_motion.py", line 367, in trial
+    raise RuntimeError('Manual authorization failed')
+RuntimeError: Manual authorization failed

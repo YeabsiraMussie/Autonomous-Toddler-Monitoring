@@ -1,0 +1,11 @@
+/navigation_guard
+/map_server
+/navigation_reference
+/navigation_map
+/move_base
+/following
+/synthetic_target
+/hri_manager
+/hri_tts
+/hri_asr
+/hri_recorder

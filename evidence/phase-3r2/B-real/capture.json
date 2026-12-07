@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "duration": 0.7,
+  "error": "RuntimeError('Expected a fresh spawn near the origin',)",
+  "guest_load_start": 26.38,
+  "initial_heading_rad": 0.0,
+  "mode": "forward"
+}

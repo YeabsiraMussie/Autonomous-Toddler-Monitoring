@@ -1,0 +1,2 @@
+Loopback TCP port 11311 is available
+Simulation preflight could not bind loopback TCP: [Errno 98] Address already in use

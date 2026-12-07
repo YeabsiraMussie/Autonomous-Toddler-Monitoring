@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "duration": 0.7,
+  "error": "RuntimeError('Manual authorization failed',)",
+  "guest_load_start": 17.86,
+  "initial_heading_rad": 0.0,
+  "mode": "forward"
+}

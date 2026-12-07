@@ -1,0 +1,2 @@
+[ INFO] [1796625575.298245308]: Loading map from image "/home/hiwonder/jethexa_vm/phase-3r2-ws/src/toddler_sim/evidence/phase-3r2/regression/stationary/mapping/data/final.pgm"
+[ INFO] [1796625575.315768643]: Read a 224 X 192 map @ 0.050 m/cell

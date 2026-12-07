@@ -1,0 +1,29 @@
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.QZsvVW: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.Mdhmlh: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.1GUKhw: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.0OnwtD: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.IrK5QM: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.Y0rWNL: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.rrQPFS: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.kvNFOX: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.BE8LB5: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.YZfw59: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.zbApyi: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.bqs3rp: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.TPUW5z: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.ngYj2F: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.G68qJR: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.pCEuiS: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.DLGMi1: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.6jyxhb: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.9DJihq: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.dgMm8F: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.3yJTDP: Read-only file system
+[rospack] Unable to create temporary cache file /home/hiwonder/.ros/.rospack_cache.ecFtZV: Read-only file system
+/gazebo
+/urdf_spawner
+/jethexa/controller_spawner
+/robot_state_publisher
+/jethexa_controller
+/jethexa_controller/jethexa_tf
+/gazebo_reference_odom
