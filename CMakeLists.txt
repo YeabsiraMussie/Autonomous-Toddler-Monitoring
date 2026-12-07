@@ -9,6 +9,7 @@ install(PROGRAMS scripts/hri_asr.py scripts/hri_manager.py scripts/hri_tts.py sc
                  scripts/mapping_trial.py scripts/evaluate_mapping.py scripts/localization_trial.py scripts/navigation_scan.py scripts/navigation_guard.py
                  scripts/evaluate_navigation.py scripts/measure_footprint.py scripts/navigation_map.py scripts/navigation_trial.py scripts/navigation_reference.py scripts/localization_scan_mask.py scripts/evaluate_localization.py
                  scripts/measure_motion.py scripts/qualify_motion.py scripts/summarize_phase3.py
+                 scripts/fidelity_model.py
                  scripts/stance_odometry.py scripts/evaluate_qualification.py
                  scripts/replay_scan_odometry.py scripts/analyze_envelope.py scripts/check_scan.py scripts/check_ports.py scripts/monitor_experiment.py
         DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})

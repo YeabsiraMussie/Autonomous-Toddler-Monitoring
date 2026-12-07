@@ -50,6 +50,53 @@ class SimulationROS:
             pass
 
 
+class StandingBlend:
+    """Optional simulation experiment through the vendor's existing pose setter."""
+
+    def __init__(self, controller, duration):
+        self.controller = controller
+        self.duration = duration
+        self.last_pose = None
+        self.active = False
+        self.next_sim = 0.0
+        self.apply_pose = controller.set_pose_base
+        controller.set_pose_base = self.record_pose
+
+    def record_pose(self, pose, duration, pseudo=False, update_pose=False):
+        self.apply_pose(pose, duration, pseudo=pseudo, update_pose=update_pose)
+        if not pseudo:
+            self.last_pose = tuple(map(tuple, pose))
+
+    def start(self, sim):
+        self.origin = self.last_pose
+        self.goal = build_in_pose.DEFAULT_POSE
+        # Only interpolate a near-support pose at the completed gait boundary.
+        if self.origin is None or len(self.origin) != len(self.goal):
+            rospy.loginfo('Standing blend refused: no complete last actuated pose')
+            return False
+        vertical = [abs(leg[2] - goal[2]) for leg, goal in zip(self.origin, self.goal)]
+        if not all(math.isfinite(delta) and delta <= 5.0 for delta in vertical):
+            rospy.loginfo('Standing blend refused: vertical offsets in mm %s', vertical)
+            return False
+        self.start_sim = self.next_sim = sim
+        self.active = True
+        self.step(sim)
+        return True
+
+    def step(self, sim):
+        if sim + 1e-9 < self.next_sim:
+            return
+        fraction = min(1.0, max(0.0, (sim - self.start_sim) / self.duration))
+        weight = fraction * fraction * (3.0 - 2.0 * fraction)
+        pose = tuple(tuple(a + (b - a) * weight for a, b in zip(leg, goal))
+                     for leg, goal in zip(self.origin, self.goal))
+        # Preserve the manufacturer approach to inverse kinematics and joint publishing.
+        self.controller.set_pose(pose, build_in_pose.DEFAULT_POSE_TRANSFORM, .02)
+        self.next_sim = sim + .02
+        self.active = fraction < 1.0
+
+
+
 class Supervisor:
     def __init__(self):
         self.lock = threading.RLock()
@@ -96,6 +143,8 @@ class Supervisor:
         if not 25 <= height <= 40:
             raise ValueError('Simulation gait lift must be between 25 and 40 mm')
         self.controller.cmd_height = height
+        self.standing_blend = (StandingBlend(self.controller, self.settle)
+                               if rospy.get_param('~experimental_standing_blend', False) else None)
 
         # Reuse the vendor odometry output format without registering its motion endpoints.
         vendor = roslib.packages.find_node('jethexa_controller', 'jethexa_controller_main.py')[0]
@@ -424,10 +473,23 @@ class Supervisor:
         elif self.source and self.expired(wall, sim):
             self.stop('timeout')
 
+        blend = self.standing_blend
         if self.phase == 'draining' and self.controller.stopped.is_set():
-            # Equivalent to Traveling.gait=0, without blocking an RPC or opening a bypass.
-            self.controller.set_build_in_pose('DEFAULT_POSE', self.settle)
+            # Only normal explicit cancellation can use the experimental transition.
+            interpolating = (blend is not None and healthy and not self.latch
+                             and self.reason == 'cancel' and blend.start(sim))
+            if not interpolating:
+                self.controller.set_build_in_pose('DEFAULT_POSE', self.settle)
+            if blend is not None:
+                rospy.loginfo('Experimental standing blend %s at %.6f',
+                              'started' if interpolating else 'not applied', sim)
             self.phase, self.phase_sim = 'standing', sim
+        elif self.phase == 'standing' and blend is not None and blend.active:
+            if not healthy or self.latch:
+                blend.active = False
+                self.controller.set_build_in_pose('DEFAULT_POSE', self.settle)
+            else:
+                blend.step(sim)
         elif (self.phase == 'standing' and sim - self.phase_sim >= self.settle
               and self.standing_ready(sim)
               and self.controller.new_pose_setter is None and healthy):

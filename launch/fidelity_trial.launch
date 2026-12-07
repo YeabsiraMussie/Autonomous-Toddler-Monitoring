@@ -1,0 +1,27 @@
+<launch>
+  <arg name="candidate" default="false"/>
+  <arg name="blend" default="false"/>
+  <arg name="world" default="realistic"/>
+  <arg name="world_file" value="$(eval {'simple': 'playroom', 'realistic': 'realistic_playroom'}[arg('world')])"/>
+  <arg name="spawn_x" default="$(eval 0 if arg('world') == 'simple' else -0.15)"/>
+  <arg name="spawn_y" default="$(eval 0 if arg('world') == 'simple' else -1.0)"/>
+  <arg name="spawn_yaw" default="$(eval 0 if arg('world') == 'simple' else 1.5707963)"/>
+  <arg name="gui" default="false"/>
+  <env name="GAZEBO_MODEL_PATH" value="$(find toddler_sim)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+  <env name="GAZEBO_MODEL_DATABASE_URI" value="file:///usr/share/gazebo-9/models"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find toddler_sim)/worlds/$(arg world_file).world"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="server_required" value="true"/>
+  </include>
+  <arg name="option" value="$(eval '--candidate' if arg('candidate') else '')"/>
+  <param name="robot_description" command="rosrun toddler_sim fidelity_model.py '$(find toddler_sim)/urdf/playroom.urdf.xacro' $(arg option)"/>
+  <node pkg="gazebo_ros" type="spawn_model" name="urdf_spawner"
+        args="-urdf -model jethexa -param robot_description -x $(arg spawn_x) -y $(arg spawn_y) -Y $(arg spawn_yaw)" output="screen"/>
+  <include file="$(find jethexa_gazebo)/launch/jethexa_controller.launch"/>
+  <include file="$(find toddler_sim)/launch/gait.launch">
+    <arg name="experimental_standing_blend" value="$(arg blend)"/>
+  </include>
+  <node pkg="toddler_sim" type="reference_odom.py" name="gazebo_reference_odom"/>
+</launch>

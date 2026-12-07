@@ -3,11 +3,13 @@
   <arg name="recovery_restart" default="false"/>
   <arg name="gait_height_mm" default="40"/>
   <arg name="legacy_gait" default="false"/>
+  <arg name="experimental_standing_blend" default="false"/>
   <node if="$(eval not arg('legacy_gait') or arg('recovery_restart'))" pkg="toddler_sim" type="motion_supervisor.py"
         name="jethexa_controller" output="screen" required="true">
     <rosparam command="load" file="$(find toddler_sim)/config/motion.yaml"/>
     <param name="recovery_restart" value="$(arg recovery_restart)"/>
     <param name="gait_height_mm" value="$(arg gait_height_mm)"/>
+    <param name="experimental_standing_blend" value="$(arg experimental_standing_blend)"/>
   </node>
   <node if="$(eval arg('legacy_gait') and not arg('recovery_restart'))" pkg="toddler_sim" type="sim_gait.py" name="jethexa_controller" output="screen" required="true">
     <param name="odom_enable" value="true"/>
