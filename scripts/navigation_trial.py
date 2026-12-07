@@ -170,6 +170,8 @@ class Trial:
         publishers, subscribers, services = rospy.get_master().getSystemState()[2]
         pubs, subs = dict(publishers),dict(subscribers)
         expected = {rospy.get_name(), '/navigation_reference'} if self.virtual else {rospy.get_name()}
+        if '/navigation_guard' in subs.get(DIAGNOSTIC,[]):
+            expected = {rospy.get_name(),'/navigation_guard'}
         leaked = sorted(k for k,v in pubs.items() if '/move_base' in v and k.endswith('cmd_vel') and k!=DIAGNOSTIC)
         actual = set(subs.get(DIAGNOSTIC,[]))
         tf={k:sorted(v) for k,v in self.tf_authorities.items()}
@@ -311,7 +313,7 @@ class Trial:
         clear=clearance_profile(poses,self.boxes,self.alignment)
         block=rospy.get_param('/phase6/reference/block',[]) if self.virtual else []
         if block and len(poses):
-            dx=np.abs(poses-np.array(block[:2]))-np.array(block[2:])/2
+            dx=np.abs(poses-np.array(block[:2]))-np.array(block[2:4])/2
             signed=np.linalg.norm(np.maximum(dx,0),axis=1)+np.minimum(np.max(dx,axis=1),0)
             clear=np.minimum(clear,signed-RADIUS)
         global_paths=[p for p in self.paths[j:] if p['kind']=='global' and p['points']]

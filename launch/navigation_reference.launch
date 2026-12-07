@@ -1,8 +1,13 @@
 <launch>
+  <arg name="hold" default="false"/>
   <arg name="world" default="simple"/>
+  <arg name="forward_cone" default="false"/>
+  <node pkg="toddler_sim" type="navigation_guard.py" name="navigation_guard" required="true">
+    <param name="forward_cone" value="$(arg forward_cone)"/>
+  </node>
   <arg name="crawl" default="true"/>
   <param name="/phase6/crawl" value="$(arg crawl)"/>
-  <arg name="holonomic" default="true"/>
+  <arg name="holonomic" default="false"/>
   <arg name="rviz" default="false"/>
   <param name="/phase6/visual" value="$(arg rviz)"/>
   <arg name="start" default="$(eval '[-0.75, 0.30, 0.0]' if arg('world') == 'simple' else '[0.0, 0.0, 0.0]')"/>
@@ -11,6 +16,7 @@
   <param name="/phase6/world" value="$(arg world)"/>
   <node pkg="map_server" type="map_server" name="map_server" args="'$(arg map_file)'" required="true"/>
   <node pkg="toddler_sim" type="navigation_reference.py" name="navigation_reference" required="true">
+    <param name="hold" value="$(arg hold)"/>
     <param name="package_root" value="$(find toddler_sim)"/>
     <rosparam param="start" subst_value="true">$(arg start)</rosparam>
   </node>

@@ -28,6 +28,7 @@ class Reference:
         self.x,self.y,self.yaw=[float(v) for v in rospy.get_param('~start')]
         self.latest=(0.,0.,0.,0.)
         self.localized=True
+        self.hold=rospy.get_param('~hold',False)
         self.scan_enabled=True
         self.feedback=rospy.Publisher('/phase6/reference/odom',Odometry,queue_size=2)
         self.pose_pub=rospy.Publisher('/phase6/reference/pose',PoseWithCovarianceStamped,queue_size=2)
@@ -37,7 +38,7 @@ class Reference:
         self.tf_static.publish(TFMessage([
             self.edge('map','odom',0.,0.,0.),
             self.edge('base_link','phase6_reference_laser',-.023,0.,0.,.16)]))
-        self.sub=rospy.Subscriber('/phase6/diagnostic/cmd_vel',Twist,self.command,queue_size=1)
+        self.sub=rospy.Subscriber('/phase6/reference/validated_cmd_vel',Twist,self.command,queue_size=1)
         self.services=[
             rospy.Service('/phase6/enable_scan',SetBool,self.enable_scan),
             rospy.Service('/phase6/reference/localized',SetBool,self.enable_pose),
@@ -53,7 +54,7 @@ class Reference:
         return SetBoolResponse(True,'Reference localization updated')
 
     def command(self, msg):
-        if msg._connection_header.get('callerid')!='/move_base':
+        if msg._connection_header.get('callerid')!='/navigation_guard':
             return
         x,y,w=msg.linear.x,msg.linear.y,msg.angular.z
         if (not all(math.isfinite(v) for v in (x,y,w)) or x<0
@@ -85,6 +86,8 @@ class Reference:
             pose.header.stamp=edge.header.stamp
             pose.header.frame_id='map'
             pose.pose=odom.pose
+            if rospy.get_param('/phase6/reference/uncertain',False):
+                pose.pose.covariance[0]=.25
             self.pose_pub.publish(pose)
 
     def scan(self):
@@ -96,8 +99,8 @@ class Reference:
         block=rospy.get_param('/phase6/reference/block',[])
         if block:
             bx,by,angle=compose_pose(self.world_from_map,[block[0],block[1],0.])
-            boxes=boxes+[('diagnostic/block','obstacle',np.array([bx,by,.25,angle]),
-                          np.array([block[2]/2,block[3]/2,.25]))]
+            boxes=boxes+[('diagnostic/block','obstacle',np.array([bx,by,(block[4] if len(block)>4 else .50)/2,angle]),
+                          np.array([block[2]/2,block[3]/2,(block[4] if len(block)>4 else .50)/2]))]
         hits,_,names=cast(origin,angles+yaw,boxes)
         ranges=np.where(names!='',np.linalg.norm(hits-origin[:2],axis=1),np.inf)
         msg=LaserScan()
@@ -107,6 +110,11 @@ class Reference:
         msg.angle_increment=2*math.pi/720
         msg.range_min,msg.range_max=.12,8.
         msg.scan_time=.10
+        half=math.radians(rospy.get_param('/phase6/reference/mask_deg',0))
+        if half:
+            ranges[np.abs(angles)<=half]=np.nan
+        if rospy.get_param('/phase6/reference/stale_scan',False):
+            msg.header.stamp-=rospy.Duration(2.)
         msg.ranges=ranges.tolist()
         self.scan_pub.publish(msg)
 
@@ -117,7 +125,7 @@ class Reference:
             dt=min(.075,now-previous)
             previous=now
             stamp,vx,vy,w=self.latest
-            if not self.localized or not self.scan_enabled or now-stamp>.35:
+            if self.hold or not self.localized or not self.scan_enabled or now-stamp>.35:
                 vx=vy=w=0.
             dx,dy=turn((vx*dt,vy*dt),self.yaw)
             self.x+=dx

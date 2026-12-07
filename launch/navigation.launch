@@ -6,6 +6,11 @@
   <arg name="gui" default="false"/>
   <arg name="rviz" default="false"/>
   <param name="/phase6/visual" value="$(arg rviz)"/>
+  <arg name="guarded" default="true"/>
+  <arg name="forward_cone" default="false"/>
+  <node if="$(arg guarded)" pkg="toddler_sim" type="navigation_guard.py" name="navigation_guard" required="true">
+    <param name="forward_cone" value="$(arg forward_cone)"/>
+  </node>
   <arg name="crawl" default="true"/>
   <param name="/phase6/crawl" value="$(arg crawl)"/>
   <arg name="holonomic" default="false"/>

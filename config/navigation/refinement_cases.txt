@@ -1,0 +1,7 @@
+simple-restricted,simple,-0.75,0.30,0.25,false,false,false,false
+simple-holonomic,simple,-0.75,0.30,0.25,true,false,false,false
+simple-directional,simple,-0.75,0.30,0.25,true,true,false,false
+realistic-restricted,realistic,0.38,0.16,-0.35,false,false,false,false
+realistic-holonomic,realistic,0.38,0.16,-0.35,true,false,false,false
+realistic-directional,realistic,0.38,0.16,-0.35,true,true,false,false
+simple-heldout,simple,-0.80,0.37,0,false,false,true,false
