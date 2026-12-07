@@ -62,6 +62,8 @@ class Supervisor:
         self.max_angular = self.limit('max_angular')
         period = self.limit('gait_period')
         self.enabled = set(rospy.get_param('~enabled_sources'))
+        if rospy.get_param('/phase9a/jethexa_disarmed', False):
+            self.enabled.clear()
         if not self.enabled <= set(SOURCES):
             raise ValueError('Unknown enabled motion source')
         self.source = self.owner = None

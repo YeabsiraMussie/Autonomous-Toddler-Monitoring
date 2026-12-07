@@ -1,0 +1,8 @@
+std_msgs/Header header
+toddler_sim/CaregiverEvent event
+string operating_mode
+string target_status
+string hazard_status
+string navigation_status
+bool integration_ready
+string lifecycle

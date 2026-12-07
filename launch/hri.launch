@@ -1,4 +1,5 @@
 <launch>
+  <arg name="report_boolean_hazards" default="true"/>
   <arg name="asr_backend" default="pocketsphinx"/>
   <arg name="vosk_root" default="/tmp/jethexa-phase8-vosk"/>
   <arg name="alsa_device" default="default"/>
@@ -9,6 +10,7 @@
   <arg name="volume" default="80"/>
   <node pkg="toddler_sim" type="hri_manager.py" name="hri_manager" output="screen">
     <rosparam command="load" file="$(find toddler_sim)/config/hri.yaml"/>
+    <param name="report_boolean_hazards" value="$(arg report_boolean_hazards)"/>
   </node>
   <node pkg="toddler_sim" type="hri_tts.py" name="hri_tts" output="screen">
     <param name="output" value="$(arg output)"/>

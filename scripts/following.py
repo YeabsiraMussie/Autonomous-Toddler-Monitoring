@@ -274,6 +274,9 @@ class Following:
         if (self.samples<self.cfg['acquisition_samples']
                 or self.target[3]-self.acquisition_start<self.cfg['acquisition_dwell']):
             return 'target_acquisition','collecting_fresh_observations'
+        if self.cfg.get('observation_only', False):
+            self.stop()
+            return 'stationary_observation','monitoring_only'
         robot,pose_sigma=self.pose[:2]
         target,sigma=self.target[:2]
         radius=(self.cfg['child_exclusion_radius']+2*(sigma+pose_sigma)+.08

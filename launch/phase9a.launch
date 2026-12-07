@@ -1,0 +1,45 @@
+<launch>
+  <arg name="mode" default="virtual" doc="stationary, virtual, visualization, cv, or hri"/>
+  <arg name="world" default="realistic"/>
+  <arg name="gui" default="false"/>
+  <arg name="rviz" default="false"/>
+  <arg name="dashboard" default="true"/>
+  <arg name="dashboard_port" default="18090"/>
+  <arg name="asr_backend" default="vosk"/>
+  <arg name="vosk_root" default="/tmp/jethexa-phase8-vosk"/>
+  <arg name="alsa_device" default="default"/>
+  <arg name="output" default="/tmp/phase9a-output"/>
+  <arg name="audio_inbox" default="/tmp/phase9a-inbox"/>
+  <arg name="playback_mode" default="clocked_file"/>
+  <arg name="reference" value="$(eval {'stationary':True,'virtual':True,'visualization':False,'cv':True,'hri':False}[arg('mode')])"/>
+  <param name="/phase9a/mode" value="$(arg mode)"/>
+  <param name="/phase9a/jethexa_disarmed" value="true"/>
+  <include if="$(arg reference)" file="$(find toddler_sim)/launch/following_reference.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="hold" value="$(eval arg('mode') != 'virtual')"/>
+    <arg name="observation_only" value="$(eval arg('mode') != 'virtual')"/>
+    <arg name="synthetic" value="$(eval arg('mode') != 'cv')"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+  <include if="$(eval arg('mode') == 'visualization')" file="$(find toddler_sim)/launch/navigation.launch">
+    <arg name="world" value="$(arg world)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+  <include file="$(find toddler_sim)/launch/hri.launch">
+    <arg name="asr_backend" value="$(arg asr_backend)"/>
+    <arg name="vosk_root" value="$(arg vosk_root)"/>
+    <arg name="alsa_device" value="$(arg alsa_device)"/>
+    <arg name="report_boolean_hazards" value="$(eval arg('mode') != 'cv')"/>
+    <arg name="output" value="$(arg output)"/>
+    <arg name="audio_inbox" value="$(arg audio_inbox)"/>
+    <arg name="playback_mode" value="$(arg playback_mode)"/>
+  </include>
+  <node pkg="toddler_sim" type="phase9a_adapter.py" name="phase9a_adapter" output="screen"/>
+  <node pkg="toddler_sim" type="phase9a_console.py" name="phase9a_console" output="screen">
+    <param name="dashboard" value="$(arg dashboard)"/>
+    <param name="port" value="$(arg dashboard_port)"/>
+    <param name="package_root" value="$(find toddler_sim)"/>
+    <param name="output" value="$(arg output)"/>
+  </node>
+</launch>

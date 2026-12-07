@@ -19,7 +19,7 @@ INTENTS={'hello':'hello','stop':'stop','be quiet':'quiet','sing a song':'song',
          'thank you':'thanks','repeat':'repeat'}
 EVENTS={
     'greeting':('initial',1), 'hazard':('hazard',4), 'risky_action':('risky_action',4), 'system_fault':('',5),
-    'sensor_loss':('',5), 'localization_invalid':('',5), 'navigation_failure':('',3),
+    'pose_estimate':('',3), 'sensor_loss':('',5), 'localization_invalid':('',5), 'navigation_failure':('',3),
     'target_lost':('',3), 'target_acquired':('acquired',1), 'target_reacquired':('reacquired',1),
     'caregiver_attention':('caregiver',3),
 }
@@ -160,7 +160,8 @@ class Manager:
         with self.lock:
             if msg.data and not self.hazard:
                 self.hazard=True
-                self.local_event('hazard',3)
+                if self.cfg.get('report_boolean_hazards', True):
+                    self.local_event('hazard',3)
             else:
                 self.hazard=msg.data
 

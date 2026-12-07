@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 9A monitoring</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#151d28;color:#e4efef}body{max-width:1140px;margin:30px auto;padding:0 18px}h1,h2{margin:.3em 0 .5em}h2{font-size:1.05rem}header{margin-bottom:20px}p{color:#b1c5ce}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}section{border:1px solid #324658;background:#1e2c3a;border-radius:10px;padding:15px}.wide{grid-column:1/-1}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;max-height:230px;overflow:auto}button{background:#284a59;color:#e4efef;margin:4px;padding:8px 12px;border:1px solid #528291;border-radius:6px}button:disabled{opacity:.4}canvas{width:100%;height:230px;background:#182330}#state{font-weight:700;color:#8cd8bf}
+</style>
+</head>
+<body>
+<header><h1>Phase 9A monitoring</h1><p>Synthetic observations · JetHexa autonomous authority disabled · Phase 3 motion unqualified</p><div id="state">Connecting to local ROS monitor</div></header>
+<main>
+<section><h2>Following and guard</h2><pre id="following"></pre><pre id="guard"></pre></section>
+<section><h2>Target and localization</h2><pre id="target"></pre><pre id="pose"></pre><pre id="adapter"></pre></section>
+<section><h2>Speech and playback</h2><pre id="speech"></pre><pre id="response"></pre><pre id="playback"></pre></section>
+<section><h2>Navigation path</h2><canvas id="path" width="480" height="240"></canvas><small>Map-frame path and positions. RViz shows the occupancy grid.</small></section>
+<section><h2>Component health and resources</h2><pre id="health"></pre></section>
+<section><h2>Caregiver events</h2><pre id="caregiver"></pre></section>
+<section class="wide"><h2>Synthetic controls</h2><div id="controls"></div><small id="message"></small><h2>Recent events</h2><pre id="timeline"></pre></section>
+</main>
+<script type="application/json" id="initial">__PHASE9A_INITIAL__</script>
+<script>
+const el=id=>document.getElementById(id);
+const show=(id,value)=>el(id).textContent=value===undefined?'Waiting for data':JSON.stringify(value,null,2);
+const controls={'target':'Show target','move':'Move target','hide':'Lose target','hazard':'Hazard on','clear':'Hazard off','risk':'Risky action','hello':'Synthetic Hello WAV','song':'Recreational speech'};
+for(const [action,label] of Object.entries(controls)){
+ const b=document.createElement('button'); b.textContent=label;b.dataset.action=action;
+ b.onclick=async()=>{try{const r=await fetch('/inject',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});el('message').textContent=await r.text();}catch(e){el('message').textContent=String(e)}};
+ el('controls').append(b);
+}
+function draw(d){
+ const c=el('path'), ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+ const route=d.path||[], robot=d.pose&&d.pose.xy, target=d.target&&d.target.xy;
+ const all=[...route,robot,target].filter(x=>Array.isArray(x));
+ if(!all.length)return;
+ const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const xmin=Math.min(...xs)-.35,ymin=Math.min(...ys)-.35;
+ const scale=Math.min(435/(Math.max(...xs)-xmin+.35),195/(Math.max(...ys)-ymin+.35));
+ const coord=p=>[20+(p[0]-xmin)*scale,220-(p[1]-ymin)*scale];
+ ctx.strokeStyle='#8bb7f1';ctx.lineWidth=3;ctx.beginPath();
+ route.forEach((p,i)=>i?ctx.lineTo(...coord(p)):ctx.moveTo(...coord(p)));ctx.stroke();
+ for(const [p,color] of [[robot,'#8cd8bf'],[target,'#ffb167']])if(p){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...coord(p),6,0,7);ctx.fill();}
+}
+function render(s){
+ const d=s.data;
+ const activity=s.mode==='virtual'?'Idealized reference navigation':s.mode==='visualization'?'Disarmed Gazebo visualization':'Stationary software fixture';
+ el('state').textContent=activity+' · '+(s.ready?'Ready':'Waiting or degraded')+' · '+(s.isolated?'Motion isolation verified':'Check ROS graph');
+ document.querySelectorAll('button').forEach(b=>b.disabled=!s.controls.includes(b.dataset.action));
+ for(const k of ['following','guard','target','pose','adapter','speech','response','playback','caregiver'])show(k,d[k]);
+ show('timeline',s.timeline);show('health',s.health);draw(d);
+}
+async function poll(){
+ try{
+  const r=await fetch('/state',{cache:'no-store'});
+  render(await r.json());
+ }catch(e){el('state').textContent='Local monitor unavailable'}
+ finally{setTimeout(poll,900);}
+}
+try{render(JSON.parse(el('initial').textContent));}catch(e){}
+poll();
+</script>
+</body></html>
