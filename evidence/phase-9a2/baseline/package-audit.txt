@@ -1,0 +1,22 @@
+CMAKE_PREFIX_PATH=/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install:/home/hiwonder/jethexa_vm/devel:/opt/ros/melodic
+melodic
+/home/hiwonder/jethexa_vm/src/toddler_sim
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share/gmapping
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share/openslam_gmapping
+/opt/ros/melodic/share/map_server
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share/amcl
+/opt/ros/melodic/share/costmap_2d
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share/move_base
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share/navfn
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share/dwa_local_planner
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share/slam_gmapping
+Runtime links resolved: /home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/lib/gmapping/slam_gmapping
+Runtime links resolved: /home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/lib/amcl/amcl
+Runtime links resolved: /home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/lib/move_base/move_base
+Runtime links resolved: /home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/lib/libnavfn.so
+Runtime links resolved: /home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/lib/libdwa_local_planner.so
+Runtime links resolved: /opt/ros/melodic/lib/map_server/map_saver
+Runtime links resolved: /opt/ros/melodic/lib/libcostmap_2d.so
+Loopback TCP port 11311 is available
+Loopback TCP port 15425 is available
+Loopback TCP port 15426 is available

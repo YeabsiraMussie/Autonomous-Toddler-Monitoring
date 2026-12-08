@@ -1,0 +1,7 @@
+seed 73 [4, 0, 4, 3, 0, 1, 0, 4, 3, 0, 4, 0, 3, 0, 1, 2, 1, 0, 4, 0, 1, 0, 1, 2, 1, 2] seed 113 [4, 3, 0, 1, 2, 3, 2, 3, 2, 3, 0, 1, 0, 4, 3, 2, 1, 0, 1, 2, 1, 0, 1, 0, 4, 3, 4]
+edge 0 1 survey minimum clearance 0.3879
+edge 1 2 survey minimum clearance 0.3879
+edge 2 3 survey minimum clearance 0.1341
+edge 3 4 survey minimum clearance 0.285
+edge 4 0 survey minimum clearance 0.385
+edge 0 3 survey minimum clearance 0.285

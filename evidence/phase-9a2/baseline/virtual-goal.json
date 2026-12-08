@@ -1,0 +1,9 @@
+{
+  "case": "goal",
+  "complete": true,
+  "pose_excursion_m": 0.06489944466826118,
+  "survey_clearance_min_m": 0.543090360173903,
+  "collision_entries": 0,
+  "near_entries": 0,
+  "goal_id": "phase7-4064949aaf5a4bb2940d82e01b57c715"
+}

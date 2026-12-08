@@ -1,0 +1,8 @@
+# Metres in the realistic_playroom Gazebo world. Floor z = 0.
+# Each edge and the proxy's 0.21 m envelope fit inside the interior.
+waypoints: [[0.60, 0.25], [1.40, 0.45], [1.30, 0.95], [0.25, 0.65], [-0.85, 0.55]]
+connections: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 3]]
+initial: 0
+speed_m_s: 0.34
+pause_min_s: 0.8
+pause_max_s: 2.0

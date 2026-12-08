@@ -1,0 +1,19 @@
+/home/hiwonder/jethexa_vm/src/toddler_sim               767c1bc [phase-8-hri]
+/home/hiwonder/jethexa_vm/phase-2r                      d8106ec [phase-2r-realistic-playroom]
+/home/hiwonder/jethexa_vm/phase-3r-motion-repair        8130235 [phase-3r-motion-repair]
+/home/hiwonder/jethexa_vm/phase-3r2-ws/src/toddler_sim  060ec78 [phase-3r2-fidelity-repair]
+/home/hiwonder/jethexa_vm/phase-9a-ws/src/toddler_sim   5e1e4ef [phase-9a-software-integration]
+/home/hiwonder/jethexa_vm/phase-9a1-ws/src/toddler_sim  9f36836 [phase-9a1-integration-readiness]
+/home/hiwonder/jethexa_vm/phase-9a2-ws/src/toddler_sim  9f36836 [phase-9a2-interactive-simulation]
+Parent config.yaml matches the backup
+Parent build.yaml matches the backup
+devel_space: /home/hiwonder/jethexa_vm/devel
+install: false
+install_space: /home/hiwonder/jethexa_vm/install
+profile: default
+source_space: /home/hiwonder/jethexa_vm/src
+workspace: /home/hiwonder/jethexa_vm
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws
+/home/hiwonder/jethexa_vm/phase-9a2-ws
+/home/hiwonder/jethexa_vm/phase-9a2-ws/install/share/toddler_sim
+/home/hiwonder/jethexa_vm/phase-9a2-ws/install:/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install:/home/hiwonder/jethexa_vm/devel:/opt/ros/melodic /home/hiwonder/jethexa_vm/phase-9a2-ws/install/share:/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/install/share:/home/hiwonder/jethexa_vm/src/jethexa_controller/jethexa_controller_interfaces:/home/hiwonder/jethexa_vm/src/jethexa_controller/jethexa_controller:/home/hiwonder/jethexa_vm/src/jethexa_description:/home/hiwonder/jethexa_vm/src/jethexa_gazebo:/home/hiwonder/jethexa_vm/src/jethexa_navigation:/home/hiwonder/jethexa_vm/src/jethexa_peripherals:/home/hiwonder/jethexa_vm/src/jethexa_slam:/home/hiwonder/jethexa_vm/src/teleop_twist_keyboard:/home/hiwonder/jethexa_vm/src/toddler_sim:/opt/ros/melodic/share

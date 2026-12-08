@@ -1,0 +1,20 @@
+Supervisor: {"latch": null, "phase": "idle", "reason": "startup", "sim": 3.86, "source": null, "wall": 5302.57767465}
+W forward | S/A/D/Q/E: see supported profiles | Space cancel | X E-stop | +/- speed | Esc/Ctrl+C exit. Tap keys; hold-to-move is unavailable.
+Selected speed: 0.020 m/s, 0.000 rad/s, 0.79 sim s
+Selected speed: 0.020 m/s, 0.000 rad/s, 0.79 sim s
+Selected speed: 0.020 m/s, 0.000 rad/s, 0.79 sim s
+S disabled: insufficient stopping evidence for this control.
+Q disabled: insufficient stopping evidence for this control.
+E disabled: insufficient stopping evidence for this control.
+A disabled: insufficient stopping evidence for this control.
+D disabled: insufficient stopping evidence for this control.
+Supervisor: {"latch": null, "phase": "idle", "reason": "authorized", "sim": 9.29, "source": "manual", "wall": 5308.113931441}
+/motion/authorize_manual: manual
+Pulse W: 0.020 m/s, 0.000 rad/s for 0.79 sim s
+Stop requested: lost authorization or feedback. Wait for supervisor idle and standing.
+/motion/cancel: Cancellation requested
+raw XY displacement at request: 0.000 m
+truth XY displacement at request: 0.000 m
+Supervisor: {"latch": null, "phase": "draining", "reason": "cancel", "sim": 9.34, "source": null, "wall": 5308.164323893}
+Supervisor: {"latch": null, "phase": "standing", "reason": "cancel", "sim": 9.36, "source": null, "wall": 5308.181037158}
+Supervisor: {"latch": null, "phase": "idle", "reason": "cancel", "sim": 9.86, "source": null, "wall": 5308.676168988}

@@ -1,0 +1,23 @@
+{
+  "models": [
+    "jethexa",
+    "phase9a2_visual_child",
+    "phase9a2_visual_toys",
+    "realistic_playroom"
+  ],
+  "scan_messages": 170,
+  "scan_hz": 10.0,
+  "ray_count": 721,
+  "wall_s": 17.07298088599964,
+  "sim_s": 17.05,
+  "rtf": 0.998653961709845,
+  "child_samples": 273,
+  "child_path_m": 4.554327868488258,
+  "child_max_step_m": 0.037400000000000495,
+  "child_reset": [
+    0.6,
+    0.25
+  ],
+  "manual_denied": true,
+  "pause_resume": true
+}

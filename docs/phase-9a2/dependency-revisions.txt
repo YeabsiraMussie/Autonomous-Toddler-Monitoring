@@ -1,0 +1,4 @@
+/tmp/p5-navigation c81a8b1da643a58fe31957b6da2aa02f1ddc3fc7
+/tmp/jethexa-phase4-ros/src/openslam_gmapping 5105476edb125bd3e05df3583b5817c486238dec
+/tmp/jethexa-phase4-ros/src/slam_gmapping eec86068ceb92ebc433b435fe482db14c562f268
+/home/hiwonder/jethexa_vm/src/teleop_twist_keyboard 8e1e14fdebd31b8e37ec1a453fe7c7fcf03e7648

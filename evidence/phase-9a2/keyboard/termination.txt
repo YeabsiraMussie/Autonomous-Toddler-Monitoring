@@ -1,0 +1,11 @@
+W forward | S/A/D/Q/E: see supported profiles | Space cancel | X E-stop | +/- speed | Esc/Ctrl+C exit. Tap keys; hold-to-move is unavailable.
+Selected speed: 0.020 m/s, 0.000 rad/s, 0.79 sim s
+Supervisor: {"latch": null, "phase": "idle", "reason": "cancel", "sim": 16.07, "source": null, "wall": 5481.113461476}
+Supervisor: {"latch": null, "phase": "idle", "reason": "authorized", "sim": 18.36, "source": "manual", "wall": 5483.407314927}
+/motion/authorize_manual: manual
+Pulse W: 0.020 m/s, 0.000 rad/s for 0.79 sim s
+Stop requested: keyboard exit. Wait for supervisor idle and standing.
+Supervisor: {"latch": null, "phase": "draining", "reason": "cancel", "sim": 18.42, "source": null, "wall": 5483.463568406}
+/motion/cancel: Cancellation requested
+raw XY displacement at request: 0.000 m
+truth XY displacement at request: 0.000 m

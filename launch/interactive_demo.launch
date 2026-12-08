@@ -1,0 +1,28 @@
+<launch>
+  <arg name="mode" default="research" doc="research, slam, visual, or manual"/>
+  <arg name="world" default="realistic"/>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="toys" default="$(eval arg('mode') == 'visual')"/>
+  <arg name="toddler" default="true" doc="Only used in visual mode"/>
+  <arg name="automatic" default="true"/>
+  <arg name="seed" default="73"/>
+  <arg name="routes" default="$(find toddler_sim)/config/interactive_routes.yaml"/>
+  <arg name="launch_kind" value="$(eval {'research':'realistic_playroom','slam':'mapping','visual':'realistic_playroom','manual':{'realistic':'realistic_playroom','simple':'playroom'}[arg('world')]}[arg('mode')])"/>
+  <param name="/phase9a2/mode" value="$(arg mode)"/>
+  <param name="/phase9a/jethexa_disarmed" value="$(eval arg('mode') == 'visual')"/>
+  <include file="$(find toddler_sim)/launch/$(arg launch_kind).launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+    <arg if="$(eval arg('mode') == 'slam')" name="world" value="realistic"/>
+    <arg if="$(eval arg('mode') == 'slam')" name="odometry" value="raw"/>
+  </include>
+  <node if="$(eval arg('mode') == 'visual' or (arg('mode') == 'slam' and arg('toys')))"
+        pkg="toddler_sim" type="interactive_visuals.py" name="interactive_visuals" output="screen" required="true">
+    <rosparam command="load" file="$(arg routes)"/>
+    <param name="child" value="$(eval arg('mode') == 'visual' and arg('toddler'))"/>
+    <param name="toys" value="$(arg toys)"/>
+    <param name="automatic" value="$(arg automatic)"/>
+    <param name="seed" value="$(arg seed)"/>
+  </node>
+</launch>

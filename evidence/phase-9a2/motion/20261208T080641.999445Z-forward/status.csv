@@ -1,0 +1,6 @@
+wall_s,sim_s,stamp_sim_s,event,details_json
+5265.121703912,31.36,,,"{""latch"": null, ""phase"": ""idle"", ""reason"": ""cancel"", ""sim"": 21.73, ""source"": null, ""wall"": 5254.998122155}"
+5265.165855232,31.39,,,"{""latch"": null, ""phase"": ""idle"", ""reason"": ""authorized"", ""sim"": 31.39, ""source"": ""manual"", ""wall"": 5265.155889005}"
+5266.112338198,32.25,,,"{""latch"": null, ""phase"": ""draining"", ""reason"": ""cancel"", ""sim"": 32.24, ""source"": null, ""wall"": 5266.105446594}"
+5266.398373393,32.45,,,"{""latch"": null, ""phase"": ""standing"", ""reason"": ""cancel"", ""sim"": 32.45, ""source"": null, ""wall"": 5266.397684768}"
+5267.83704698,33.76,,,"{""latch"": null, ""phase"": ""idle"", ""reason"": ""cancel"", ""sim"": 33.76, ""source"": null, ""wall"": 5267.834939857}"

@@ -1,0 +1,4 @@
+event,wall_s,sim_s,stamp_sim_s
+physical_movement_start,5265.826251803,31.97,31.97
+supervisor_stop_confirmed,5267.834939857,33.76,
+physical_stationarity,5267.358742328,33.32,

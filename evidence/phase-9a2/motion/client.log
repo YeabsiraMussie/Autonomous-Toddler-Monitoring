@@ -1,0 +1,21 @@
+Recording /home/hiwonder/jethexa_vm/phase-9a2-verification/motion-final/20261208T080616.910920Z-forward
+PASS | /home/hiwonder/jethexa_vm/phase-9a2-verification/motion-final/20261208T080616.910920Z-forward
+Distance (m)  0.0665
+Response (sim s)  0.5500
+Stop (sim s)  1.4100
+Stop distance (m)  0.0378
+Peak odometry position error (m)  0.0168
+Recording /home/hiwonder/jethexa_vm/phase-9a2-verification/motion-final/20261208T080629.085263Z-forward
+PASS | /home/hiwonder/jethexa_vm/phase-9a2-verification/motion-final/20261208T080629.085263Z-forward
+Distance (m)  0.0684
+Response (sim s)  0.5100
+Stop (sim s)  0.8200
+Stop distance (m)  0.0144
+Peak odometry position error (m)  0.0144
+Recording /home/hiwonder/jethexa_vm/phase-9a2-verification/motion-final/20261208T080641.999445Z-forward
+PASS | /home/hiwonder/jethexa_vm/phase-9a2-verification/motion-final/20261208T080641.999445Z-forward
+Distance (m)  0.0482
+Response (sim s)  0.5800
+Stop (sim s)  1.1100
+Stop distance (m)  0.0173
+Peak odometry position error (m)  0.0132

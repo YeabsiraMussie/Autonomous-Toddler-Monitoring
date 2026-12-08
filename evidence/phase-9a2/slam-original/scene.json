@@ -1,0 +1,12 @@
+{
+  "models": [
+    "jethexa",
+    "realistic_playroom"
+  ],
+  "scan_messages": 50,
+  "scan_hz": 10.0,
+  "ray_count": 721,
+  "wall_s": 5.007012390999989,
+  "sim_s": 5.03,
+  "rtf": 1.0045910829063116
+}

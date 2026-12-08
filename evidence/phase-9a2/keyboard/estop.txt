@@ -1,0 +1,12 @@
+Supervisor: {"diagnostic": {"controller_issue": null, "failed_checks": [], "freshness": {"body_feedback": {"age_wall_s": 0.006904335999934119, "limit_wall_s": 0.75}, "clock": {"age_wall_s": 0.00011233300028834492, "limit_wall_s": 0.75}, "controllers": {"age_wall_s": 0.059425194000141346, "limit_wall_s": 1.5}, "joint_feedback": {"age_wall_s": 0.02378475800014712, "limit_wall_s": 0.75}}, "joint_stamp_age_sim_s": 0.019999999999999574, "last_rejected_body_sample": null, "last_rejected_command_stamp": null, "last_rejected_joint_sample": {"age_sim_s": -0.00999999999999801, "max_age_sim_s": 0.75, "reason": "future_stamp", "sim": 23.82, "stamp": 23.83, "wall": 5488.897734178}, "missing_connections": [], "standing": {"body_angular_limit_rad_s": 0.1, "body_speed_limit_m_s": 0.02, "body_still_sim_s": 0.8200000000000003, "body_tilt_limit_rad": 0.1, "joint_speed_limit_rad_s": 0.1, "joint_still_sim_s": 0.5, "joint_target_limit_rad": 0.1, "last_body_violation": {"angular_speed_rad_s": 0.12504181755514263, "planar_speed_m_s": 0.007890020672419985, "sim": 23.07, "tilt_rad": 0.0011572060572918482}, "last_joint_violation": {"max_speed_rad_s": 0.19170451525255608, "outside_target": [], "sim": 23.39}, "ready": true, "required_still_sim_s": 0.5}, "timestamp_rejection_counts": {"joint_future_stamp": 26}}, "latch": null, "phase": "idle", "reason": "timeout", "sim": 23.89, "source": null, "wall": 5488.962971762}
+W forward | S/A/D/Q/E: see supported profiles | Space cancel | X E-stop | +/- speed | Esc/Ctrl+C exit. Tap keys; hold-to-move is unavailable.
+Selected speed: 0.020 m/s, 0.000 rad/s, 0.79 sim s
+/motion/authorize_manual: manual
+Pulse W: 0.020 m/s, 0.000 rad/s for 0.79 sim s
+Supervisor: {"latch": null, "phase": "idle", "reason": "authorized", "sim": 25.5, "source": "manual", "wall": 5490.577760994}
+Stop requested: keyboard E-stop. Wait for supervisor idle and standing.
+/motion/estop: Emergency stop latched
+raw XY displacement at request: 0.000 m
+truth XY displacement at request: 0.000 m
+Supervisor: {"latch": "estop", "phase": "draining", "reason": "estop", "sim": 25.56, "source": null, "wall": 5490.637113862}
+Movement refused: requires no active source and healthy, verified idle between pulses.

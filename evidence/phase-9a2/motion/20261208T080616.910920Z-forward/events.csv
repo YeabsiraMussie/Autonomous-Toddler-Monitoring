@@ -1,0 +1,7 @@
+wall_s,sim_s,stamp_sim_s,event,details_json
+5239.972865262,6.97,,authorization_requested,"{""event"": ""authorization_requested"", ""sim_s"": 6.97, ""wall_s"": 5239.972865262}"
+5239.978664351,6.98,,authorization_response,"{""event"": ""authorization_response"", ""message"": ""manual"", ""sim_s"": 6.98, ""success"": true, ""wall_s"": 5239.978664351}"
+5239.978673363,6.98,,command_start,"{""event"": ""command_start"", ""sim_s"": 6.98, ""wall_s"": 5239.978673363}"
+5240.791162474,7.8100000000000005,,cancellation_request,"{""event"": ""cancellation_request"", ""sim_s"": 7.8100000000000005, ""wall_s"": 5240.791162474}"
+5240.800496637,7.82,,cancellation_response,"{""event"": ""cancellation_response"", ""message"": ""Cancellation requested"", ""sim_s"": 7.82, ""success"": true, ""wall_s"": 5240.800496637}"
+5244.50603302,11.53,,observation_end,"{""event"": ""observation_end"", ""sim_s"": 11.53, ""wall_s"": 5244.50603302}"

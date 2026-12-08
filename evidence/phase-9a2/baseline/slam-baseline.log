@@ -1,0 +1,20 @@
+/home/hiwonder/jethexa_vm/jethexa_dependencies_ws/smoke/realistic.uYScT9
+Loopback TCP port 11311 is available
+Loopback TCP port 15425 is available
+Loopback TCP port 15426 is available
+the rosdep view is empty: call 'sudo rosdep init' and 'rosdep update'
+{"map_height": 192, "map_width": 224, "motion": {"latch": null, "phase": "idle", "reason": "startup", "sim": 3.41, "source": null, "wall": 4352.797933171}, "rays": 721, "resolution": 0.05000000074505806, "running_controllers": 19, "scan_frame": "lidar_visual_link", "scan_stamp_span_s": 1.0}
+Type: nav_msgs/OccupancyGrid
+
+Publishers:
+ * /phase4_gmapping (http://127.0.0.1:44641/)
+
+Subscribers:
+ * /phase4_rviz (http://127.0.0.1:36829/)
+
+
+[ INFO] [1796716291.604805237]: Waiting for the map
+[ INFO] [1796716291.889761663, 5.500000000]: Received a 224 X 192 map @ 0.050 m/pix
+[ INFO] [1796716291.889824175, 5.500000000]: Writing map occupancy data to /home/hiwonder/jethexa_vm/jethexa_dependencies_ws/smoke/realistic.uYScT9/realistic-stationary.pgm
+[ INFO] [1796716291.891211276, 5.500000000]: Writing map occupancy data to /home/hiwonder/jethexa_vm/jethexa_dependencies_ws/smoke/realistic.uYScT9/realistic-stationary.yaml
+[ INFO] [1796716291.891333341, 5.500000000]: Done

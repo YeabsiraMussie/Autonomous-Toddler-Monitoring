@@ -1,0 +1,6 @@
+Unable to register with master node [http://127.0.0.1:15425]: master may not be running yet. Will keep trying.
+{"window": "empty_after", "finite": 6930, "max_delta_m": 0.923194169998169, "changed_gt_1cm": 23, "finite_status_changes": 0}
+{"window": "empty_control", "finite": 6930, "max_delta_m": 0.9257245063781738, "changed_gt_1cm": 123, "finite_status_changes": 0}
+{"window": "empty_first", "finite": 6930, "max_delta_m": 0.9258313179016113, "changed_gt_1cm": 160, "finite_status_changes": 0}
+{"window": "toys", "finite": 6930, "max_delta_m": 0.9242775440216064, "changed_gt_1cm": 41, "finite_status_changes": 0}
+{"window": "toys_and_child", "finite": 6930, "max_delta_m": 0.9249508380889893, "changed_gt_1cm": 175, "finite_status_changes": 0}

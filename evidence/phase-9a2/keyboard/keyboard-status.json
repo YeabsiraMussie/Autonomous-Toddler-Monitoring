@@ -1,0 +1,353 @@
+[
+  {
+    "phase": "idle",
+    "source": null,
+    "latch": null,
+    "reason": "startup",
+    "sim": 3.64,
+    "wall": 5468.615278584
+  },
+  {
+    "phase": "idle",
+    "source": "manual",
+    "latch": null,
+    "reason": "authorized",
+    "sim": 9.74,
+    "wall": 5474.727440803
+  },
+  {
+    "phase": "draining",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 10.57,
+    "wall": 5475.565680452
+  },
+  {
+    "phase": "standing",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 10.59,
+    "wall": 5475.584904443
+  },
+  {
+    "phase": "idle",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 11.77,
+    "wall": 5476.771059922
+  },
+  {
+    "phase": "idle",
+    "source": "manual",
+    "latch": null,
+    "reason": "authorized",
+    "sim": 14.08,
+    "wall": 5479.104270332
+  },
+  {
+    "phase": "draining",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 14.13,
+    "wall": 5479.17017067
+  },
+  {
+    "phase": "standing",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 14.92,
+    "wall": 5479.957795
+  },
+  {
+    "phase": "idle",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 16.07,
+    "wall": 5481.113461476
+  },
+  {
+    "phase": "idle",
+    "source": "manual",
+    "latch": null,
+    "reason": "authorized",
+    "sim": 18.36,
+    "wall": 5483.407314927
+  },
+  {
+    "phase": "draining",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 18.42,
+    "wall": 5483.463568406
+  },
+  {
+    "phase": "standing",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 19.23,
+    "wall": 5484.265964005
+  },
+  {
+    "phase": "idle",
+    "source": null,
+    "latch": null,
+    "reason": "cancel",
+    "sim": 20.38,
+    "wall": 5485.425199632
+  },
+  {
+    "phase": "idle",
+    "source": "manual",
+    "latch": null,
+    "reason": "authorized",
+    "sim": 22.05,
+    "wall": 5487.101963246
+  },
+  {
+    "phase": "draining",
+    "source": null,
+    "latch": null,
+    "reason": "timeout",
+    "sim": 22.57,
+    "wall": 5487.637749486,
+    "diagnostic": {
+      "failed_checks": [],
+      "freshness": {
+        "controllers": {
+          "age_wall_s": 0.03526633299952664,
+          "limit_wall_s": 1.5
+        },
+        "joint_feedback": {
+          "age_wall_s": 0.03264411199961614,
+          "limit_wall_s": 0.75
+        },
+        "body_feedback": {
+          "age_wall_s": 0.0010880760000873124,
+          "limit_wall_s": 0.75
+        },
+        "clock": {
+          "age_wall_s": 0.00012613600028998917,
+          "limit_wall_s": 0.75
+        }
+      },
+      "missing_connections": [],
+      "controller_issue": null,
+      "last_rejected_joint_sample": {
+        "reason": "future_stamp",
+        "stamp": 22.44,
+        "sim": 22.43,
+        "age_sim_s": -0.010000000000001563,
+        "max_age_sim_s": 0.75,
+        "wall": 5487.503409445
+      },
+      "last_rejected_body_sample": null,
+      "last_rejected_command_stamp": null,
+      "timestamp_rejection_counts": {
+        "joint_future_stamp": 23
+      },
+      "joint_stamp_age_sim_s": 0.030000000000001137,
+      "standing": {
+        "ready": false,
+        "required_still_sim_s": 0.5,
+        "joint_still_sim_s": 0.030000000000001137,
+        "body_still_sim_s": 0.0,
+        "last_joint_violation": {
+          "sim": 22.54,
+          "max_speed_rad_s": 0.7607753977026005,
+          "outside_target": [
+            "femur_joint_LM",
+            "femur_joint_RF",
+            "femur_joint_RR",
+            "tibia_joint_LM",
+            "tibia_joint_RF",
+            "tibia_joint_RR"
+          ]
+        },
+        "last_body_violation": {
+          "sim": 22.57,
+          "planar_speed_m_s": 0.03495033331326532,
+          "angular_speed_rad_s": 0.04011244394529651,
+          "tilt_rad": 0.01694280672538148
+        },
+        "joint_speed_limit_rad_s": 0.1,
+        "joint_target_limit_rad": 0.1,
+        "body_speed_limit_m_s": 0.02,
+        "body_angular_limit_rad_s": 0.1,
+        "body_tilt_limit_rad": 0.1
+      }
+    }
+  },
+  {
+    "phase": "standing",
+    "source": null,
+    "latch": null,
+    "reason": "timeout",
+    "sim": 22.89,
+    "wall": 5487.967557963,
+    "diagnostic": {
+      "failed_checks": [],
+      "freshness": {
+        "controllers": {
+          "age_wall_s": 0.10325129800003197,
+          "limit_wall_s": 1.5
+        },
+        "joint_feedback": {
+          "age_wall_s": 0.021792917000311718,
+          "limit_wall_s": 0.75
+        },
+        "body_feedback": {
+          "age_wall_s": 0.013191662000281212,
+          "limit_wall_s": 0.75
+        },
+        "clock": {
+          "age_wall_s": 0.00010247000045637833,
+          "limit_wall_s": 0.75
+        }
+      },
+      "missing_connections": [],
+      "controller_issue": null,
+      "last_rejected_joint_sample": {
+        "reason": "future_stamp",
+        "stamp": 22.6,
+        "sim": 22.59,
+        "age_sim_s": -0.010000000000001563,
+        "max_age_sim_s": 0.75,
+        "wall": 5487.660806647
+      },
+      "last_rejected_body_sample": null,
+      "last_rejected_command_stamp": null,
+      "timestamp_rejection_counts": {
+        "joint_future_stamp": 24
+      },
+      "joint_stamp_age_sim_s": 0.019999999999999574,
+      "standing": {
+        "ready": false,
+        "required_still_sim_s": 0.5,
+        "joint_still_sim_s": 0.019999999999999574,
+        "body_still_sim_s": 0.0,
+        "last_joint_violation": {
+          "sim": 22.87,
+          "max_speed_rad_s": 0.4715060993267837,
+          "outside_target": [
+            "femur_joint_LF",
+            "femur_joint_LR",
+            "femur_joint_RM",
+            "tibia_joint_LF",
+            "tibia_joint_LR",
+            "tibia_joint_RM"
+          ]
+        },
+        "last_body_violation": {
+          "sim": 22.89,
+          "planar_speed_m_s": 0.02396890191060813,
+          "angular_speed_rad_s": 0.06013644430708383,
+          "tilt_rad": 0.00680969662156089
+        },
+        "joint_speed_limit_rad_s": 0.1,
+        "joint_target_limit_rad": 0.1,
+        "body_speed_limit_m_s": 0.02,
+        "body_angular_limit_rad_s": 0.1,
+        "body_tilt_limit_rad": 0.1
+      }
+    }
+  },
+  {
+    "phase": "idle",
+    "source": null,
+    "latch": null,
+    "reason": "timeout",
+    "sim": 23.89,
+    "wall": 5488.962971762,
+    "diagnostic": {
+      "failed_checks": [],
+      "freshness": {
+        "controllers": {
+          "age_wall_s": 0.059425194000141346,
+          "limit_wall_s": 1.5
+        },
+        "joint_feedback": {
+          "age_wall_s": 0.02378475800014712,
+          "limit_wall_s": 0.75
+        },
+        "body_feedback": {
+          "age_wall_s": 0.006904335999934119,
+          "limit_wall_s": 0.75
+        },
+        "clock": {
+          "age_wall_s": 0.00011233300028834492,
+          "limit_wall_s": 0.75
+        }
+      },
+      "missing_connections": [],
+      "controller_issue": null,
+      "last_rejected_joint_sample": {
+        "reason": "future_stamp",
+        "stamp": 23.83,
+        "sim": 23.82,
+        "age_sim_s": -0.00999999999999801,
+        "max_age_sim_s": 0.75,
+        "wall": 5488.897734178
+      },
+      "last_rejected_body_sample": null,
+      "last_rejected_command_stamp": null,
+      "timestamp_rejection_counts": {
+        "joint_future_stamp": 26
+      },
+      "joint_stamp_age_sim_s": 0.019999999999999574,
+      "standing": {
+        "ready": true,
+        "required_still_sim_s": 0.5,
+        "joint_still_sim_s": 0.5,
+        "body_still_sim_s": 0.8200000000000003,
+        "last_joint_violation": {
+          "sim": 23.39,
+          "max_speed_rad_s": 0.19170451525255608,
+          "outside_target": []
+        },
+        "last_body_violation": {
+          "sim": 23.07,
+          "planar_speed_m_s": 0.007890020672419985,
+          "angular_speed_rad_s": 0.12504181755514263,
+          "tilt_rad": 0.0011572060572918482
+        },
+        "joint_speed_limit_rad_s": 0.1,
+        "joint_target_limit_rad": 0.1,
+        "body_speed_limit_m_s": 0.02,
+        "body_angular_limit_rad_s": 0.1,
+        "body_tilt_limit_rad": 0.1
+      }
+    }
+  },
+  {
+    "phase": "idle",
+    "source": "manual",
+    "latch": null,
+    "reason": "authorized",
+    "sim": 25.5,
+    "wall": 5490.577760994
+  },
+  {
+    "phase": "draining",
+    "source": null,
+    "latch": "estop",
+    "reason": "estop",
+    "sim": 25.56,
+    "wall": 5490.637113862
+  },
+  {
+    "phase": "standing",
+    "source": null,
+    "latch": "estop",
+    "reason": "estop",
+    "sim": 26.34,
+    "wall": 5491.447042215
+  }
+]

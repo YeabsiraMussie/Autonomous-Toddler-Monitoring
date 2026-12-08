@@ -1,0 +1,13 @@
+W forward | S/A/D/Q/E: see supported profiles | Space cancel | X E-stop | +/- speed | Esc/Ctrl+C exit. Tap keys; hold-to-move is unavailable.
+Selected speed: 0.020 m/s, 0.000 rad/s, 0.79 sim s
+Supervisor: {"diagnostic": {"controller_issue": null, "failed_checks": [], "freshness": {"body_feedback": {"age_wall_s": 0.007487572999707481, "limit_wall_s": 0.75}, "clock": {"age_wall_s": 0.00012558399976114742, "limit_wall_s": 0.75}, "controllers": {"age_wall_s": 0.10729701299987937, "limit_wall_s": 1.5}, "joint_feedback": {"age_wall_s": 0.0317093149997163, "limit_wall_s": 0.75}}, "joint_stamp_age_sim_s": 0.029999999999997584, "last_rejected_body_sample": null, "last_rejected_command_stamp": null, "last_rejected_joint_sample": {"age_sim_s": -0.010000000000001563, "max_age_sim_s": 0.75, "reason": "future_stamp", "sim": 23.68, "stamp": 23.69, "wall": 5389.511101782}, "missing_connections": [], "standing": {"body_angular_limit_rad_s": 0.1, "body_speed_limit_m_s": 0.02, "body_still_sim_s": 1.0399999999999991, "body_tilt_limit_rad": 0.1, "joint_speed_limit_rad_s": 0.1, "joint_still_sim_s": 0.5, "joint_target_limit_rad": 0.1, "last_body_violation": {"angular_speed_rad_s": 0.14422855145049845, "planar_speed_m_s": 0.002744688047135831, "sim": 23.09, "tilt_rad": 0.010465108421963054}, "last_joint_violation": {"max_speed_rad_s": 0.12002354940532774, "outside_target": [], "sim": 23.63}, "ready": true, "required_still_sim_s": 0.5}, "timestamp_rejection_counts": {"joint_future_stamp": 36}}, "latch": null, "phase": "idle", "reason": "timeout", "sim": 24.13, "source": null, "wall": 5389.966277078}
+/motion/authorize_manual: manual
+Pulse W: 0.020 m/s, 0.000 rad/s for 0.79 sim s
+Supervisor: {"latch": null, "phase": "idle", "reason": "authorized", "sim": 25.95, "source": "manual", "wall": 5391.822354038}
+Stop requested: keyboard E-stop. Wait for supervisor idle and standing.
+/motion/estop: Emergency stop latched
+raw XY displacement at request: 0.000 m
+truth XY displacement at request: 0.000 m
+Supervisor: {"latch": "estop", "phase": "draining", "reason": "estop", "sim": 25.99, "source": null, "wall": 5391.869404384}
+Supervisor: {"latch": "estop", "phase": "standing", "reason": "estop", "sim": 26.01, "source": null, "wall": 5391.884512923}
+Supervisor: {"latch": "estop", "phase": "idle", "reason": "estop", "sim": 26.51, "source": null, "wall": 5392.389035617}
