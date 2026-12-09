@@ -1,0 +1,13 @@
+{
+  "mode": "simple",
+  "duration_wall_s": 25.013794452000184,
+  "duration_sim_s": 24.830000000000002,
+  "state_entries": {
+    "": 1
+  },
+  "real_time_factor": 0.9926522762329053,
+  "mean_server_cpu_pct": 38.5572,
+  "mean_server_rss_kib": 321044.0,
+  "mean_client_cpu_pct": 456.776,
+  "mean_client_rss_kib": 333709.92
+}

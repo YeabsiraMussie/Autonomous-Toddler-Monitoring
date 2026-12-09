@@ -100,6 +100,12 @@ def main():
     if args.controls:
         movement = rospy.ServiceProxy('/phase9a2/toddler_movement', SetBool)
         reset = rospy.ServiceProxy('/phase9a3/reset_toddler', Trigger)
+        deadline = time.monotonic() + 20
+        while (latest['state'].get('state') != 'WALKING'
+               or latest['actor'][:2] == [.60, .25]):
+            if time.monotonic() >= deadline:
+                raise RuntimeError('Actor did not enter a moving walking pose')
+            time.sleep(.05)
         assert movement(False).success
         time.sleep(.6)
         paused = latest.copy()
@@ -107,6 +113,7 @@ def main():
         after = latest.copy()
         assert after['sim'] > paused['sim']
         assert after['actor'] == paused['actor'] and not after['state']['enabled']
+        assert after['state']['state'] == 'WALKING'
         assert after['bones'] == paused['bones']
         assert reset().success
         time.sleep(.6)
@@ -128,7 +135,7 @@ def main():
     captured, states = set(), {}
     last_state = None
     state_wall = started
-    next_resource = started
+    next_resource = started + 1.
     last_sim, last_advance = initial_sim, started
     with (args.output / 'poses.csv').open('w') as pose_file, (args.output / 'resources.csv').open('w') as res_file:
         pose_writer, res_writer = csv.writer(pose_file), csv.writer(res_file)

@@ -398,3 +398,5 @@ The integrated reference, stationary, CV interface, offline HRI and disarmed Gaz
 ## Optional Phase 9A.3 animated toddler demonstration
 
 See the [launch guide](docs/phase-9a3/QUICKSTART.md), [implementation notes](docs/phase-9a3/IMPLEMENTATION.md), and [asset credits](docs/phase-9a3/ASSET_LICENSES.md).
+
+[Phase 9A.3 verification and media](evidence/phase-9a3/REPORT.md).

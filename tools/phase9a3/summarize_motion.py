@@ -21,7 +21,12 @@ def summarize(rows):
     for state, samples in itertools.groupby(rows, lambda row: row['state']):
         samples = list(samples)
         if state in ('STANDING_IDLE', 'SITTING_DOWN', 'SITTING_IDLE', 'STANDING_UP', 'TURNING'):
-            stationary.append(spread(samples, 'actor_x', 'actor_y'))
+            # Discard the transition interval because ROS state and Gazebo
+            # pose topics arrive independently.
+            first = float(samples[0]['sim_s'])
+            settled = [sample for sample in samples if float(sample['sim_s']) >= first + .15]
+            if settled:
+                stationary.append(spread(settled, 'actor_x', 'actor_y'))
         if state in ('SITTING_DOWN', 'STANDING_UP') and len(samples) > 5:
             transitions.append([state, float(samples[0]['hips_z']), float(samples[-1]['hips_z'])])
         if state == 'WALKING':

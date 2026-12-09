@@ -1,0 +1,15 @@
+{
+  "clip_count": 34,
+  "mesh": {
+    "height_m": 0.9005,
+    "joints": 18,
+    "triangles": 35370,
+    "vertices": 19640
+  },
+  "bind_min_mesh_z_m": -1.140435e-10,
+  "baked_sole_z_range_m": [
+    -6.69422506732742e-08,
+    0.04500001946511907
+  ],
+  "baked_max_consecutive_planted_x_delta_m": 5.0457272193771274e-08
+}

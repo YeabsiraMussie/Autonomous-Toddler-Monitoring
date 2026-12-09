@@ -1,0 +1,23 @@
+{
+  "pose_samples": 273,
+  "robot_max_x_y_displacement_m": 0.00018883486341301584,
+  "stationary_and_turning_max_actor_x_y_displacement_m": 0.0,
+  "support_ankle_pair_count": 63,
+  "support_ankle_motion_median_m": 0.016526157445594946,
+  "support_ankle_motion_p95_m": 0.03975819257340615,
+  "support_ankle_motion_max_m": 0.04906243181951566,
+  "hip_transition_samples": [
+    [
+      "SITTING_DOWN",
+      0.406,
+      0.083056
+    ],
+    [
+      "STANDING_UP",
+      0.08295886,
+      0.4050411
+    ]
+  ],
+  "min_ankle_z_m": 0.042999950942843035,
+  "max_ankle_z_m": 0.08800000150643567
+}

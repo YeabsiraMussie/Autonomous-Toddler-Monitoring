@@ -1,0 +1,18 @@
+{
+  "simple": {
+    "minutes_wall": 0.4152166666666667,
+    "rtf": 0.9926544374422992,
+    "server_cpu_pct": 40.16375,
+    "client_cpu_pct": 98.15875,
+    "server_rss_kib": 321044.0,
+    "client_rss_kib": 333710.0
+  },
+  "animated": {
+    "minutes_wall": 0.41519999999999996,
+    "rtf": 0.9902858060372512,
+    "server_cpu_pct": 41.74583333333333,
+    "client_cpu_pct": 96.19125,
+    "server_rss_kib": 337280.0,
+    "client_rss_kib": 397571.6666666667
+  }
+}

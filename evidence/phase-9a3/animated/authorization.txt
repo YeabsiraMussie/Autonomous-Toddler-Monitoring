@@ -1,0 +1,21 @@
+success: False
+message: "{\"active_source\": null, \"controller_issue\": null, \"failed_checks\": [], \"first_failed_check\"\
+  : null, \"freshness\": {\"body_feedback\": {\"age_wall_s\": 0.005196778000026825,\
+  \ \"limit_wall_s\": 0.75}, \"clock\": {\"age_wall_s\": 0.00840996199985966, \"limit_wall_s\"\
+  : 0.75}, \"controllers\": {\"age_wall_s\": 0.22253904899980625, \"limit_wall_s\"\
+  : 1.5}, \"joint_feedback\": {\"age_wall_s\": 0.026637483999820688, \"limit_wall_s\"\
+  : 0.75}}, \"joint_stamp_age_sim_s\": 0.03000000000000025, \"last_rejected_body_sample\"\
+  : {\"publisher\": \"/gazebo\", \"reason\": \"missing_jethexa\", \"wall\": 3423.887830609},\
+  \ \"last_rejected_command_stamp\": null, \"last_rejected_joint_sample\": {\"age_sim_s\"\
+  : -0.010000000000000009, \"max_age_sim_s\": 0.75, \"reason\": \"future_stamp\",\
+  \ \"sim\": 1.8, \"stamp\": 1.81, \"wall\": 3426.000039331}, \"latch\": null, \"\
+  latched_fault_detail\": null, \"missing_connections\": [], \"reasons\": [\"source_disabled\"\
+  , \"phase_standing\"], \"requested_source\": \"manual\", \"standing\": {\"body_angular_limit_rad_s\"\
+  : 0.1, \"body_speed_limit_m_s\": 0.02, \"body_still_sim_s\": 0.18999999999999995,\
+  \ \"body_tilt_limit_rad\": 0.1, \"joint_speed_limit_rad_s\": 0.1, \"joint_still_sim_s\"\
+  : 0.08000000000000007, \"joint_target_limit_rad\": 0.1, \"last_body_violation\"\
+  : {\"angular_speed_rad_s\": 0.06007797142219926, \"planar_speed_m_s\": 0.020544690273560613,\
+  \ \"sim\": 2.87, \"tilt_rad\": 0.009895999548310884}, \"last_joint_violation\":\
+  \ {\"max_speed_rad_s\": 0.19374024767911927, \"outside_target\": [], \"sim\": 2.98},\
+  \ \"ready\": false, \"required_still_sim_s\": 0.5}, \"timestamp_rejection_counts\"\
+  : {\"joint_future_stamp\": 2}}"

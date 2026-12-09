@@ -1,0 +1,18 @@
+{
+  "mode": "animated",
+  "duration_wall_s": 30.10024020500032,
+  "duration_sim_s": 29.810000000000002,
+  "state_entries": {
+    "WALKING": 2,
+    "STANDING_IDLE": 3,
+    "SITTING_DOWN": 1,
+    "SITTING_IDLE": 1,
+    "STANDING_UP": 1,
+    "TURNING": 1
+  },
+  "real_time_factor": 0.9903575452214464,
+  "mean_server_cpu_pct": 41.747241379310346,
+  "mean_server_rss_kib": 337280.0,
+  "mean_client_cpu_pct": 95.87068965517241,
+  "mean_client_rss_kib": 397571.724137931
+}

@@ -1,0 +1,14 @@
+{
+  "mode": "simple",
+  "duration_wall_s": 25.013794452000184,
+  "duration_sim_s": 24.830000000000002,
+  "state_entries": {
+    "": 1
+  },
+  "real_time_factor": 0.9926522762329053,
+  "mean_server_cpu_pct": 40.16375,
+  "mean_server_rss_kib": 321044.0,
+  "mean_client_cpu_pct": 98.15875,
+  "mean_client_rss_kib": 333710.0,
+  "resource_note": "Initial subsecond interval excluded from all resource means. Original readings retained in resources.csv."
+}
