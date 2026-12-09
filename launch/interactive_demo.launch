@@ -5,13 +5,21 @@
   <arg name="rviz" default="true"/>
   <arg name="toys" default="$(eval arg('mode') == 'visual')"/>
   <arg name="toddler" default="true" doc="Only used in visual mode"/>
+  <arg name="toddler_model" default="simple" doc="simple or animated, visual mode only"/>
+  <arg name="animated_child" value="$(eval arg('mode') == 'visual' and arg('toddler') and {'simple': False, 'animated': True}[arg('toddler_model')])"/>
   <arg name="automatic" default="true"/>
   <arg name="seed" default="73"/>
   <arg name="routes" default="$(find toddler_sim)/config/interactive_routes.yaml"/>
+  <arg name="sit_probability" default="0.32"/>
+  <arg name="standing_min" default="2.0"/>
+  <arg name="standing_max" default="5.0"/>
+  <arg name="sitting_min" default="5.0"/>
+  <arg name="sitting_max" default="12.0"/>
   <arg name="launch_kind" value="$(eval {'research':'realistic_playroom','slam':'mapping','visual':'realistic_playroom','manual':{'realistic':'realistic_playroom','simple':'playroom'}[arg('world')]}[arg('mode')])"/>
   <param name="/phase9a2/mode" value="$(arg mode)"/>
   <param name="/phase9a/jethexa_disarmed" value="$(eval arg('mode') == 'visual')"/>
   <include file="$(find toddler_sim)/launch/$(arg launch_kind).launch">
+    <arg if="$(arg animated_child)" name="extra_gazebo_args" value="-s $(find toddler_sim)/../../lib/libanimated_toddler_plugin.so"/>
     <arg name="gui" value="$(arg gui)"/>
     <arg name="rviz" value="$(arg rviz)"/>
     <arg if="$(eval arg('mode') == 'slam')" name="world" value="realistic"/>
@@ -20,9 +28,21 @@
   <node if="$(eval arg('mode') == 'visual' or (arg('mode') == 'slam' and arg('toys')))"
         pkg="toddler_sim" type="interactive_visuals.py" name="interactive_visuals" output="screen" required="true">
     <rosparam command="load" file="$(arg routes)"/>
-    <param name="child" value="$(eval arg('mode') == 'visual' and arg('toddler'))"/>
+    <param name="child" value="$(eval arg('mode') == 'visual' and arg('toddler') and arg('toddler_model') == 'simple')"/>
     <param name="toys" value="$(arg toys)"/>
     <param name="automatic" value="$(arg automatic)"/>
     <param name="seed" value="$(arg seed)"/>
+  </node>
+  <node if="$(arg animated_child)" pkg="toddler_sim" type="animated_toddler.py"
+        name="animated_toddler" output="screen" required="true">
+    <param name="asset_dir" value="$(find toddler_sim)/models/animated_toddler"/>
+    <param name="room" value="$(find toddler_sim)/models/realistic_playroom/model.sdf"/>
+    <param name="automatic" value="$(arg automatic)"/>
+    <param name="seed" value="$(arg seed)"/>
+    <param name="sit_probability" value="$(arg sit_probability)"/>
+    <param name="standing_min" value="$(arg standing_min)"/>
+    <param name="standing_max" value="$(arg standing_max)"/>
+    <param name="sitting_min" value="$(arg sitting_min)"/>
+    <param name="sitting_max" value="$(arg sitting_max)"/>
   </node>
 </launch>

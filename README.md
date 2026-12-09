@@ -394,3 +394,7 @@ The integrated reference, stationary, CV interface, offline HRI and disarmed Gaz
 ## Phase 9A.1 integration readiness
 
 [Team handover and regression scope](PHASE9A1_HANDOVER.md) · [Deployment and dependency inventory](docs/phase-9a1/DEPLOYMENT.md) · [Failure recovery matrix](docs/phase-9a1/RECOVERY_MATRIX.md)
+
+## Optional Phase 9A.3 animated toddler demonstration
+
+See the [launch guide](docs/phase-9a3/QUICKSTART.md), [implementation notes](docs/phase-9a3/IMPLEMENTATION.md), and [asset credits](docs/phase-9a3/ASSET_LICENSES.md).
