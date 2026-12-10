@@ -21,12 +21,20 @@ from navigation_guard import planar
 from qualification_metrics import compose_pose
 from swept_path import Grid, validate
 
-# Simulation seconds, world coordinates. Linear segments preserve the room
-# and stay in the central open area, clear of the southern doorway.
-KEYFRAMES = ((0., .25, .30), (8., .25, .30), (17., .38, .72),
-             (32., .38, .72), (40., -.02, .64), (47., -.02, .64))
-PLAN_TIMES = (18., 41.)
+# The original two line segments are unchanged in world coordinates.
+WAYPOINTS = ((.25, .30), (.38, .72), (-.02, .64))
+SPEED_MULTIPLIERS = {'normal': 1., 'fast': 2., 'presentation': 3.}
 SEPARATION = 1.0
+REFERENCE_YAW_RATE = .24  # illustrative visual rotation, no controller uses it
+
+
+def timeline(multiplier):
+    first = 3. + 9./multiplier
+    start_second = max(14., first+5.)
+    second = start_second + 8./multiplier
+    return ((0., *WAYPOINTS[0]), (3., *WAYPOINTS[0]), (first, *WAYPOINTS[1]),
+            (start_second, *WAYPOINTS[1]), (second, *WAYPOINTS[2]),
+            (max(28., second+4.), *WAYPOINTS[2]))
 
 
 def stamped(x, y, yaw):
@@ -37,19 +45,32 @@ def stamped(x, y, yaw):
     return message
 
 
-def sample(elapsed):
-    for a, b in zip(KEYFRAMES, KEYFRAMES[1:]):
+def sample(elapsed, frames):
+    for a, b in zip(frames, frames[1:]):
         if elapsed <= b[0]:
             f = (elapsed - a[0]) / (b[0] - a[0])
+            f = f*f*(3.-2.*f)  # zero velocity at both waypoint boundaries
             yaw = math.atan2(b[2]-a[2], b[1]-a[1]) if a[1:] != b[1:] else None
             return a[1]+f*(b[1]-a[1]), a[2]+f*(b[2]-a[2]), yaw
-    return KEYFRAMES[-1][1], KEYFRAMES[-1][2], None
+    return frames[-1][1], frames[-1][2], None
 
 
 class Demo:
     def __init__(self):
         if not rospy.get_param('/phase9a/jethexa_disarmed', False):
             raise RuntimeError('Presentation requires disarmed JetHexa')
+        self.preset = rospy.get_param('~toddler_speed', 'presentation')
+        self.frames = timeline(SPEED_MULTIPLIERS[self.preset])
+        self.plan_times = (self.frames[2][0]+.45, self.frames[4][0]+.45)
+        self.duration = self.frames[-1][0]
+        self.response = rospy.get_param('~robot_response', 'reference')
+        if self.response not in ('reference', 'stationary'):
+            raise ValueError('Choose reference or stationary response')
+        self.ui_period = {'performance': .125, 'normal': .05}[rospy.get_param('~quality', 'performance')]
+        self.ui_last = -1.
+        self.reference_yaw = None
+        self.reference_goal = None
+        self.last_proxy_pose = None
         self.lock = threading.RLock()
         self.data = {}
         topics = (('pose', '/amcl_pose', PoseWithCovarianceStamped),
@@ -78,7 +99,7 @@ class Demo:
         for service in ('/gazebo/spawn_sdf_model', '/request_nomotion_update', '/move_base/make_plan'):
             rospy.wait_for_service(service, 60)
         spawn = rospy.ServiceProxy('/gazebo/spawn_sdf_model', SpawnModel)
-        result = spawn(CHILD, child_model().xml(), '', pose(*KEYFRAMES[0][1:]), 'world')
+        result = spawn(CHILD, child_model().xml(), '', pose(*WAYPOINTS[0]), 'world')
         if not result.success:
             raise RuntimeError(result.status_message)
         with open(rospy.get_param('/phase5/registration')) as stream:
@@ -121,7 +142,7 @@ class Demo:
 
     def play(self, request):
         with self.lock:
-            if request.data and (not self.healthy() or self.elapsed >= KEYFRAMES[-1][0]):
+            if request.data and (not self.healthy() or self.elapsed >= self.duration):
                 return SetBoolResponse(False, 'Requires idle supervisor and reset after completion')
             self.running = request.data
             self.publish_state()
@@ -136,10 +157,16 @@ class Demo:
         with self.lock:
             self.running = False
             self.elapsed = self.yaw = 0.
+            self.ui_last = -1.
             self.next_plan = 0
             self.results = []
             self.clear_path()
+            self.reference_goal = None
+            start = planar(self.data['pose'].pose.pose)
+            self.reference_yaw = start[2]
+            self.last_proxy_pose = None
             self.place()
+            self.annotate(compose_pose(self.registration, (*WAYPOINTS[0], 0.)), start)
             self.publish_state()
         return TriggerResponse(True, 'Visual proxy reset. JetHexa remains disarmed.')
 
@@ -152,12 +179,18 @@ class Demo:
 
     def publish_state(self):
         self.state.publish(json.dumps(dict(elapsed_sim_s=round(self.elapsed, 2),
-            playing=self.running, healthy_idle=self.healthy(), plans=self.results)))
+            playing=self.running, healthy_idle=self.healthy(), plans=self.results,
+            duration_sim_s=self.duration, preset=self.preset, response=self.response,
+            reference_yaw_rad=self.reference_yaw if self.response=='reference' else None)))
 
     def place(self):
-        x, y, yaw = sample(self.elapsed)
+        x, y, yaw = sample(self.elapsed, self.frames)
         if yaw is not None:
             self.yaw = yaw
+        current = (x, y, self.yaw)
+        if current == self.last_proxy_pose:
+            return
+        self.last_proxy_pose = current
         self.model.publish(ModelState(model_name=CHILD, pose=pose(x, y, self.yaw),
                                       reference_frame='world'))
 
@@ -196,6 +229,27 @@ class Demo:
             arrow.points = [Point(start[0], start[1], .12),
                             Point(start[0]+.35*dx/distance, start[1]+.35*dy/distance, .12)]
         items.append(arrow)
+        if self.response == 'reference':
+            # Rotating outline is a separate RViz marker. It never moves a Gazebo model.
+            yaw = self.reference_yaw
+            cs, sn = math.cos(yaw), math.sin(yaw)
+            ref = Marker()
+            ref.header.frame_id = 'map'
+            ref.ns, ref.id, ref.type = 'illustrative_reference', 0, Marker.LINE_STRIP
+            ref.pose.orientation.w = 1.
+            ref.scale.x = .025
+            ref.color.r, ref.color.g, ref.color.b, ref.color.a = .48, .15, .74, 1.
+            outline = ((.35, 0.), (.11, .21), (-.22, .17), (-.22, -.17), (.11, -.21), (.35, 0.))
+            ref.points = [Point(start[0]+x*cs-y*sn, start[1]+x*sn+y*cs, .18) for x,y in outline]
+            label = Marker()
+            label.header.frame_id = 'map'
+            label.ns, label.id, label.type = 'illustrative_reference', 1, Marker.TEXT_VIEW_FACING
+            label.pose.orientation.w = 1.
+            label.pose.position = Point(start[0], start[1]+.36, .25)
+            label.scale.z = .105
+            label.color = ref.color
+            label.text = 'Illustrative heading'
+            items.extend((ref, label))
         self.markers.publish(MarkerArray(items))
 
     def candidate(self, start, target):
@@ -207,7 +261,9 @@ class Demo:
             cells = [n != 0 if key == 'map' else n < 0 or n >= 100 for n in msg.data]
             grids.append(Grid(cells, msg.info.width, msg.info.height, msg.info.resolution,
                               planar(msg.info.origin)[:2]))
+        began = time.monotonic()
         plan = self.plan(stamped(*start), stamped(*goal), 0.).plan
+        plan_wall_s = time.monotonic() - began
         route = [planar(p.pose) for p in plan.poses]
         clearance = validate([start] + route, grids) if route else None
         valid = bool(route and math.hypot(route[-1][0]-goal[0], route[-1][1]-goal[1]) < .08
@@ -222,7 +278,7 @@ class Demo:
         else:
             self.clear_path()
         result = dict(sim_s=self.elapsed, start=start, target=target, proposed=goal,
-                      points=len(route), clearance_m=clearance, displayed=valid)
+                      points=len(route), clearance_m=clearance, displayed=valid, plan_wall_s=plan_wall_s)
         self.results.append(result)
         rospy.loginfo('Candidate plan: %s', json.dumps(result))
 
@@ -236,24 +292,37 @@ class Demo:
                 if dt < 0:
                     self.reset(None)
                 if not self.healthy():
-                    self.running = False
-                    self.clear_path()
-                if self.running and 0 < dt < .5:
-                    self.elapsed = min(KEYFRAMES[-1][0], self.elapsed+dt)
-                    self.place()
-                    self.running = self.elapsed < KEYFRAMES[-1][0]
+                    if self.running:
+                        self.running = False
+                        self.clear_path()
+                        self.publish_state()
+                    continue
+                if not self.running or not 0 < dt < .5:
+                    continue
+                self.elapsed = min(self.duration, self.elapsed+dt)
+                self.place()
+                self.running = self.elapsed < self.duration
                 target = self.target()
                 start = planar(self.data['pose'].pose.pose)
-                if self.next_plan < len(PLAN_TIMES) and self.elapsed >= PLAN_TIMES[self.next_plan]:
+                if self.next_plan < len(self.plan_times) and self.elapsed >= self.plan_times[self.next_plan]:
+                    self.reference_goal = math.atan2(target[1]-start[1], target[0]-start[0])
                     try:
                         self.candidate(start, target)
                     except rospy.ServiceException as error:
                         self.clear_path()
+                        self.results.append(dict(displayed=False, error=str(error)))
                         rospy.logwarn('Candidate unavailable: %s', error)
                     self.next_plan += 1
-                result = self.results[-1] if self.results else None
-                self.annotate(target, start, result['proposed'] if result and result['displayed'] else None)
-                self.publish_state()
+                if self.response == 'reference' and self.reference_goal is not None:
+                    diff = self.reference_goal-self.reference_yaw
+                    diff = math.atan2(math.sin(diff), math.cos(diff))
+                    limit = dt*REFERENCE_YAW_RATE
+                    self.reference_yaw += max(-limit, min(limit, diff))
+                if now-self.ui_last >= self.ui_period or not self.running:
+                    result = self.results[-1] if self.results else None
+                    self.annotate(target, start, result['proposed'] if result and result['displayed'] else None)
+                    self.publish_state()
+                    self.ui_last = now
 
 
 if __name__ == '__main__':

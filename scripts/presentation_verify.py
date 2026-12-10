@@ -65,19 +65,34 @@ def main():
     play = rospy.ServiceProxy('/presentation/play', SetBool)
     reset = rospy.ServiceProxy('/presentation/reset', Trigger)
     reports = []
-    for i in range(3):
+    for i in range(int(sys.argv[2]) if len(sys.argv) > 2 else 3):
         reset()
         wait(lambda: state()['elapsed_sim_s'] == 0 and
              math.hypot(body('phase9a2_visual_child')[0]-.25, body('phase9a2_visual_child')[1]-.30) < .01, 6)
+        initial = state()
+        duration = initial['duration_sim_s']
         start = body('jethexa')
+        first_yaw = initial['reference_yaw_rad']
+        reference_excursion = 0.
+        child_path = 0.
+        child_previous = body('phase9a2_visual_child')[:2]
+        child_max_step = 0.
         max_travel = max_yaw = 0.
         started = time.monotonic()
         assert play(True).success
         paused = False
-        while state()['elapsed_sim_s'] < 47.0 and time.monotonic() - started < 125:
+        while state()['elapsed_sim_s'] < duration and time.monotonic() - started < 125:
             obs = state()
             assert obs['healthy_idle'], obs
             current = body('jethexa')
+            child = body('phase9a2_visual_child')[:2]
+            step = math.hypot(child[0]-child_previous[0], child[1]-child_previous[1])
+            child_path += step
+            child_max_step = max(child_max_step, step)
+            child_previous = child
+            if first_yaw is not None:
+                angle = obs['reference_yaw_rad'] - first_yaw
+                reference_excursion = max(reference_excursion, abs(math.atan2(math.sin(angle), math.cos(angle))))
             max_travel = max(max_travel, math.hypot(current[0]-start[0], current[1]-start[1]))
             angle = current[2]-start[2]
             max_yaw = max(max_yaw, abs(math.atan2(math.sin(angle), math.cos(angle))))
@@ -89,12 +104,14 @@ def main():
                 assert state()['elapsed_sim_s'] == frozen
                 assert play(True).success
                 paused = True
-            if i == 0 and 22 < obs['elapsed_sim_s'] < 24:
+            if i == 0 and 10.5 < obs['elapsed_sim_s'] < 12:
                 (out/'capture-now').touch()
-            time.sleep(.10)
+            time.sleep(.05)
         final = state()
         checked = len(final['plans']) == 2 and all(p['displayed'] for p in final['plans'])
         report = dict(cycle=i+1, elapsed_wall_s=time.monotonic()-started, child_end=body('phase9a2_visual_child'),
+                      child_path_m=child_path, largest_sampled_child_step_m=child_max_step,
+                      max_illustrative_yaw_change_rad=reference_excursion,
                       max_body_xy_m=max_travel, max_abs_body_yaw_rad=max_yaw, timeline=final,
                       costmap_frames={key:data[key].header.frame_id for key in ('global','local')},
                       localization_tf=tf[('map','odom')], final_path_points=len(data['candidate'].poses),
@@ -102,8 +119,10 @@ def main():
         reports.append(report)
         (out/'cycles.json').write_text(json.dumps(reports, indent=2)+'\n')
         print(json.dumps(report), flush=True)
-        assert final['elapsed_sim_s'] == 47.0 and max_travel < .02 and max_yaw < .10
-        assert checked
+        assert final['elapsed_sim_s'] == duration and max_travel < .02 and max_yaw < .10
+        assert checked and .83 < child_path < .88, report
+        if first_yaw is not None:
+            assert reference_excursion > .20, report
         assert data['candidate'].header.frame_id == 'map' and data['candidate'].poses
 
 

@@ -1,68 +1,67 @@
-# Presentation navigation demonstration
+# Faster navigation presentation
 
-This take shows the original geometric Phase 9A.2 proxy, the furnished room, AMCL localization, live costmaps, and a genuine NavFn candidate plan. JetHexa is deliberately disarmed. The amber arrow shows the computed bearing, and its direction is independent of the stationary robot's orientation. No navigation action is sent. The demonstration publishes no robot motion commands and does not use camera-based detection.
+Use the original geometric toddler, the furnished Gazebo room, and the saved map in RViz. The default sequence lasts **28 simulation seconds**. The toddler travels the same two segments as the earlier presentation and starts and stops smoothly at the waypoints. An amber arrow shows the target bearing and a purple outline labelled **Illustrative heading** rotates towards it in RViz. The purple outline is a separate visual reference. JetHexa remains disarmed and stationary in Gazebo. NavFn returns an unexecuted candidate observation path shown in teal.
 
-## Launch
+## 1. Close the previous demonstration
 
-Use two Zsh terminals. Close any earlier demo using the same ROS/Gazebo ports. The recovered dependency workspace and original manufacturer underlay are prerequisites.
+Press Ctrl+C in the previous launch terminal and wait for Gazebo and RViz to close. Leave unrelated processes running. Use fresh Zsh terminals so the previous overlays do not take priority.
 
-Build only when restoring the demonstration workspace or after source changes. Its source checkout should be at `~/jethexa_vm/presentation-ws/src/toddler_sim`.
+## 2. Build only when restoring or changing source
+
+The team workspace is `~/jethexa_vm/presentation-speed-ws`. It uses the existing manufacturer underlay and recovered ROS navigation packages.
 
 ```zsh
 root=~/jethexa_vm
-ws="$root/presentation-ws"
+ws="$root/presentation-speed-ws"
 source "$root/jethexa_dependencies_ws/slam-session.zsh"
 mkdir -p "$ws/.catkin_tools"
 catkin config -w "$ws" --extend "$root/devel" --install
 catkin build -w "$ws" -j4 --no-status
 ```
 
-Terminal 1 launches both windows. The room physics, models, map, localization and costmap settings come from the previous implementations. The presentation world changes only the starting GUI camera pose to `-1.58 -1.62 1.80 0 0.66 0.73` in world coordinates (metres and radians).
+## 3. Launch in Terminal 1
 
 ```zsh
 export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
-source ~/jethexa_vm/presentation-ws/src/toddler_sim/scripts/presentation_session.zsh
+source ~/jethexa_vm/presentation-speed-ws/src/toddler_sim/scripts/presentation_session.zsh
 rosrun toddler_sim check_ports.py &&
-  roslaunch toddler_sim presentation_navigation.launch
+  roslaunch toddler_sim presentation_navigation.launch toddler_speed:=presentation robot_response:=reference quality:=performance gui:=true rviz:=true
 ```
 
-Terminal 2 verifies readiness before recording. The start service is advertised after the standing supervisor, AMCL, map and both costmaps have initialized.
+- `toddler_speed:=normal|fast|presentation` selects the original segment durations, half, or one third. All modes use eased motion and the original model.
+- `robot_response:=reference|stationary` shows or hides illustrative heading. Both deny gait authorization.
+- `quality:=performance|normal` sets RViz to 10 or 15 FPS and changes diagnostic marker update rate. Local costmap continues to calculate in both modes. It can be enabled in RViz but is hidden by default.
+- `gui:=false` or `rviz:=false` closes the corresponding frontend while retaining the simulation backend.
+
+## 4. Check and record in Terminal 2
 
 ```zsh
 export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
-source ~/jethexa_vm/presentation-ws/src/toddler_sim/scripts/presentation_session.zsh
+source ~/jethexa_vm/presentation-speed-ws/src/toddler_sim/scripts/presentation_session.zsh
 rostopic echo -n 1 /motion/status
 rostopic echo -n 1 /presentation/state
-rostopic info /presentation/candidate_path
 ```
 
-The supervisor should show idle and no source or latch. The presentation should show elapsed time zero and healthy idle.
-
-## Arrange and record
-
-1. Focus Gazebo and press **Super+Left**. Focus RViz and press **Super+Right**. If tiling shortcuts are unavailable, drag and resize each window to occupy half the display.
-2. Collapse the Gazebo side panel or drag it narrower. If needed, orbit slightly while keeping JetHexa and the toddler in frame. The saved camera starts above the south-west area and looks down toward the central rug.
-3. RViz starts top-down in `map` at scale 117, centred at (1, 0). Keep the saved map, global inflation, AMCL pose, candidate plan and target markers visible. Local costmap is available as an optional overlay and starts hidden to keep the frame readable. The two costmaps have different frames, `map` and `odom`.
-4. Hide terminals. Start the screen recorder before playing. Ubuntu file pickers can open the saved screenshots independently of the ROS session.
-
-Run the following from Terminal 2, then hide it during the five-second delay. Trim the lead-in while editing.
+Wait for healthy idle, a null source and latch, and zero elapsed time. Focus Gazebo and press **Super+Left**. Focus RViz and press **Super+Right**. If the desktop does not tile the windows, drag and resize each to half the screen. Narrow the Gazebo panel if it crowds the scene, and keep RViz top-down in the `map` frame. Start recording, then run the next two lines and hide the terminal during the delay.
 
 ```zsh
 sleep 5
 rosservice call /presentation/play "data: true"
 ```
 
-| Simulation time | Picture |
+| Default simulation timeline | Picture |
 |---|---|
-| 0–8 s | Stationary JetHexa and geometric toddler. RViz shows saved map and localization. |
-| 8–17 s | Toddler moves to the first nearby waypoint. Amber arrow updates its bearing. |
-| 18–31 s | The planner proposes an observation point approximately 1 m from the synthetic target. Accepted candidate path is shown in teal. |
-| 32–40 s | Toddler moves to the second waypoint. The displayed candidate is still the earlier proposal until replanning. |
-| 41–47 s | Second candidate appears and the sequence holds the final view. |
+| 0–3 s | Show JetHexa, the toddler, AMCL and the room map |
+| 3–6 s | The toddler moves to the first waypoint |
+| About 6.45–14 s | Reference heading turns; NavFn path appears |
+| 14–16.67 s | The toddler moves to the second waypoint |
+| About 17.12–28 s | Second heading and candidate path; hold to end |
 
-Screen timing follows simulation performance. The two uninterrupted rehearsals took 55.11 and 55.22 wall seconds. Record through the second candidate and hold briefly. Aim for a 52–55 second edit by trimming the lead-in or stationary holds. A capture and pause rehearsal took 70 seconds. Keep the motion segments at recorded speed. See the [verification results](evidence/presentation-navigation/RESULTS.md) and [split-screen preview](evidence/presentation-navigation/split-screen.png).
+The three full rehearsals took 29.4–30.6 wall seconds. Record a 35–40 second take including the five-second lead-in and a short final hold. If your VM slows down, trim idle time while keeping the movement segments at recorded speed. See the [benchmark and rehearsal results](evidence/presentation-speed/RESULTS.md) and [split-screen preview](evidence/presentation-speed/split-screen.png).
 
-## Pause, retry and shut down
+## 5. Pause, resume, reset and shut down
+
+Run the line you need in Terminal 2.
 
 ```zsh
 rosservice call /presentation/play "data: false"
@@ -71,9 +70,7 @@ rosservice call /presentation/reset
 rostopic echo -n 1 /presentation/state
 ```
 
-Reset pauses and restores the visual proxy at its first waypoint, resets its heading and clears the path. JetHexa stays disarmed and the current localization is retained. Wait for elapsed time zero, then repeat the delayed start. If Gazebo time was reset or the motion supervisor has latched a fault, close the session and relaunch. Presentation reset never clears a fault.
-
-For cancellation and shutdown:
+Reset returns the proxy to the initial waypoint and clears the candidate path. It keeps JetHexa disarmed and does not clear a motion fault. To finish, pause, request cancellation as shown below, then press **Ctrl+C** in Terminal 1.
 
 ```zsh
 rosservice call /presentation/play "data: false"
@@ -81,15 +78,27 @@ rosservice call /motion/cancel
 rostopic echo -n 1 /motion/status
 ```
 
-Press Ctrl+C in Terminal 1. There should be no active motion source. Roll back by closing this session and opening a fresh Zsh terminal with the original overlay and launch. No branch checkout is required.
+## 6. Return to the original presentation
+
+Close the faster demo. In a new Terminal 1, run:
 
 ```zsh
 export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
-source ~/jethexa_vm/phase-9a2-ws/session.zsh
+source ~/jethexa_vm/presentation-ws/src/toddler_sim/scripts/presentation_session.zsh
 rosrun toddler_sim check_ports.py &&
-  roslaunch toddler_sim interactive_demo.launch mode:=visual rviz:=false
+  roslaunch toddler_sim presentation_navigation.launch
 ```
 
-## Suggested caption
+In a new Terminal 2:
 
-**Stationary navigation demonstration in Gazebo and RViz.** The moving geometric toddler is a visual proxy. Its Gazebo ground-truth pose supplies the synthetic target. AMCL localizes simulated JetHexa, and NavFn produces a candidate observation path. The arrow represents intended bearing. JetHexa is disarmed, and the candidate path is unexecuted. Camera-based tracking, autonomous gait and child safety remain outside this demonstration.
+```zsh
+export TODDLER_SIM_ROS_PORT=15425 TODDLER_SIM_GAZEBO_PORT=15426
+source ~/jethexa_vm/presentation-ws/src/toddler_sim/scripts/presentation_session.zsh
+rostopic echo -n 1 /presentation/state
+sleep 5
+rosservice call /presentation/play "data: true"
+```
+
+## Caption
+
+**Stationary navigation demonstration with an illustrative heading reference.** The geometric toddler provides a synthetic target from Gazebo ground truth. AMCL localizes JetHexa, and NavFn calculates an unexecuted candidate observation path. The purple outline shows an illustrative turn. JetHexa is disarmed. Motion qualification and camera-based detection remain outside this demo.

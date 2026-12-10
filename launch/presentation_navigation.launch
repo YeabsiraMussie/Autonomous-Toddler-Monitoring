@@ -1,6 +1,10 @@
 <launch>
   <arg name="gui" default="true"/>
   <arg name="rviz" default="true"/>
+  <arg name="toddler_speed" default="presentation" doc="normal, fast, presentation"/>
+  <arg name="robot_response" default="reference" doc="reference or stationary; both disarm JetHexa"/>
+  <arg name="quality" default="performance" doc="performance or normal"/>
+  <arg name="rviz_config" value="$(eval {'normal':'presentation_navigation', 'performance':'presentation_performance'}[arg('quality')])"/>
   <param name="/phase9a/jethexa_disarmed" value="true"/>
   <param name="/move_base/make_plan_clear_costmap" value="false"/>
   <param name="/move_base/make_plan_add_unreachable_goal" value="false"/>
@@ -9,7 +13,11 @@
     <arg name="realistic_world_file" value="$(find toddler_sim)/worlds/presentation_playroom.world"/>
     <arg name="gui" value="$(arg gui)"/>
   </include>
-  <node name="presentation" pkg="toddler_sim" type="presentation_navigation.py" output="screen" required="true"/>
+  <node name="presentation" pkg="toddler_sim" type="presentation_navigation.py" output="screen" required="true">
+    <param name="toddler_speed" value="$(arg toddler_speed)"/>
+    <param name="robot_response" value="$(arg robot_response)"/>
+    <param name="quality" value="$(arg quality)"/>
+  </node>
   <node if="$(arg rviz)" name="presentation_rviz" pkg="rviz" type="rviz"
-        args="-d $(find toddler_sim)/rviz/presentation_navigation.rviz"/>
+        args="-d $(find toddler_sim)/rviz/$(arg rviz_config).rviz"/>
 </launch>
