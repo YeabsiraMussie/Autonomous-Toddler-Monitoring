@@ -1,4 +1,5 @@
 <launch>
+  <arg name="realistic_world_file" default="$(find toddler_sim)/worlds/realistic_playroom.world"/>
   <arg name="world" default="simple"/>
   <arg name="spawn_x" default="$(eval -0.75 if arg('world') == 'simple' else -0.15)"/>
   <arg name="spawn_y" default="$(eval 0.30 if arg('world') == 'simple' else -1.0)"/>
@@ -17,6 +18,7 @@
   <arg name="mask_half_angle_deg" default="0"/>
   <arg name="scan_mode" default="live" doc="live, off, or stale sample diagnostic"/>
   <include file="$(find toddler_sim)/launch/localization.launch">
+    <arg name="realistic_world_file" value="$(arg realistic_world_file)"/>
     <arg name="world" value="$(arg world)"/>
     <arg name="spawn_x" value="$(arg spawn_x)"/>
     <arg name="spawn_y" value="$(arg spawn_y)"/>

@@ -1,0 +1,15 @@
+<launch>
+  <arg name="gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <param name="/phase9a/jethexa_disarmed" value="true"/>
+  <param name="/move_base/make_plan_clear_costmap" value="false"/>
+  <param name="/move_base/make_plan_add_unreachable_goal" value="false"/>
+  <include file="$(find toddler_sim)/launch/navigation.launch">
+    <arg name="world" value="realistic"/>
+    <arg name="realistic_world_file" value="$(find toddler_sim)/worlds/presentation_playroom.world"/>
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+  <node name="presentation" pkg="toddler_sim" type="presentation_navigation.py" output="screen" required="true"/>
+  <node if="$(arg rviz)" name="presentation_rviz" pkg="rviz" type="rviz"
+        args="-d $(find toddler_sim)/rviz/presentation_navigation.rviz"/>
+</launch>

@@ -1,4 +1,5 @@
 <launch>
+  <arg name="realistic_world_file" default="$(find toddler_sim)/worlds/realistic_playroom.world"/>
   <arg name="world" default="simple" doc="simple or realistic"/>
   <arg name="odometry" default="raw" doc="raw, gyro, or truth (simulation diagnostic only)"/>
   <arg name="map_file" default="$(eval find('toddler_sim') + '/evidence/phase-4/' + {'simple': 'simple-raw-2', 'realistic': 'realistic-raw-1'}[arg('world')] + '/final.yaml')"/>
@@ -18,6 +19,7 @@
   <rosparam param="/phase5/spawn" subst_value="true">[$(arg spawn_x), $(arg spawn_y), $(arg spawn_yaw)]</rosparam>
   <param name="/phase5/ready" value="true"/>
   <include file="$(find toddler_sim)/launch/$(arg world_launch).launch">
+    <arg if="$(eval arg('world') == 'realistic')" name="realistic_world_file" value="$(arg realistic_world_file)"/>
     <arg name="spawn_x" value="$(arg spawn_x)"/>
     <arg name="spawn_y" value="$(arg spawn_y)"/>
     <arg name="spawn_yaw" value="$(arg spawn_yaw)"/>

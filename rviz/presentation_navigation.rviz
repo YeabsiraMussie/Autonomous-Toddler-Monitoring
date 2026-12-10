@@ -1,0 +1,69 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: map
+    Background Color: 31; 39; 50
+    Frame Rate: 15
+  Displays:
+    - Class: rviz/Map
+      Name: Saved occupancy grid
+      Topic: /map
+      Alpha: 0.9
+      Enabled: true
+    - Class: rviz/Map
+      Name: Global costmap and inflation
+      Topic: /move_base/global_costmap/costmap
+      Color Scheme: costmap
+      Alpha: 0.57
+      Enabled: true
+    - Class: rviz/Map
+      Name: Local costmap
+      Topic: /move_base/local_costmap/costmap
+      Color Scheme: costmap
+      Alpha: 0.20
+      Enabled: false
+    - Class: rviz/RobotModel
+      Name: Stationary JetHexa
+      Robot Description: robot_description
+      Enabled: true
+    - Class: rviz/PoseWithCovariance
+      Name: AMCL pose
+      Topic: /amcl_pose
+      Covariance:
+        Value: false
+      Shaft Length: 0.17
+      Shaft Radius: 0.013
+      Head Length: 0.06
+      Head Radius: 0.025
+      Enabled: true
+    - Class: rviz/Path
+      Name: Candidate NavFn path
+      Topic: /presentation/candidate_path
+      Color: 0; 105; 145
+      Line Style: Billboards
+      Line Width: 0.033
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.09
+      Enabled: true
+    - Class: rviz/MarkerArray
+      Name: Synthetic target, bearing and observation goal
+      Marker Topic: /presentation/markers
+      Enabled: true
+  Tools:
+    - Class: rviz/MoveCamera
+    - Class: rviz/Interact
+  Views:
+    Current:
+      Class: rviz/TopDownOrtho
+      Target Frame: map
+      Scale: 117
+      X: 1.0
+      Y: 0.0
+Window Geometry:
+  Width: 930
+  Height: 990
