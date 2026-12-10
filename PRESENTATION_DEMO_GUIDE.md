@@ -60,7 +60,7 @@ rosservice call /presentation/play "data: true"
 | 32–40 s | Toddler moves to the second waypoint. The displayed candidate is still the earlier proposal until replanning. |
 | 41–47 s | Second candidate appears and the sequence holds the final view. |
 
-Screen timing follows simulation performance. Record about 52 seconds after starting, and trim the empty lead-in or allow the last view to hold briefly if the VM is faster. Check the recorded verification results for wall-time measurements.
+Screen timing follows simulation performance. The two uninterrupted rehearsals took 55.11 and 55.22 wall seconds. Record through the second candidate and hold briefly. Aim for a 52–55 second edit by trimming the lead-in or stationary holds. A capture and pause rehearsal took 70 seconds. Keep the motion segments at recorded speed. See the [verification results](evidence/presentation-navigation/RESULTS.md) and [split-screen preview](evidence/presentation-navigation/split-screen.png).
 
 ## Pause, retry and shut down
 
