@@ -1,0 +1,2 @@
+23:38:23: GL_RENDERER = llvmpipe (LLVM 10.0.0, 256 bits)
+23:38:23: Device Name: llvmpipe (LLVM 10.0.0, 256 bits)

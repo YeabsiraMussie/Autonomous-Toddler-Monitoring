@@ -1,0 +1,1 @@
+{"clock_source": "/clock", "wall_s": 8.009402035999301, "sim_s": 7.989999999999999, "rtf": 0.9975775924454664, "processes": {"gzserver": {"cpu_pct_one_core": 44.572615832669776, "rss_mib": 310.50390625}, "gzclient": {"cpu_pct_one_core": 109.87087376120282, "rss_mib": 324.6640625}}, "capture_exit": null}

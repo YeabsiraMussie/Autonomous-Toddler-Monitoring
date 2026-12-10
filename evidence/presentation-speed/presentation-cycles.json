@@ -1,0 +1,233 @@
+[
+  {
+    "cycle": 1,
+    "elapsed_wall_s": 30.555619828999625,
+    "child_end": [
+      -0.02,
+      0.64,
+      -2.9441970937399127
+    ],
+    "child_path_m": 0.847580519827035,
+    "largest_sampled_child_step_m": 0.019699359305287024,
+    "max_illustrative_yaw_change_rad": 0.2872068158749382,
+    "max_body_xy_m": 9.728736721207351e-05,
+    "max_abs_body_yaw_rad": 0.0007905314574994105,
+    "timeline": {
+      "elapsed_sim_s": 28.0,
+      "playing": false,
+      "healthy_idle": true,
+      "plans": [
+        {
+          "sim_s": 6.5,
+          "start": [
+            0.004333436877107915,
+            -0.00247729032391719,
+            -0.013286111936476074
+          ],
+          "target": [
+            1.7200000101820605,
+            -0.5299999807076744,
+            -0.3001711440352155
+          ],
+          "proposed": [
+            0.7641623410386809,
+            -0.23610484592904096,
+            -0.2982993998908711
+          ],
+          "points": 31,
+          "clearance_m": 0.06318862415934554,
+          "displayed": true,
+          "plan_wall_s": 0.014866909999909694
+        },
+        {
+          "sim_s": 17.15,
+          "start": [
+            0.004333436877107915,
+            -0.00247729032391719,
+            -0.013286111936476074
+          ],
+          "target": [
+            1.639999999464102,
+            -0.12999998285126618,
+            -4.514993393739912
+          ],
+          "proposed": [
+            0.6430253872643048,
+            -0.052272107355635714,
+            -0.0778063561330118
+          ],
+          "points": 26,
+          "clearance_m": 0.06318862415934554,
+          "displayed": true,
+          "plan_wall_s": 0.003598164999857545
+        }
+      ],
+      "duration_sim_s": 28.0,
+      "preset": "presentation",
+      "response": "reference",
+      "reference_yaw_rad": -0.0778063561330118
+    },
+    "costmap_frames": {
+      "global": "map",
+      "local": "odom"
+    },
+    "localization_tf": "/amcl",
+    "final_path_points": 26,
+    "tested_pause": true,
+    "both_plans_accepted": true
+  },
+  {
+    "cycle": 2,
+    "elapsed_wall_s": 29.420874927000114,
+    "child_end": [
+      -0.02,
+      0.64,
+      -2.9441970937399127
+    ],
+    "child_path_m": 0.847580519827035,
+    "largest_sampled_child_step_m": 0.018980489850450345,
+    "max_illustrative_yaw_change_rad": 0.28501328795439507,
+    "max_body_xy_m": 0.0001044770477833604,
+    "max_abs_body_yaw_rad": 0.0005951080737645054,
+    "timeline": {
+      "elapsed_sim_s": 28.0,
+      "playing": false,
+      "healthy_idle": true,
+      "plans": [
+        {
+          "sim_s": 6.460000000000001,
+          "start": [
+            0.004333436877107915,
+            -0.00247729032391719,
+            -0.013286111936476074
+          ],
+          "target": [
+            1.7200000101820605,
+            -0.5299999807076744,
+            -0.3001711440352155
+          ],
+          "proposed": [
+            0.7641623410386809,
+            -0.23610484592904096,
+            -0.2982993998908711
+          ],
+          "points": 31,
+          "clearance_m": 0.06318862415934554,
+          "displayed": true,
+          "plan_wall_s": 0.012040941999657662
+        },
+        {
+          "sim_s": 17.130000000000003,
+          "start": [
+            0.004333436877107915,
+            -0.00247729032391719,
+            -0.013286111936476074
+          ],
+          "target": [
+            1.639999999464102,
+            -0.12999998285126618,
+            -4.514993393739912
+          ],
+          "proposed": [
+            0.6430253872643048,
+            -0.052272107355635714,
+            -0.0778063561330118
+          ],
+          "points": 26,
+          "clearance_m": 0.06318862415934554,
+          "displayed": true,
+          "plan_wall_s": 0.006606197999644792
+        }
+      ],
+      "duration_sim_s": 28.0,
+      "preset": "presentation",
+      "response": "reference",
+      "reference_yaw_rad": -0.0778063561330118
+    },
+    "costmap_frames": {
+      "global": "map",
+      "local": "odom"
+    },
+    "localization_tf": "/amcl",
+    "final_path_points": 26,
+    "tested_pause": false,
+    "both_plans_accepted": true
+  },
+  {
+    "cycle": 3,
+    "elapsed_wall_s": 29.419392004000656,
+    "child_end": [
+      -0.02,
+      0.64,
+      -2.9441970937399127
+    ],
+    "child_path_m": 0.8475805198270346,
+    "largest_sampled_child_step_m": 0.021747254487731096,
+    "max_illustrative_yaw_change_rad": 0.28501328795439507,
+    "max_body_xy_m": 3.905870743119502e-05,
+    "max_abs_body_yaw_rad": 0.0006287636264494799,
+    "timeline": {
+      "elapsed_sim_s": 28.0,
+      "playing": false,
+      "healthy_idle": true,
+      "plans": [
+        {
+          "sim_s": 6.459999999999994,
+          "start": [
+            0.004333436877107915,
+            -0.00247729032391719,
+            -0.013286111936476074
+          ],
+          "target": [
+            1.7200000101820605,
+            -0.5299999807076744,
+            -0.3001711440352155
+          ],
+          "proposed": [
+            0.7641623410386809,
+            -0.23610484592904096,
+            -0.2982993998908711
+          ],
+          "points": 31,
+          "clearance_m": 0.06318862415934554,
+          "displayed": true,
+          "plan_wall_s": 0.014198859000316588
+        },
+        {
+          "sim_s": 17.14999999999999,
+          "start": [
+            0.004333436877107915,
+            -0.00247729032391719,
+            -0.013286111936476074
+          ],
+          "target": [
+            1.639999999464102,
+            -0.12999998285126618,
+            -4.514993393739912
+          ],
+          "proposed": [
+            0.6430253872643048,
+            -0.052272107355635714,
+            -0.0778063561330118
+          ],
+          "points": 26,
+          "clearance_m": 0.06318862415934554,
+          "displayed": true,
+          "plan_wall_s": 0.016519462000360363
+        }
+      ],
+      "duration_sim_s": 28.0,
+      "preset": "presentation",
+      "response": "reference",
+      "reference_yaw_rad": -0.0778063561330118
+    },
+    "costmap_frames": {
+      "global": "map",
+      "local": "odom"
+    },
+    "localization_tf": "/amcl",
+    "final_path_points": 26,
+    "tested_pause": false,
+    "both_plans_accepted": true
+  }
+]

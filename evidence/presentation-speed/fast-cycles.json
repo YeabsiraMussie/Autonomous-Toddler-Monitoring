@@ -1,0 +1,79 @@
+[
+  {
+    "cycle": 1,
+    "elapsed_wall_s": 29.15675061699949,
+    "child_end": [
+      -0.02,
+      0.64,
+      -2.9441970937399127
+    ],
+    "child_path_m": 0.8475805198270349,
+    "largest_sampled_child_step_m": 0.016113716747144527,
+    "max_illustrative_yaw_change_rad": 0.2956225738455416,
+    "max_body_xy_m": 0.00028545822414745894,
+    "max_abs_body_yaw_rad": 0.0005978512881112952,
+    "timeline": {
+      "elapsed_sim_s": 28.0,
+      "playing": false,
+      "healthy_idle": true,
+      "plans": [
+        {
+          "sim_s": 7.98,
+          "start": [
+            0.0018785059619268844,
+            -0.0015419773344297959,
+            -0.0014066951363816257
+          ],
+          "target": [
+            1.7200000101820605,
+            -0.5299999807076744,
+            -0.3001711440352155
+          ],
+          "proposed": [
+            0.7641905511515762,
+            -0.2360131136066883,
+            -0.2983953719151326
+          ],
+          "points": 31,
+          "clearance_m": 0.061017009135160484,
+          "displayed": true,
+          "plan_wall_s": 0.0042643770002541714
+        },
+        {
+          "sim_s": 18.450000000000003,
+          "start": [
+            0.0018785059619268844,
+            -0.0015419773344297959,
+            -0.0014066951363816257
+          ],
+          "target": [
+            1.639999999464102,
+            -0.12999998285126618,
+            -4.514993393739912
+          ],
+          "proposed": [
+            0.6430605727552899,
+            -0.051822112110848945,
+            -0.0782577248764639
+          ],
+          "points": 26,
+          "clearance_m": 0.061017009135160484,
+          "displayed": true,
+          "plan_wall_s": 0.003573142999812262
+        }
+      ],
+      "duration_sim_s": 28.0,
+      "preset": "fast",
+      "response": "reference",
+      "reference_yaw_rad": -0.0782577248764639
+    },
+    "costmap_frames": {
+      "global": "map",
+      "local": "odom"
+    },
+    "localization_tf": "/amcl",
+    "final_path_points": 26,
+    "tested_pause": true,
+    "both_plans_accepted": true
+  }
+]

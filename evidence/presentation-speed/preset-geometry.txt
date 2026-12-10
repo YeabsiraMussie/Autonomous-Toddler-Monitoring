@@ -1,0 +1,9 @@
+normal sequence 29.0
+distance 0.43966 duration 9.0 mean 0.04885 m/s
+distance 0.40792 duration 8.0 mean 0.05099 m/s
+fast sequence 28.0
+distance 0.43966 duration 4.5 mean 0.0977 m/s
+distance 0.40792 duration 4.0 mean 0.10198 m/s
+presentation sequence 28.0
+distance 0.43966 duration 3.0 mean 0.14655 m/s
+distance 0.40792 duration 2.66667 mean 0.15297 m/s

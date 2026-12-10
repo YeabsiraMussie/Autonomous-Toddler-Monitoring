@@ -1,0 +1,79 @@
+[
+  {
+    "cycle": 1,
+    "elapsed_wall_s": 30.071928275000573,
+    "child_end": [
+      -0.02,
+      0.64,
+      -2.9441970937399127
+    ],
+    "child_path_m": 0.8475805198270352,
+    "largest_sampled_child_step_m": 0.007734003954167245,
+    "max_illustrative_yaw_change_rad": 0.2901111253038355,
+    "max_body_xy_m": 0.000281039570715842,
+    "max_abs_body_yaw_rad": 0.000593361598483222,
+    "timeline": {
+      "elapsed_sim_s": 29.0,
+      "playing": false,
+      "healthy_idle": true,
+      "plans": [
+        {
+          "sim_s": 12.45,
+          "start": [
+            0.005195226339145011,
+            -0.015169758286459676,
+            -0.004770180277254822
+          ],
+          "target": [
+            1.7200000101820605,
+            -0.5299999807076744,
+            -0.3001711440352155
+          ],
+          "proposed": [
+            0.7622335113424772,
+            -0.24245288247754726,
+            -0.291664785095415
+          ],
+          "points": 31,
+          "clearance_m": 0.07413219345351732,
+          "displayed": true,
+          "plan_wall_s": 0.00620577100016817
+        },
+        {
+          "sim_s": 25.45,
+          "start": [
+            0.005195226339145011,
+            -0.015169758286459676,
+            -0.004770180277254822
+          ],
+          "target": [
+            1.639999999464102,
+            -0.12999998285126618,
+            -4.514993393739912
+          ],
+          "proposed": [
+            0.6424578033297732,
+            -0.05993168094876147,
+            -0.07012576311225335
+          ],
+          "points": 26,
+          "clearance_m": 0.07413219345351732,
+          "displayed": true,
+          "plan_wall_s": 0.005311565000738483
+        }
+      ],
+      "duration_sim_s": 29.0,
+      "preset": "normal",
+      "response": "reference",
+      "reference_yaw_rad": -0.07012576311225335
+    },
+    "costmap_frames": {
+      "global": "map",
+      "local": "odom"
+    },
+    "localization_tf": "/amcl",
+    "final_path_points": 26,
+    "tested_pause": true,
+    "both_plans_accepted": true
+  }
+]
